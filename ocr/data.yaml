@@ -1,0 +1,6 @@
+path: ./dataset4  # 데이터셋 루트 경로
+train: train/images
+val: train/images   # 데이터가 적을 때는 우선 동일하게 설정
+
+nc: 6
+names: ['name', 'id_number', 'address', 'issue_date', 'issuer', 'face']
