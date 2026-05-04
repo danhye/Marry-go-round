@@ -3,7 +3,6 @@ import { Header } from './Header';
 import { UserList } from './split-chat/UserList';
 import { ChatWindow } from './split-chat/ChatWindow';
 import { ExitChatModal } from './split-chat/ExitChatModal';
-import { PaperCard, TapeStrip, BulletinPin } from './PaperTextures';
 
 interface MatchedUser {
   id: number;
@@ -70,20 +69,12 @@ export function SplitChatInterface({
   const selectedUser = mockMatchedUsers.find((user) => user.id === selectedUserId);
 
   const handleExitClick = () => {
-    setShowExitModal(true);
-  };
-
-  const handleExitConfirm = () => {
-    setShowExitModal(false);
-    onExit();
+    setSelectedUserId(null);
   };
 
   return (
     <>
-      <div className="min-h-screen flex flex-col" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' /%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0 0.6 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-        backgroundColor: '#C4A57B',
-      }}>
+      <div className="bg-background text-on-background font-body-md h-screen w-full overflow-hidden flex flex-col pt-20">
         {/* Header */}
         <Header
           isLoggedIn={isLoggedIn}
@@ -98,57 +89,20 @@ export function SplitChatInterface({
           onNotificationNavigate={onNotificationNavigate}
         />
 
-        {/* Split Chat Layout - Scrapbook Style */}
-        <div className="flex-1 flex items-center justify-center p-6 gap-6 overflow-auto">
-          {/* Left Section - User List Card */}
-          <div className="relative h-[calc(100vh-12rem)]">
-            <PaperCard rotation={-1} shadow="heavy" texture="white" className="h-full w-80 rounded-3xl border-4 border-white/50 overflow-hidden">
-              <TapeStrip type="washi" rotation={-5} className="-top-3 left-12 w-32 h-8" />
-              <BulletinPin className="top-6 left-6" color="#DC2626" />
-              <BulletinPin className="top-6 right-6" color="#2563EB" />
+        {/* Main Content Area - Split Pane for Messages */}
+        <main className="flex-grow flex flex-col md:flex-row max-w-7xl mx-auto w-full overflow-hidden pb-4 md:pb-8 pt-4 md:pt-8 px-4 md:px-0 gap-0 border border-zinc-200 md:border-t-0 md:border-b-0 md:my-0 shadow-sm md:shadow-none bg-surface-container-lowest">
+          <UserList
+            users={mockMatchedUsers}
+            selectedUserId={selectedUserId}
+            onSelectUser={setSelectedUserId}
+          />
 
-              <div className="h-full overflow-hidden">
-                <UserList
-                  users={mockMatchedUsers}
-                  selectedUserId={selectedUserId}
-                  onSelectUser={setSelectedUserId}
-                />
-              </div>
-            </PaperCard>
-          </div>
-
-          {/* Right Section - Chat Window Card */}
-          <div className="relative h-[calc(100vh-12rem)] flex-1 max-w-3xl">
-            <PaperCard rotation={0.5} shadow="heavy" texture="white" className="h-full rounded-3xl border-4 border-white/50 overflow-hidden">
-              <TapeStrip type="frosted" rotation={3} className="-top-3 right-16 w-40 h-8" />
-              <BulletinPin className="top-6 left-8" color="#FFD93D" />
-              <BulletinPin className="top-6 right-8" color="#FF69B4" />
-
-              {/* Decorative stickers */}
-              <div className="absolute -top-4 -left-4 w-16 h-16 bg-[#FFB3D9] rounded-full border-3 border-white shadow-lg flex items-center justify-center text-2xl transform rotate-12">
-                💬
-              </div>
-
-              <div className="h-full overflow-hidden">
-                <ChatWindow
-                  selectedUser={selectedUser}
-                  onExit={handleExitClick}
-                />
-              </div>
-            </PaperCard>
-          </div>
-        </div>
-
-        {/* Decorative floating elements */}
-        <div className="fixed bottom-10 left-10 text-4xl opacity-20 pointer-events-none transform rotate-12">💕</div>
-        <div className="fixed top-32 right-20 text-3xl opacity-15 pointer-events-none transform -rotate-12">✨</div>
+          <ChatWindow
+            selectedUser={selectedUser}
+            onExit={handleExitClick}
+          />
+        </main>
       </div>
-
-      <ExitChatModal
-        open={showExitModal}
-        onOpenChange={setShowExitModal}
-        onConfirm={handleExitConfirm}
-      />
     </>
   );
 }
