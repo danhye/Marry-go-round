@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { X, Mail, Lock } from 'lucide-react';
+import { Lock, Mail, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 interface LoginModalProps {
   open: boolean;
@@ -26,15 +26,15 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
     const newErrors: { email?: string; password?: string } = {};
 
     if (!email) {
-      newErrors.email = '이메일을 입력해주세요';
+      newErrors.email = '이메일을 입력해주세요.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = '올바른 이메일 형식이 아닙니다';
+      newErrors.email = '올바른 이메일 형식이 아닙니다.';
     }
 
     if (!password) {
-      newErrors.password = '비밀번호를 입력해주세요';
+      newErrors.password = '비밀번호를 입력해주세요.';
     } else if (password.length < 6) {
-      newErrors.password = '비밀번호는 최소 6자 이상이어야 합니다';
+      newErrors.password = '비밀번호는 최소 6자 이상이어야 합니다.';
     }
 
     setErrors(newErrors);
@@ -56,7 +56,8 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/50 backdrop-blur-sm animate-in fade-in z-[9999]" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-3xl shadow-2xl p-8 w-[90vw] max-w-md animate-in fade-in zoom-in duration-200 border-4 border-white/50 transform rotate-1 z-[9999]"
+        <Dialog.Content
+          className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-3xl shadow-2xl p-8 w-[90vw] max-w-md animate-in fade-in zoom-in duration-200 border-4 border-white/50 transform rotate-1 z-[9999]"
           style={{
             background: 'linear-gradient(135deg, #FFFBF5 0%, #FEF7ED 100%)',
             backgroundImage: `
@@ -66,12 +67,12 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
             backgroundBlendMode: 'multiply',
           }}
         >
-          {/* Decorative tape */}
           <div className="absolute -top-3 left-1/4 w-24 h-6 bg-white/30 backdrop-blur-sm border-y border-white/50 transform -rotate-6" />
 
           <button
             onClick={() => onOpenChange(false)}
             className="absolute top-6 right-6 p-2 bg-white text-gray-700 hover:bg-pink-50 rounded-full transition-all shadow-md border-2 border-white hover:scale-110 hover:rotate-12"
+            aria-label="로그인 창 닫기"
           >
             <X className="w-5 h-5" />
           </button>
@@ -79,16 +80,15 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
           <div className="mb-8">
             <Dialog.Title className="text-center mb-2 font-korean-display text-3xl relative inline-block w-full">
               <span className="bg-gradient-to-r from-pink-500 via-purple-500 to-pink-400 bg-clip-text text-transparent">
-                로그인 💕
+                로그인
               </span>
             </Dialog.Title>
             <Dialog.Description className="text-center text-gray-600 font-korean-body">
-              Marry Go Round에 오신 것을 환영합니다
+              Marry Go Round에 다시 오신 것을 환영합니다.
             </Dialog.Description>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Email Input */}
             <div>
               <label className="block text-gray-700 mb-2 font-korean-heading">이메일</label>
               <div className="relative">
@@ -109,12 +109,9 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
                   placeholder="email@example.com"
                 />
               </div>
-              {errors.email && (
-                <p className="mt-1.5 font-korean-body text-sm text-red-500">{errors.email}</p>
-              )}
+              {errors.email && <p className="mt-1.5 font-korean-body text-sm text-red-500">{errors.email}</p>}
             </div>
 
-            {/* Password Input */}
             <div>
               <label className="block text-gray-700 mb-2 font-korean-heading">비밀번호</label>
               <div className="relative">
@@ -131,15 +128,12 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
                       ? 'border-red-300 focus:ring-red-200'
                       : 'border-gray-200 focus:ring-pink-200 focus:border-pink-400'
                   }`}
-                  placeholder="비밀번호를 입력하세요"
+                  placeholder="비밀번호를 입력해주세요"
                 />
               </div>
-              {errors.password && (
-                <p className="mt-1.5 font-korean-body text-sm text-red-500">{errors.password}</p>
-              )}
+              {errors.password && <p className="mt-1.5 font-korean-body text-sm text-red-500">{errors.password}</p>}
             </div>
 
-            {/* Forgot Password Link */}
             <div className="text-right">
               <button
                 type="button"
@@ -153,7 +147,6 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
               </button>
             </div>
 
-            {/* Login Button */}
             <button
               type="submit"
               className="w-full py-3 bg-gradient-to-r from-[#FFB3D9] to-[#D9B3FF] text-[#C2185B] rounded-2xl hover:scale-105 hover:rotate-1 transition-all transform shadow-lg hover:shadow-xl border-3 border-white font-korean-heading"
@@ -162,9 +155,8 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
             </button>
           </form>
 
-          {/* Signup Link */}
           <div className="mt-6 text-center font-korean-body text-sm text-gray-600">
-            아직 회원이 아니신가요?{' '}
+            아직 계정이 없으신가요?{' '}
             <button
               type="button"
               onClick={() => {

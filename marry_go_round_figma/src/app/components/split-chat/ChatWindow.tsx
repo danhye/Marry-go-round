@@ -157,159 +157,165 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
 
   if (!selectedUser) {
     return (
-      <div className="flex flex-col items-center justify-center h-full text-center p-8">
-        <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mb-4">
-          <Info className="w-10 h-10 text-gray-400" />
+      <section className="hidden md:flex flex-col w-2/3 bg-surface-container-lowest h-full relative items-center justify-center text-center p-8 border-l border-zinc-200">
+        <div className="w-20 h-20 rounded-full bg-surface-variant flex items-center justify-center mb-4">
+          <span className="material-symbols-outlined text-4xl text-zinc-400">forum</span>
         </div>
-        <h3 className="text-gray-900 mb-2">대화를 시작할 상대를 선택해주세요</h3>
-        <p className="text-gray-500 text-sm">
+        <h3 className="text-on-surface font-headline-md mb-2">대화를 시작할 상대를 선택해주세요</h3>
+        <p className="text-on-surface-variant font-body-md text-sm">
           왼쪽 목록에서 매칭된 상대를 선택하세요
         </p>
-      </div>
+      </section>
     );
   }
 
   return (
     <>
-      <div className="flex flex-col h-full">
-        {/* Top Bar */}
-        <div className="p-4 border-b border-gray-200">
-          <div className="flex items-center justify-between">
-            <button
-              onClick={() => setShowProfile(!showProfile)}
-              className="flex items-center gap-3 hover:bg-gray-50 rounded-lg p-2 -ml-2 transition-colors flex-1"
-            >
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white flex-shrink-0">
-                {selectedUser.name}
-              </div>
-              <div className="flex-1 text-left">
-                <h3 className="text-gray-900 flex items-center gap-2">
-                  {selectedUser.name}
-                  {showProfile ? (
-                    <ChevronUp className="w-4 h-4 text-gray-500" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-gray-500" />
-                  )}
-                </h3>
-                <p className="text-gray-500 text-sm">{selectedUser.age}세</p>
-              </div>
-            </button>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setShowReportModal(true)}
-                className="p-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-full transition-colors"
-                title="신고 / 차단"
-              >
-                <Flag className="w-5 h-5" />
-              </button>
-              <button
-                onClick={onExit}
-                className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors"
-                title="나가기"
-              >
-                <X className="w-5 h-5" />
-              </button>
+      <section className="hidden md:flex flex-col w-2/3 bg-surface-container-lowest h-full relative border-l border-zinc-200 overflow-hidden">
+        {/* Chat Header */}
+        <div className="h-[84px] px-6 border-b border-zinc-200 flex justify-between items-center bg-white w-full z-20 shrink-0">
+          <button 
+            onClick={() => setShowProfile(!showProfile)}
+            className="flex items-center gap-4 hover:opacity-80 transition-opacity"
+          >
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white flex-shrink-0 font-headline-md shadow-sm">
+              {selectedUser.name.charAt(0)}
             </div>
+            <div className="text-left">
+              <h2 className="font-label-md text-label-md text-on-surface flex items-center gap-1">
+                {selectedUser.name}
+                {showProfile ? (
+                  <ChevronUp className="w-4 h-4 text-zinc-400" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 text-zinc-400" />
+                )}
+              </h2>
+              <span className="font-body-md text-xs text-on-surface-variant">Active now</span>
+            </div>
+          </button>
+          
+          <div className="flex gap-2">
+            <button 
+              onClick={() => setShowReportModal(true)}
+              className="p-2 rounded-full hover:bg-zinc-100 transition-colors text-on-surface-variant"
+            >
+              <Flag className="w-5 h-5" />
+            </button>
+            <button 
+              onClick={onExit}
+              className="p-2 rounded-full hover:bg-zinc-100 transition-colors text-on-surface-variant"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
+        </div>
 
-          {/* Expandable Profile Panel */}
-          {showProfile && (
+        {/* Expandable Profile Panel */}
+        {showProfile && (
+          <div className="absolute top-[72px] w-full z-10 bg-white border-b border-zinc-200 shadow-sm">
             <UserProfilePanel
               user={selectedUser}
               onReport={() => setShowReportModal(true)}
             />
+          </div>
+        )}
+
+        {/* Chat Messages Area */}
+        <div className="flex-grow overflow-y-auto p-6 bg-zinc-50/50 flex flex-col gap-6 z-10">
+          {messages.map((message, index) => (
+            <div key={message.id}>
+              {/* Date Separator */}
+              {shouldShowDateSeparator(index) && (
+                <div className="text-center my-4">
+                  <span className="bg-zinc-100 text-on-surface-variant text-xs font-body-md py-1 px-3 rounded-full">
+                    {getDateSeparator(message.date)}
+                  </span>
+                </div>
+              )}
+
+              {/* Message Bubble */}
+              <div className={`flex items-end gap-3 max-w-[80%] ${message.sender === 'me' ? 'self-end flex-row-reverse ml-auto' : ''}`}>
+                {message.sender === 'other' && (
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white flex-shrink-0 text-xs shadow-sm">
+                    {selectedUser.name.charAt(0)}
+                  </div>
+                )}
+                
+                <div 
+                  className={`${
+                    message.sender === 'me' 
+                      ? 'bg-pink-600 rounded-2xl rounded-br-sm text-white shadow-sm shadow-pink-600/20' 
+                      : 'bg-white rounded-2xl rounded-bl-sm text-on-surface border border-zinc-200 shadow-sm'
+                  } p-4`}
+                >
+                  <p className="font-body-md text-body-md leading-relaxed break-words">{message.text}</p>
+                  
+                  <div className={`flex items-center gap-1 mt-1 text-[10px] ${message.sender === 'me' ? 'text-pink-100 justify-end' : 'text-on-surface-variant justify-end'}`}>
+                    <span>{message.timestamp}</span>
+                    {message.sender === 'me' && (
+                      <>
+                        {message.status === 'read' && (
+                          <span className="text-white ml-1">읽음</span>
+                        )}
+                        {getMessageStatus(message.status)}
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+
+          {/* Typing Indicator */}
+          {isTyping && (
+            <div className="flex items-end gap-3 max-w-[80%]">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white flex-shrink-0 text-xs shadow-sm">
+                {selectedUser.name.charAt(0)}
+              </div>
+              <div className="bg-white rounded-2xl rounded-bl-sm border border-zinc-200 p-4 shadow-sm">
+                <div className="flex items-center gap-1">
+                  <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce"></div>
+                  <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                  <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                </div>
+              </div>
+            </div>
           )}
         </div>
 
-        {/* Messages Area */}
-        <div className="flex-1 overflow-y-auto p-4 bg-gray-50">
-          <div className="space-y-4">
-            {messages.map((message, index) => (
-              <div key={message.id}>
-                {/* Date Separator */}
-                {shouldShowDateSeparator(index) && (
-                  <div className="flex items-center justify-center my-4">
-                    <div className="bg-gray-200 px-3 py-1 rounded-full text-xs text-gray-600">
-                      {getDateSeparator(message.date)}
-                    </div>
-                  </div>
-                )}
-
-                {/* Message Bubble */}
-                <div
-                  className={`flex ${message.sender === 'me' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div className="flex flex-col max-w-[70%]">
-                    <div
-                      className={`${
-                        message.sender === 'me'
-                          ? 'bg-pink-500 text-white'
-                          : 'bg-white text-gray-800 border border-gray-200'
-                      } rounded-2xl px-4 py-2.5 shadow-sm`}
-                    >
-                      <p className="leading-relaxed break-words">{message.text}</p>
-                    </div>
-                    <div
-                      className={`flex items-center gap-1 mt-1 text-xs ${
-                        message.sender === 'me' ? 'justify-end' : 'justify-start'
-                      }`}
-                    >
-                      <span className="text-gray-500">{message.timestamp}</span>
-                      {message.sender === 'me' && (
-                        <>
-                          {message.status === 'read' && (
-                            <span className="text-pink-500 ml-1">읽음</span>
-                          )}
-                          {getMessageStatus(message.status)}
-                        </>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-
-            {/* Typing Indicator */}
-            {isTyping && (
-              <div className="flex justify-start">
-                <div className="bg-white border border-gray-200 rounded-2xl px-4 py-2.5 shadow-sm">
-                  <div className="flex items-center gap-1">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Input Area */}
-        <div className="p-4 border-t border-gray-200 bg-white">
+        {/* Chat Input Area */}
+        <div className="p-4 px-6 border-t border-zinc-200 bg-surface-container-lowest w-full z-20 shrink-0 sticky bottom-0">
           <div className="flex items-center gap-3">
-            <input
-              type="text"
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyPress={handleKeyPress}
-              placeholder="메시지를 입력하세요..."
-              className="flex-1 px-4 py-3 bg-gray-100 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-200 text-gray-800"
-            />
-            <button
+            <button className="p-2 text-on-surface-variant hover:text-pink-600 transition-colors">
+              <span className="material-symbols-outlined">add_circle</span>
+            </button>
+            <div className="flex-grow relative">
+              <input 
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Type a message..." 
+                className="w-full pl-4 pr-12 py-3 bg-surface border border-zinc-200 rounded-full font-body-md text-body-md focus:outline-none focus:border-pink-600 focus:ring-1 focus:ring-pink-600 transition-all"
+              />
+              <button className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-on-surface-variant hover:text-pink-600 transition-colors">
+                <span className="material-symbols-outlined text-xl">sentiment_satisfied</span>
+              </button>
+            </div>
+            <button 
               onClick={handleSend}
               disabled={!inputValue.trim()}
-              className={`p-3 rounded-full transition-all ${
+              className={`p-3 rounded-full transition-colors shadow-sm flex items-center justify-center ${
                 inputValue.trim()
-                  ? 'bg-pink-500 text-white hover:bg-pink-600 shadow-md hover:shadow-lg'
-                  : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                  ? 'bg-pink-600 text-white hover:bg-pink-700 shadow-pink-600/20'
+                  : 'bg-zinc-200 text-zinc-400 cursor-not-allowed'
               }`}
             >
-              <Send className="w-5 h-5" />
+              <span className="material-symbols-outlined text-xl">send</span>
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
       <ReportBlockModal
         open={showReportModal}

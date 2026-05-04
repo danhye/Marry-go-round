@@ -17,97 +17,80 @@ interface UserListProps {
 
 export function UserList({ users, selectedUserId, onSelectUser }: UserListProps) {
   return (
-    <div className="flex flex-col h-full bg-transparent">
+    <aside className="w-full md:w-1/3 border-r border-zinc-200 flex flex-col bg-surface-container-lowest h-full overflow-hidden">
       {/* Header */}
-      <div className="p-6">
-        <h2 className="font-korean-display text-2xl text-gray-900 mb-4 relative inline-block">
-          매칭된 대화 💕
-          <svg className="absolute -bottom-1 left-0 w-full h-2" viewBox="0 0 100 10" preserveAspectRatio="none">
-            <path d="M5 5 Q50 2, 95 5" stroke="#FF69B4" strokeWidth="2" fill="none" strokeLinecap="round"/>
-          </svg>
-        </h2>
+      <div className="h-[84px] px-6 border-b border-zinc-200 flex items-center bg-surface-container-lowest z-10 shrink-0">
+        <h1 className="font-headline-md text-headline-md text-on-surface">Conversations</h1>
+      </div>
 
-        {/* Search */}
+      {/* Search */}
+      <div className="p-4 border-b border-zinc-200 bg-surface-container-lowest shrink-0">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/50 text-xl">search</span>
           <input
             type="text"
-            placeholder="검색"
-            className="w-full pl-10 pr-4 py-3 bg-white border-3 border-gray-200 rounded-2xl focus:outline-none focus:border-pink-300 font-korean-body shadow-md"
+            placeholder="Search messages..."
+            className="w-full pl-10 pr-4 py-2 bg-surface border border-zinc-200 rounded-full font-body-md text-body-md focus:outline-none focus:border-pink-600 focus:ring-1 focus:ring-pink-600 transition-all text-on-surface"
           />
         </div>
       </div>
 
       {/* User List */}
-      <div className="flex-1 overflow-y-auto px-3">
+      <div className="flex-grow overflow-y-auto">
         {users.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center p-8">
-            <div className="text-6xl mb-4">💌</div>
-            <p className="font-korean-heading text-gray-600 mb-2">아직 매칭된 대화가 없습니다</p>
-            <p className="font-korean-body text-gray-500 text-sm">
+            <span className="material-symbols-outlined text-4xl text-zinc-300 mb-2">chat_bubble</span>
+            <p className="font-label-md text-on-surface mb-1">아직 매칭된 대화가 없습니다</p>
+            <p className="font-body-md text-on-surface-variant text-sm">
               투표에서 서로 선택하면 채팅이 활성화됩니다
             </p>
           </div>
         ) : (
-          <div className="space-y-3 pb-3">
+          <div>
             {users.map((user, index) => (
-              <button
+              <div
                 key={user.id}
                 onClick={() => onSelectUser(user.id)}
-                className={`relative w-full p-4 rounded-2xl transition-all transform hover:scale-102 hover:-rotate-1 shadow-lg border-3 border-white ${
+                className={`flex items-center p-4 gap-4 cursor-pointer transition-colors ${
                   selectedUserId === user.id
-                    ? 'bg-gradient-to-br from-pink-100 to-purple-100'
-                    : 'bg-white hover:shadow-xl'
+                    ? 'bg-pink-50 border-l-4 border-pink-600 hover:bg-pink-100'
+                    : 'hover:bg-zinc-50 border-l-4 border-transparent'
                 }`}
-                style={{
-                  transform: `rotate(${index % 2 === 0 ? '0.5deg' : '-0.5deg'})`,
-                }}
               >
-                {/* Tape decoration on selected */}
-                {selectedUserId === user.id && (
-                  <div className="absolute -top-2 left-1/4 w-16 h-6 bg-white/30 backdrop-blur-sm border-y border-white/50 transform -rotate-6" />
-                )}
-
-                <div className="flex items-center gap-3">
-                  {/* Profile Image */}
-                  <div className="relative flex-shrink-0">
-                    <div
-                      className="w-14 h-14 rounded-full flex items-center justify-center text-white font-korean-heading border-3 border-white shadow-md"
-                      style={{
-                        background: `linear-gradient(135deg, ${['#FFB3D9', '#A8E6FF', '#D9B3FF', '#FFE97F'][index % 4]} 0%, ${['#FF69B4', '#6EC1E4', '#B388EB', '#FFD93D'][index % 4]} 100%)`,
-                      }}
-                    >
-                      {user.name}
-                    </div>
-                    {user.unreadCount > 0 && (
-                      <div className="absolute -top-1 -right-1 w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-white shadow-md">
-                        {user.unreadCount}
-                      </div>
-                    )}
+                <div className="relative flex-shrink-0">
+                  <div
+                    className="w-14 h-14 rounded-full flex items-center justify-center text-white font-headline-md shadow-sm"
+                    style={{
+                      background: `linear-gradient(135deg, ${['#FFB3D9', '#A8E6FF', '#D9B3FF', '#FFE97F'][index % 4]} 0%, ${['#FF69B4', '#6EC1E4', '#B388EB', '#FFD93D'][index % 4]} 100%)`,
+                    }}
+                  >
+                    {user.name.charAt(0)}
                   </div>
-
-                  {/* User Info */}
-                  <div className="flex-1 text-left min-w-0">
-                    <div className="flex items-center justify-between mb-1">
-                      <h3 className="font-korean-heading text-gray-900 truncate">{user.name}</h3>
-                      <span className="font-korean-body text-gray-500 text-xs flex-shrink-0 ml-2">
-                        {user.timestamp}
-                      </span>
-                    </div>
-                    <p
-                      className={`font-korean-body text-sm truncate ${
-                        user.unreadCount > 0 ? 'text-gray-900 font-medium' : 'text-gray-600'
-                      }`}
-                    >
-                      {user.lastMessage}
-                    </p>
-                  </div>
+                  {user.unreadCount > 0 ? (
+                    <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
+                  ) : (
+                    <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-zinc-300 border-2 border-white rounded-full"></div>
+                  )}
                 </div>
-              </button>
+
+                <div className="flex-grow min-w-0">
+                  <div className="flex justify-between items-baseline mb-1">
+                    <h3 className="font-label-md text-label-md text-on-surface truncate">{user.name}</h3>
+                    <span className="text-xs text-on-surface-variant flex-shrink-0">{user.timestamp}</span>
+                  </div>
+                  <p className={`font-body-md text-sm truncate ${user.unreadCount > 0 ? 'text-on-surface font-medium' : 'text-on-surface-variant'}`}>
+                    {user.lastMessage}
+                  </p>
+                </div>
+                
+                {user.unreadCount > 0 && selectedUserId !== user.id && (
+                  <div className="w-2.5 h-2.5 bg-pink-600 rounded-full flex-shrink-0"></div>
+                )}
+              </div>
             ))}
           </div>
         )}
       </div>
-    </div>
+    </aside>
   );
 }

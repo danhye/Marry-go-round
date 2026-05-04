@@ -1,4 +1,4 @@
-import { MessageCircle, ChevronRight } from 'lucide-react';
+import { ChevronRight, MessageCircle } from 'lucide-react';
 import { Header } from './Header';
 
 interface ChatRoom {
@@ -26,9 +26,9 @@ interface ChatListPageProps {
 const chatRooms: ChatRoom[] = [
   {
     id: 1,
-    name: '김지은',
-    avatar: '지은',
-    lastMessage: '주말에 시간 되시면 커피 한잔 어떠세요?',
+    name: '김지윤',
+    avatar: '지윤',
+    lastMessage: '주말에 시간 괜찮으시면 커피 한잔 어떠세요?',
     timestamp: '2분 전',
     unreadCount: 2,
   },
@@ -36,7 +36,7 @@ const chatRooms: ChatRoom[] = [
     id: 2,
     name: '이민준',
     avatar: '민준',
-    lastMessage: '오늘 대화 정말 즐거웠어요!',
+    lastMessage: '오늘 대화 정말 즐거웠어요.',
     timestamp: '1시간 전',
     unreadCount: 0,
   },
@@ -44,7 +44,7 @@ const chatRooms: ChatRoom[] = [
     id: 3,
     name: '박서연',
     avatar: '서연',
-    lastMessage: '다음에 같이 전시회 가요',
+    lastMessage: '다음에 같이 전시 보러 가요.',
     timestamp: '3시간 전',
     unreadCount: 1,
   },
@@ -52,7 +52,7 @@ const chatRooms: ChatRoom[] = [
     id: 4,
     name: '최도윤',
     avatar: '도윤',
-    lastMessage: '추천해주신 음악 들어봤어요. 좋네요!',
+    lastMessage: '추천해주신 음악 들어봤어요. 좋네요.',
     timestamp: '어제',
     unreadCount: 0,
   },
@@ -71,7 +71,7 @@ export function ChatListPage({
   onNotificationNavigate
 }: ChatListPageProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cream-50 via-pink-50/30 to-purple-50/30">
+    <div className="min-h-screen bg-gradient-to-br from-cream-50 via-pink-50/30 to-purple-50/30 pt-20">
       <Header
         isLoggedIn={isLoggedIn}
         onLoginToggle={onLoginToggle}
@@ -126,9 +126,7 @@ export function ChatListPage({
           <div className="text-center py-12">
             <MessageCircle className="w-16 h-16 text-gray-300 mx-auto mb-4" />
             <p className="text-gray-500">아직 대화가 없습니다</p>
-            <p className="text-gray-400 text-sm mt-2">
-              소개팅 세션에서 만난 사람과 대화를 시작해보세요
-            </p>
+            <p className="text-gray-400 text-sm mt-2">소개팅 세션에서 만난 사람과 대화를 시작해보세요.</p>
           </div>
         )}
       </div>

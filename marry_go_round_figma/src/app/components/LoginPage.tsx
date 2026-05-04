@@ -1,6 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { FloatingElements } from './ScrapbookDecorations';
+import { useEffect, useRef, useState } from 'react';
 
 interface LoginPageProps {
   onLogin: () => void;
@@ -23,15 +21,15 @@ export function LoginPage({ onLogin, onSignupClick, onPasswordResetClick, onBack
     const newErrors: { email?: string; password?: string } = {};
 
     if (!email) {
-      newErrors.email = '이메일을 입력해주세요';
+      newErrors.email = '이메일을 입력해주세요.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = '올바른 이메일 형식이 아닙니다';
+      newErrors.email = '올바른 이메일 형식이 아닙니다.';
     }
 
     if (!password) {
-      newErrors.password = '비밀번호를 입력해주세요';
+      newErrors.password = '비밀번호를 입력해주세요.';
     } else if (password.length < 6) {
-      newErrors.password = '비밀번호는 최소 6자 이상이어야 합니다';
+      newErrors.password = '비밀번호는 최소 6자 이상이어야 합니다.';
     }
 
     setErrors(newErrors);
@@ -49,152 +47,130 @@ export function LoginPage({ onLogin, onSignupClick, onPasswordResetClick, onBack
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#FFF8E7] via-[#FFFBF5] to-[#F0E5FF] relative">
-      <FloatingElements />
+    <div className="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+      <header className="bg-white fixed top-0 w-full z-50 border-b border-zinc-100 shadow-sm flex justify-between items-center px-6 h-16 mx-auto">
+        <div className="flex items-center gap-2 cursor-pointer" onClick={onBack}>
+          <img src="/logo.png" alt="Marry Go Round 로고" className="h-8 w-auto object-contain" />
+          <span className="text-xl font-bold tracking-tight text-pink-600 font-display-lg hidden md:block">Marry Go Round</span>
+        </div>
+        <nav className="hidden md:flex gap-6 items-center">
+          <button onClick={onSignupClick} className="font-headline-md text-sm font-medium text-zinc-500 hover:text-pink-600 transition-colors active:opacity-80">
+            회원가입
+          </button>
+        </nav>
+      </header>
 
-      <div className="container mx-auto px-4 py-12 relative z-10">
-        {/* Back button */}
-        <button
-          onClick={onBack}
-          className="mb-8 flex items-center gap-2 text-gray-700 hover:text-pink-500 transition-colors font-korean-body"
-        >
-          <ArrowLeft className="w-5 h-5" />
-          돌아가기
-        </button>
-
-        <div className="max-w-md mx-auto">
-          {/* Title with decorative elements */}
-          <div className="text-center mb-8 relative">
-            <span className="absolute -top-4 left-1/4 text-3xl animate-pulse">✨</span>
-            <span className="absolute -top-4 right-1/4 text-3xl animate-pulse" style={{ animationDelay: '0.5s' }}>💕</span>
-            <h1 className="text-4xl md:text-5xl text-gray-900 font-english-bold tracking-tight mb-3">
-              <span className="text-[#FF69B4]">Welcome Back!</span>
-            </h1>
-            <p className="text-gray-600 font-korean-body text-lg">
-              Marry Go Round에 오신 것을 환영합니다
+      <main className="flex-grow flex flex-col lg:flex-row pt-16 min-h-[calc(100vh-80px)]">
+        <div className="hidden lg:flex lg:w-5/12 bg-pink-600 relative overflow-hidden flex-col p-12 justify-center text-white">
+          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-white to-transparent" />
+          <div className="relative z-10 space-y-6 max-w-md">
+            <h1 className="font-display-lg text-display-lg leading-tight">다시 만나서 반가워요.</h1>
+            <p className="font-body-lg text-body-lg text-pink-100">
+              로그인하고 나에게 맞는 소개팅 세션과 이어진 대화를 확인해보세요.
             </p>
-            {/* Decorative underline */}
-            <svg className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3/4 h-4" viewBox="0 0 400 20" preserveAspectRatio="none">
-              <path d="M5 12 Q100 8, 200 12 T395 12" stroke="#FFD93D" strokeWidth="5" fill="none" strokeLinecap="round"/>
-            </svg>
           </div>
+        </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email Input Card */}
-            <div
-              className="relative rounded-2xl p-6 shadow-xl border-4 transform -rotate-1 hover:rotate-0 transition-transform"
-              style={{
-                backgroundColor: '#FFB3D9',
-                borderColor: '#FF69B4',
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-                backgroundBlendMode: 'multiply',
-              }}
-            >
-              <div className="absolute -top-1 -right-1 w-8 h-8 bg-white/30 transform rotate-45 origin-bottom-left"></div>
-              <label className="block text-gray-900 mb-3 font-korean-heading text-lg">📧 이메일</label>
-              <div className="relative">
+        <div className="w-full lg:w-7/12 flex flex-col justify-center bg-surface-container-lowest">
+          <div className="w-full max-w-md mx-auto p-8 sm:p-12">
+            <div className="mb-10 text-center lg:text-left">
+              <h2 className="font-headline-lg text-headline-lg text-on-surface">로그인</h2>
+              <p className="mt-2 font-body-md text-body-md text-on-surface-variant">
+                계정에 등록한 이메일과 비밀번호를 입력해주세요.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label className="block font-label-md text-label-md text-on-surface mb-2" htmlFor="email">이메일</label>
                 <input
                   ref={emailInputRef}
                   type="email"
+                  id="email"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
                     setErrors({ ...errors, email: undefined });
                   }}
-                  className={`w-full px-4 py-3 border-3 rounded-2xl focus:outline-none focus:ring-2 transition-all font-korean-body shadow-md bg-white ${
-                    errors.email
-                      ? 'border-red-300 focus:ring-red-200'
-                      : 'border-white focus:ring-pink-200 focus:border-pink-400'
+                  className={`block w-full px-4 py-3 rounded-lg border bg-surface-bright text-on-surface focus:ring-2 focus:outline-none transition-colors font-body-md text-body-md ${
+                    errors.email ? 'border-red-300 focus:border-red-500 focus:ring-red-200' : 'border-zinc-300 focus:border-pink-500 focus:ring-pink-200'
                   }`}
-                  placeholder="email@example.com"
+                  placeholder="you@example.com"
                 />
+                {errors.email && <p className="mt-1 text-sm text-red-500 font-body-md">{errors.email}</p>}
               </div>
-              {errors.email && (
-                <p className="mt-2 font-korean-body text-sm text-red-700 bg-white/70 px-3 py-1 rounded-xl">{errors.email}</p>
-              )}
-            </div>
 
-            {/* Password Input Card */}
-            <div
-              className="relative rounded-2xl p-6 shadow-xl border-4 transform rotate-1 hover:rotate-0 transition-transform"
-              style={{
-                backgroundColor: '#A8E6FF',
-                borderColor: '#6EC1E4',
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-                backgroundBlendMode: 'multiply',
-              }}
-            >
-              <div className="absolute -top-1 -right-1 w-8 h-8 bg-white/30 transform rotate-45 origin-bottom-left"></div>
-              <label className="block text-gray-900 mb-3 font-korean-heading text-lg">🔒 비밀번호</label>
-              <div className="relative">
+              <div>
+                <label className="block font-label-md text-label-md text-on-surface mb-2" htmlFor="password">비밀번호</label>
                 <input
                   type="password"
+                  id="password"
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value);
                     setErrors({ ...errors, password: undefined });
                   }}
-                  className={`w-full px-4 py-3 border-3 rounded-2xl focus:outline-none focus:ring-2 transition-all font-korean-body shadow-md bg-white ${
-                    errors.password
-                      ? 'border-red-300 focus:ring-red-200'
-                      : 'border-white focus:ring-pink-200 focus:border-pink-400'
+                  className={`block w-full px-4 py-3 rounded-lg border bg-surface-bright text-on-surface focus:ring-2 focus:outline-none transition-colors font-body-md text-body-md ${
+                    errors.password ? 'border-red-300 focus:border-red-500 focus:ring-red-200' : 'border-zinc-300 focus:border-pink-500 focus:ring-pink-200'
                   }`}
-                  placeholder="비밀번호를 입력하세요"
+                  placeholder="비밀번호를 입력해주세요"
                 />
+                {errors.password && <p className="mt-1 text-sm text-red-500 font-body-md">{errors.password}</p>}
               </div>
-              {errors.password && (
-                <p className="mt-2 font-korean-body text-sm text-red-700 bg-white/70 px-3 py-1 rounded-xl">{errors.password}</p>
-              )}
-            </div>
 
-            {/* Forgot Password Link */}
-            <div className="text-center">
-              <button
-                type="button"
-                onClick={onPasswordResetClick}
-                className="font-korean-body text-sm text-gray-700 hover:text-pink-600 transition-colors inline-flex items-center gap-1"
-              >
-                <span>🔑</span> 비밀번호를 잊으셨나요?
-              </button>
-            </div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <input
+                    id="remember-me"
+                    name="remember-me"
+                    type="checkbox"
+                    className="h-4 w-4 rounded border-zinc-300 text-pink-600 focus:ring-pink-500"
+                  />
+                  <label htmlFor="remember-me" className="ml-2 block text-sm text-on-surface-variant font-body-md">
+                    로그인 상태 유지
+                  </label>
+                </div>
 
-            {/* Login Button */}
-            <div className="relative">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-2xl opacity-60 animate-pulse">👇</div>
+                <button
+                  type="button"
+                  onClick={onPasswordResetClick}
+                  className="font-label-md text-sm text-pink-600 hover:text-pink-700 transition-colors"
+                >
+                  비밀번호 찾기
+                </button>
+              </div>
+
               <button
                 type="submit"
-                className="relative w-full py-4 bg-gradient-to-r from-[#FFB3D9] to-[#D9B3FF] text-white rounded-2xl hover:scale-105 hover:rotate-1 transition-all transform shadow-xl hover:shadow-2xl border-4 border-white font-korean-heading text-lg overflow-visible"
+                className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm font-label-md text-white bg-pink-600 hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transition-colors text-lg"
               >
-                <span className="absolute -top-2 -right-2 text-2xl">✨</span>
                 로그인
               </button>
-            </div>
-          </form>
+            </form>
 
-          {/* Signup Link */}
-          <div
-            className="mt-8 p-6 rounded-2xl border-4 shadow-lg transform -rotate-1 hover:rotate-0 transition-transform text-center"
-            style={{
-              backgroundColor: '#FFE97F',
-              borderColor: '#FFD93D',
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' /%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-              backgroundBlendMode: 'multiply',
-            }}
-          >
-            <div className="absolute -top-1 -right-1 w-8 h-8 bg-white/30 transform rotate-45 origin-bottom-left"></div>
-            <p className="font-korean-body text-gray-800 mb-3">
-              아직 회원이 아니신가요? 💫
-            </p>
-            <button
-              type="button"
-              onClick={onSignupClick}
-              className="px-6 py-2 bg-gradient-to-r from-[#D9B3FF] to-[#B388EB] text-white rounded-xl hover:scale-105 transition-all border-3 border-white shadow-md font-korean-heading"
-            >
-              회원가입하기
-            </button>
+            <div className="mt-8 text-center">
+              <p className="font-body-md text-sm text-on-surface-variant">
+                아직 계정이 없으신가요?{' '}
+                <button
+                  type="button"
+                  onClick={onSignupClick}
+                  className="font-label-md text-pink-600 hover:text-pink-700 transition-colors"
+                >
+                  회원가입
+                </button>
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </main>
+
+      <footer className="bg-zinc-50 border-t border-zinc-200 w-full py-6 flex flex-col md:flex-row justify-between items-center px-8 z-10 relative">
+        <div className="flex gap-4 mt-4 md:mt-0">
+          <a className="font-headline-md text-xs text-zinc-500 hover:text-pink-600 underline" href="#">개인정보처리방침</a>
+          <a className="font-headline-md text-xs text-zinc-500 hover:text-pink-600 underline" href="#">이용약관</a>
+          <a className="font-headline-md text-xs text-zinc-500 hover:text-pink-600 underline" href="#">도움말</a>
+        </div>
+      </footer>
     </div>
   );
 }

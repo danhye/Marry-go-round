@@ -71,7 +71,7 @@ export function ChatInterface({ onBack }: ChatInterfaceProps) {
   return (
     <div className="flex flex-col h-screen bg-gradient-to-br from-cream-50 via-pink-50/30 to-purple-50/30">
       {/* Top Bar */}
-      <div className="bg-white/90 backdrop-blur-sm border-b border-pink-100 px-4 py-3 shadow-sm">
+      <div className="bg-white border-b border-pink-100 px-4 py-3 shadow-sm">
         <div className="container mx-auto max-w-4xl flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
