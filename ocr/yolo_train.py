@@ -1,3 +1,6 @@
+"""
+가상의 데이터를 바탕으로 YOLO 학습 진행
+"""
 from ultralytics import YOLO
 # SAVE_DIR = "./model"
 # os.makedirs(f"{SAVE_DIR}/yolo", exist_ok=True)

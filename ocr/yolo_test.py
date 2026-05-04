@@ -1,3 +1,6 @@
+"""
+훈련된 모델 테스트하는 코드
+"""
 from ultralytics import YOLO
 import os
 

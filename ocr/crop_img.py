@@ -1,3 +1,6 @@
+"""
+신분증 이미지를 인식된 객체를 바탕으로 자르는 코드
+"""
 import os
 from PIL import Image, ImageDraw
 from ultralytics import YOLO

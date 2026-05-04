@@ -1,3 +1,6 @@
+"""
+가상의 신분증 이미지 생성 코드
+"""
 import os
 import random
 import string
