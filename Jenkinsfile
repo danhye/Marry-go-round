@@ -1,15 +1,11 @@
 pipeline {
     agent any
     stages {
-        stage('Checkout') {
+        stage('Server Check') {
             steps {
-                echo 'Checking out from GitLab...'
-            }
-        }
-        stage('Build') {
-            steps {
-                sh 'chmod +x ./gradlew'
-                sh './gradlew clean build -x test' // 테스트 제외하고 빌드
+                sh 'docker --version'
+                sh 'java -version'
+                echo '서버 인프라 버전 체크.'
             }
         }
     }
