@@ -7,8 +7,8 @@ from ultralytics import YOLO
 
 # 1. 설정
 model_path = 'runs/detect/id_model_v1-13/weights/best.pt'
-# test_folder = './dataset3/test/images'
-test_folder = r"C:\Users\SSAFY\Downloads\sin3.jpg"
+test_folder = './dataset3/test/images'
+# test_folder = r"C:\Users\SSAFY\Downloads\sin3.jpg"
 save_root = './cropped_results' # 자른 이미지가 저장될 루트 폴더
 os.makedirs(save_root, exist_ok=True)
 
