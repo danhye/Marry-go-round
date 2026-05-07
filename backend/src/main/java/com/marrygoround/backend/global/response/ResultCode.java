@@ -43,7 +43,14 @@ public enum ResultCode {
     TOKEN_MISSING(HttpStatus.UNAUTHORIZED, 5000, "접근 토큰이 없습니다."),
     TOKEN_INVALID(HttpStatus.UNAUTHORIZED, 5001, "유효하지 않은 접근 토큰입니다."),
     TOKEN_EXPIRED(HttpStatus.UNAUTHORIZED, 5002, "접근 토큰이 만료되었습니다."),
-    UNAUTHORIZED_ACCESS(HttpStatus.UNAUTHORIZED, 5003, "인증되지 않은 접근입니다.");
+    UNAUTHORIZED_ACCESS(HttpStatus.UNAUTHORIZED, 5003, "인증되지 않은 접근입니다."),
+
+    // 라운드/OpenVidu 7000번대
+    ROUND_PAIRING_NOT_FOUND(HttpStatus.NOT_FOUND, 7000, "라운드 페어링 정보를 찾을 수 없습니다."),
+    ROUND_PAIRING_SAVE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, 7001, "라운드 페어링 정보 저장에 실패했습니다."),
+    OPENVIDU_SESSION_NOT_FOUND(HttpStatus.NOT_FOUND, 7002, "OpenVidu 세션을 찾을 수 없습니다."),
+    OPENVIDU_SESSION_CREATE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, 7003, "OpenVidu 세션 생성에 실패했습니다."),
+    OPENVIDU_TOKEN_CREATE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, 7004, "OpenVidu 토큰 발급에 실패했습니다.");
 
     private final HttpStatus status;
     private final int code;
