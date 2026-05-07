@@ -14,6 +14,7 @@
 
 1. 루트의 `.env.example`을 복사해서 루트 `.env` 생성
 2. 값 채우기
+  - `SPRING_IMAGE`: 배포할 Spring 이미지 태그 (Jenkins가 자동 갱신)
   - `AI_SERVER_BASE_URL`: 별도 AI 서버 주소
   - `POSTGRES_PASSWORD`, `REDIS_PASSWORD`, `JWT_SECRET_KEY` 보안값
 3. 실행
@@ -24,11 +25,12 @@ docker compose up -d --build
 
 ## 배포 갱신
 
-1. 백엔드 코드 변경 후 재빌드
-2. 재배포
+1. Jenkins가 이미지 빌드/푸시 후 `SPRING_IMAGE`를 자동 갱신
+2. 서버에서 재배포
 
 ```bash
-docker compose up -d --build
+docker compose --env-file .env pull
+docker compose --env-file .env up -d
 ```
 
 ## 점검 명령어
