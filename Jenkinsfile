@@ -4,7 +4,7 @@ pipeline {
     environment {
         REGISTRY = 'docker.io'
         IMAGE_NAME = 'your-id/marry-go-round-api'
-        APP_DIR = '.'
+        APP_DIR = './backend'
         DEPLOY_HOST = 'your.deploy.host'
         DEPLOY_USER = 'ubuntu'
         DEPLOY_DIR = '/opt/marry-go-round'

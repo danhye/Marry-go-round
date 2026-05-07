@@ -18,7 +18,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: marry-go-round-api:local
+    image: ${SPRING_IMAGE:-marry-go-round-api:local}
     container_name: marry-go-round-api
     restart: unless-stopped
     env_file:
