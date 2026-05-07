@@ -1,33 +1,33 @@
-# node modules
+# dependencies
 node_modules/
 
-# build 결과물
+# build outputs
 dist/
 build/
 
-# vite 캐시
+# vite cache
 .vite/
 
-# 환경 변수
+# environment variables
 .env
 .env.local
 .env.*.local
 
-# 로그 파일
+# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# OS 파일
+# OS files
 .DS_Store
 Thumbs.db
 
-# IDE 설정 파일
+# IDE settings
 .vscode/
 .idea/
 
-# package lock (팀 정책에 따라 선택)
+# package lock
 package-lock.json
 
-# 기타
+# coverage
 coverage/
