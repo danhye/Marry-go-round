@@ -35,7 +35,12 @@ pipeline {
 
         stage('Health Check') {
             steps {
-                sh 'curl -fsS http://localhost/actuator/health'
+                script {
+                    retry(10) {
+                        sh 'sleep 10'
+                        sh 'curl -fsS http://localhost/actuator/health'
+                    }
+                }
             }
         }
     }
