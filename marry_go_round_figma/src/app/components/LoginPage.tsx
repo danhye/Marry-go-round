@@ -63,10 +63,14 @@ export function LoginPage({ onLogin, onSignupClick, onPasswordResetClick, onBack
       <main className="flex-grow flex flex-col lg:flex-row pt-16 min-h-[calc(100vh-80px)]">
         <div className="hidden lg:flex lg:w-5/12 bg-pink-600 relative overflow-hidden flex-col p-12 justify-center text-white">
           <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-white to-transparent" />
-          <div className="relative z-10 space-y-6 max-w-md">
-            <h1 className="font-display-lg text-display-lg leading-tight">다시 만나서 반가워요.</h1>
-            <p className="font-body-lg text-body-lg text-pink-100">
-              로그인하고 나에게 맞는 소개팅 세션과 이어진 대화를 확인해보세요.
+          <div className="relative z-10 space-y-6 max-w-lg">
+            <h1 className="font-display-lg text-[52px] leading-[62px] xl:text-display-lg xl:leading-[72px] break-keep">
+              <span className="block whitespace-nowrap">다시 만나서</span>
+              <span className="block whitespace-nowrap">반가워요.</span>
+            </h1>
+            <p className="font-body-lg text-body-lg leading-8 text-pink-100 break-keep">
+              <span className="block whitespace-nowrap">로그인하고 나에게 맞는</span>
+              <span className="block whitespace-nowrap">소개팅 세션과 이어진 대화를 확인해보세요.</span>
             </p>
           </div>
         </div>

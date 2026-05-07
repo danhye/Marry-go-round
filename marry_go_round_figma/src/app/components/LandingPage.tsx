@@ -25,7 +25,7 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
           <div className="hidden md:flex items-center gap-4">
             <button
               onClick={onLogin}
-              className="text-zinc-500 hover:text-pink-500 transition-colors hover:bg-zinc-50 rounded-md px-4 py-2 active:scale-95 duration-200 ease-in-out font-medium"
+              className="bg-white text-pink-600 border-2 border-pink-400 px-6 py-2 rounded-lg font-medium hover:bg-pink-50 transition-colors active:scale-95 duration-200 ease-in-out"
             >
               로그인
             </button>
@@ -42,11 +42,6 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
       <main className="flex-grow flex flex-col items-center w-full max-w-[1280px] mx-auto px-6 py-8 md:py-12 gap-16">
         <section className="w-full relative overflow-hidden rounded-3xl bg-surface-container-lowest shadow-[0_8px_30px_rgba(0,0,0,0.08)] flex flex-col items-center justify-center p-12 md:p-24 text-center">
           <div className="flex flex-col items-center gap-6 z-10 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md">
-              <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1", fontSize: "18px" }}>auto_awesome</span>
-              다음 세션 참여하기
-            </div>
-
             <h1 className="font-display-lg text-[40px] md:text-display-lg text-on-surface leading-tight">
               한 번의 대화로<br />
               <span className="text-primary">새로운 인연을 만나보세요</span>
@@ -59,14 +54,13 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
             <div className="flex items-center gap-4 mt-6">
               <button
                 onClick={onSignupClick}
-                className="bg-pink-600 text-white px-8 py-4 rounded-xl font-label-md text-label-md shadow-[0_4px_14px_rgba(219,39,119,0.4)] hover:bg-pink-700 transition-all active:scale-95 flex items-center gap-2"
+                className="bg-pink-600 text-white px-8 py-4 rounded-xl font-label-md text-label-md shadow-[0_4px_14px_rgba(219,39,119,0.4)] hover:bg-pink-700 transition-all active:scale-95"
               >
                 시작하기
-                <span className="material-symbols-outlined">arrow_forward</span>
               </button>
               <button
                 onClick={onLogin}
-                className="bg-surface-container-high text-on-surface px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-surface-variant transition-all active:scale-95"
+                className="bg-white text-pink-600 border-2 border-pink-400 px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-pink-50 transition-all active:scale-95"
               >
                 로그인
               </button>

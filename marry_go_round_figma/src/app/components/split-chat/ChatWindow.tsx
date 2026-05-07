@@ -7,6 +7,7 @@ interface MatchedUser {
   id: number;
   name: string;
   age: number;
+  image: string;
   lastMessage: string;
   timestamp: string;
   unreadCount: number;
@@ -178,9 +179,11 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
             onClick={() => setShowProfile(!showProfile)}
             className="flex items-center gap-4 hover:opacity-80 transition-opacity"
           >
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white flex-shrink-0 font-headline-md shadow-sm">
-              {selectedUser.name.charAt(0)}
-            </div>
+            <img
+              src={selectedUser.image}
+              alt={`${selectedUser.name} 프로필`}
+              className="w-10 h-10 rounded-full object-cover object-top border-2 border-white flex-shrink-0 shadow-sm"
+            />
             <div className="text-left">
               <h2 className="font-label-md text-label-md text-on-surface flex items-center gap-1">
                 {selectedUser.name}
@@ -236,9 +239,11 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
               {/* Message Bubble */}
               <div className={`flex items-end gap-3 max-w-[80%] ${message.sender === 'me' ? 'self-end flex-row-reverse ml-auto' : ''}`}>
                 {message.sender === 'other' && (
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white flex-shrink-0 text-xs shadow-sm">
-                    {selectedUser.name.charAt(0)}
-                  </div>
+                  <img
+                    src={selectedUser.image}
+                    alt={`${selectedUser.name} 프로필`}
+                    className="w-8 h-8 rounded-full object-cover object-top border border-white flex-shrink-0 shadow-sm"
+                  />
                 )}
                 
                 <div 
@@ -269,9 +274,11 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
           {/* Typing Indicator */}
           {isTyping && (
             <div className="flex items-end gap-3 max-w-[80%]">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white flex-shrink-0 text-xs shadow-sm">
-                {selectedUser.name.charAt(0)}
-              </div>
+              <img
+                src={selectedUser.image}
+                alt={`${selectedUser.name} 프로필`}
+                className="w-8 h-8 rounded-full object-cover object-top border border-white flex-shrink-0 shadow-sm"
+              />
               <div className="bg-white rounded-2xl rounded-bl-sm border border-zinc-200 p-4 shadow-sm">
                 <div className="flex items-center gap-1">
                   <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce"></div>

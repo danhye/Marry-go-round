@@ -9,14 +9,14 @@ export function MemoArea({ value, onChange }: MemoAreaProps) {
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
-        <FileText className="w-4 h-4 text-gray-400" />
-        <label className="text-gray-300 text-sm">대화 메모</label>
+        <FileText className="w-4 h-4 text-zinc-400" />
+        <label className="font-label-md text-sm text-zinc-600">대화 메모</label>
       </div>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="대화를 위한 메모를 작성해보세요"
-        className="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent resize-none"
+        className="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-xl text-on-surface placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-pink-200 focus:border-pink-400 resize-none font-body-md text-body-md transition-all"
         rows={3}
       />
     </div>

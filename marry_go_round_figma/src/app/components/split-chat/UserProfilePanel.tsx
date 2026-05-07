@@ -2,6 +2,7 @@ interface MatchedUser {
   id: number;
   name: string;
   age: number;
+  image: string;
   lastMessage: string;
   timestamp: string;
   unreadCount: number;

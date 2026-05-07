@@ -1,38 +1,41 @@
-import { useState, useEffect } from 'react';
-import { User, Flag, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertTriangle, Flag, FileText, Mic, OctagonAlert, PhoneOff, Video } from 'lucide-react';
 
 interface VideoCallInterfaceProps {
   onExit: () => void;
 }
 
+const partnerImage =
+  'https://lh3.googleusercontent.com/aida-public/AB6AXuAzibU0b9Gd_S0SwZ91c4whslhgzkjM4p2pPmUq-nXyWvz0cszPM3sSUup0KM4VkVBHldZ2tLcDCBs4765xkF7nW41MAlFD7nAsImyU-dfp2RJ1HX9PHwQnP676KdrHNSXAVafQXUFW6Rwi9vdPWhzSUzC8UKse-hgpWbjij3MGF85RyX6q9M5GbuHHMQC3bLZ8UevoxMT_iWl3VQm0FPjvUcamMiWmJndWr2GSPtJ3vVERhSTOZDPp29lRyuTNxYKBCWCvEAGYJ2s7';
+
+const myImage =
+  'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1000&q=80';
+
+const partnerProfile = {
+  name: 'Ji-eun',
+  age: 28,
+  nickname: 'jieun_28',
+  birthday: '1997.04.12',
+  mbti: 'ENFP',
+  physical: '163cm',
+  job: '마케터',
+  interests: ['음악', '전시', '카페'],
+  intro:
+    '대화를 진심으로 나누는 마케터입니다. 주말에는 예쁜 카페를 찾아다니거나 전시회를 보는 것을 좋아해요. 함께 즐거운 대화를 나눠봐요!',
+};
+
 export function VideoCallInterface({ onExit }: VideoCallInterfaceProps) {
-  const [showProfilePanel, setShowProfilePanel] = useState(false);
   const [memo, setMemo] = useState('');
-  const [timeRemaining, setTimeRemaining] = useState(5 * 60); // 5 minutes in seconds
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [reportDetail, setReportDetail] = useState('');
+  const [timeRemaining, setTimeRemaining] = useState(3 * 60 + 39);
 
-  // Mock partner data
-  const partnerProfile = {
-    nickname: '지은',
-    age: 28,
-    gender: '여성',
-    occupation: '마케터',
-    interests: ['음악', '전시회', '카페'],
-    bio: '음악과 전시회를 좋아하는 마케터입니다. 새로운 사람들과의 만남을 기대하고 있어요.',
-  };
-
-  // Timer countdown
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return prev - 1;
-      });
+    const timer = window.setInterval(() => {
+      setTimeRemaining((prev) => Math.max(prev - 1, 0));
     }, 1000);
 
-    return () => clearInterval(timer);
+    return () => window.clearInterval(timer);
   }, []);
 
   const formatTime = (seconds: number) => {
@@ -42,168 +45,209 @@ export function VideoCallInterface({ onExit }: VideoCallInterfaceProps) {
   };
 
   const handleReport = () => {
-    if (confirm('이 사용자를 신고하시겠습니까?')) {
-      alert('신고가 접수되었습니다.');
-    }
+    setShowReportModal(true);
+  };
+
+  const handleSubmitReport = () => {
+    setShowReportModal(false);
+    setReportDetail('');
+    window.alert('신고가 접수되었습니다.');
   };
 
   return (
-    <div className="fixed inset-0 bg-gray-900 flex transition-all duration-300">
-      {/* Left Spacer */}
-      <div className="w-20 flex-shrink-0"></div>
-
-      {/* Profile Panel (pushes content) */}
-      <div
-        className={`bg-white border-r border-gray-200 flex-shrink-0 transition-all duration-300 overflow-hidden ${
-          showProfilePanel ? 'w-40' : 'w-0'
-        }`}
-      >
-        <div className="w-40 h-full flex flex-col">
-          {/* Panel Header */}
-          <div className="flex items-center justify-between p-3 border-b border-gray-200">
-            <h2 className="text-sm text-gray-900 font-korean-heading">프로필</h2>
-            <button
-              onClick={() => setShowProfilePanel(false)}
-              className="p-1 hover:bg-gray-100 rounded-lg transition-colors"
-            >
-              <X className="w-4 h-4 text-gray-600" />
-            </button>
-          </div>
-
-          {/* Profile Content */}
-          <div className="flex-1 overflow-y-auto p-3">
-            <div className="space-y-3">
-              {/* Profile Image Placeholder */}
-              <div className="w-16 h-16 bg-gradient-to-br from-pink-200 to-purple-200 rounded-full mx-auto flex items-center justify-center">
-                <User className="w-8 h-8 text-white" />
+    <main className="h-screen overflow-hidden bg-gradient-to-br from-zinc-50 via-pink-50/40 to-white px-8 py-7 font-body-md">
+      <div className="mx-auto grid h-full w-full max-w-[1320px] grid-cols-[230px_minmax(0,calc((100vh-80px)*8/9))_280px] items-stretch justify-center gap-6">
+        <aside className="h-full min-h-0 overflow-hidden rounded-xl border border-surface-container-low bg-surface-container-lowest p-5 shadow-sm">
+          <div className="flex h-full min-h-0 flex-col gap-4">
+            <div className="flex flex-col items-center gap-3 text-center">
+              <div className="relative">
+                <img
+                  src={partnerImage}
+                  alt="상대 프로필"
+                  className="h-28 w-28 rounded-full border-4 border-white object-cover object-top shadow-sm"
+                />
+                <span className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-white bg-emerald-400" />
               </div>
-
-              {/* Basic Info */}
-              <div className="text-center">
-                <h3 className="text-sm text-gray-900 mb-1 font-korean-heading">
-                  {partnerProfile.nickname}
-                </h3>
-                <p className="text-xs text-gray-600 font-korean-body">
-                  {partnerProfile.age}세 · {partnerProfile.gender}
-                </p>
-              </div>
-
-              {/* Details */}
-              <div className="space-y-2">
-                <div>
-                  <label className="block text-xs text-gray-500 mb-0.5 font-korean-body">직업</label>
-                  <p className="text-xs text-gray-900 font-korean-body">{partnerProfile.occupation}</p>
-                </div>
-
-                <div>
-                  <label className="block text-xs text-gray-500 mb-0.5 font-korean-body">관심사</label>
-                  <div className="flex flex-wrap gap-1">
-                    {partnerProfile.interests.map((interest, index) => (
-                      <span
-                        key={index}
-                        className="px-2 py-0.5 bg-purple-100 text-purple-700 rounded-full text-xs font-korean-body"
-                      >
-                        {interest}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs text-gray-500 mb-0.5 font-korean-body">소개</label>
-                  <p className="text-xs text-gray-700 leading-relaxed font-korean-body">
-                    {partnerProfile.bio}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Video Area */}
-      <div className="flex-1 flex flex-col relative min-w-0">
-        {/* Two equal-sized video feeds */}
-        <div className="flex-1 flex flex-col gap-1 p-1">
-          {/* Partner's Video */}
-          <div className="flex-1 relative bg-gray-800 rounded-lg overflow-hidden">
-            <div className="w-full h-full bg-gradient-to-br from-purple-900 to-pink-900 flex items-center justify-center">
-              <div className="text-white text-center">
-                <User className="w-24 h-24 mx-auto mb-4 opacity-50" />
-                <p className="text-lg opacity-75 font-korean-body">상대방 비디오</p>
+              <div>
+                <h2 className="font-headline-md text-[22px] leading-7 text-on-background">
+                  {partnerProfile.name}, {partnerProfile.age}
+                </h2>
+                <p className="mt-1 font-body-md text-sm text-zinc-500">{partnerProfile.job}</p>
               </div>
             </div>
 
-            {/* Overlay: Profile Button (Top Left) */}
-            <button
-              onClick={() => setShowProfilePanel(true)}
-              className="absolute left-4 top-4 p-3 bg-black/50 hover:bg-black/70 rounded-full transition-colors backdrop-blur-sm"
-              title="프로필 보기"
-            >
-              <User className="w-5 h-5 text-white" />
-            </button>
+            <hr className="border-zinc-200" />
 
-            {/* Overlay: Report Button (Top Right) */}
+            <section className="flex flex-col gap-2">
+              <h3 className="font-label-md text-sm text-zinc-500">기본 정보</h3>
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center justify-between border-b border-zinc-100 py-1.5">
+                  <span className="font-body-md text-xs text-zinc-500">닉네임</span>
+                  <span className="font-body-md text-xs font-medium text-on-background">{partnerProfile.nickname}</span>
+                </div>
+                <div className="flex items-center justify-between border-b border-zinc-100 py-1.5">
+                  <span className="font-body-md text-xs text-zinc-500">생년월일</span>
+                  <span className="font-body-md text-xs font-medium text-on-background">{partnerProfile.birthday}</span>
+                </div>
+                <div className="flex items-center justify-between border-b border-zinc-100 py-1.5">
+                  <span className="font-body-md text-xs text-zinc-500">MBTI</span>
+                  <span className="rounded-md bg-pink-50 px-2 py-0.5 font-body-md text-xs font-medium text-pink-600">
+                    {partnerProfile.mbti}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between py-1.5">
+                  <span className="font-body-md text-xs text-zinc-500">신체 정보</span>
+                  <span className="font-body-md text-xs font-medium text-on-background">{partnerProfile.physical}</span>
+                </div>
+              </div>
+            </section>
+
+            <hr className="border-zinc-200" />
+
+            <section className="flex flex-col gap-2">
+              <h3 className="font-label-md text-sm text-zinc-500">관심사</h3>
+              <div className="flex flex-wrap gap-2">
+                {partnerProfile.interests.map((interest) => (
+                  <span
+                    key={interest}
+                    className="rounded-full border border-pink-100 bg-pink-50 px-2.5 py-1 text-xs font-label-md text-pink-700"
+                  >
+                    {interest}
+                  </span>
+                ))}
+              </div>
+            </section>
+
+            <hr className="border-zinc-200" />
+
+            <section className="min-h-0 flex-1">
+              <h3 className="font-label-md text-sm text-zinc-500">자기소개</h3>
+              <p className="mt-2 max-h-full overflow-hidden rounded-lg bg-zinc-50 p-3 font-body-md text-xs leading-5 text-on-background">
+                {partnerProfile.intro}
+              </p>
+            </section>
+          </div>
+        </aside>
+
+        <section className="grid min-h-0 content-center gap-6">
+          <div className="relative h-[calc((100vh-80px)/2)] max-h-[calc((100vh-80px)/2)] aspect-video overflow-hidden rounded-[24px] border-4 border-white bg-zinc-200 shadow-[0_18px_50px_rgba(31,41,55,0.08)]">
+            <img src={partnerImage} alt="상대방 비디오" className="h-full w-full object-cover object-top" />
+            <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-black/25 px-3 py-1.5 text-xs font-label-md text-white">
+              <span className="h-2 w-2 rounded-full bg-red-500" />
+              상대방 비디오
+            </div>
             <button
+              type="button"
               onClick={handleReport}
-              className="absolute right-4 top-4 px-4 py-2 bg-red-500/80 hover:bg-red-600/90 text-white rounded-lg transition-colors backdrop-blur-sm flex items-center gap-2 font-korean-body text-sm"
+              className="absolute right-5 top-5 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-xs font-label-md text-zinc-700 shadow-sm transition-colors hover:bg-white"
             >
-              <Flag className="w-4 h-4" />
-              신고
+              <Flag className="h-3.5 w-3.5" />
+              신고하기
             </button>
-
-            {/* Overlay: Nickname (Bottom Left) */}
-            <div className="absolute left-4 bottom-4 px-4 py-2 bg-black/50 backdrop-blur-sm rounded-lg">
-              <p className="text-white font-korean-heading">{partnerProfile.nickname}</p>
-            </div>
           </div>
 
-          {/* Current User's Video */}
-          <div className="flex-1 relative bg-gray-800 rounded-lg overflow-hidden">
-            <div className="w-full h-full bg-gradient-to-br from-blue-900 to-teal-900 flex items-center justify-center">
-              <div className="text-white text-center">
-                <User className="w-24 h-24 mx-auto mb-4 opacity-50" />
-                <p className="text-lg opacity-75 font-korean-body">내 비디오</p>
-              </div>
+          <div className="relative h-[calc((100vh-80px)/2)] max-h-[calc((100vh-80px)/2)] aspect-video overflow-hidden rounded-[24px] border-4 border-white bg-zinc-200 shadow-[0_18px_50px_rgba(31,41,55,0.08)]">
+            <img src={myImage} alt="내 비디오" className="h-full w-full object-cover object-center" />
+            <div className="absolute left-5 top-5 rounded-full bg-black/25 px-3 py-1.5 text-xs font-label-md text-white">
+              내 비디오
             </div>
-
-            {/* Overlay: Nickname (Bottom Left) */}
-            <div className="absolute left-4 bottom-4 px-4 py-2 bg-black/50 backdrop-blur-sm rounded-lg">
-              <p className="text-white font-korean-heading">나</p>
+            <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3">
+              <button type="button" aria-label="마이크" className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-zinc-700 shadow-sm">
+                <Mic className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={onExit}
+                aria-label="통화 종료"
+                className="flex h-12 w-12 items-center justify-center rounded-full bg-red-500 text-white shadow-lg transition-colors hover:bg-red-600"
+              >
+                <PhoneOff className="h-5 w-5" />
+              </button>
+              <button type="button" aria-label="비디오" className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-zinc-700 shadow-sm">
+                <Video className="h-5 w-5" />
+              </button>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      {/* Right: Utility Panel (reduced width) */}
-      <div className="w-64 bg-white flex flex-col border-l border-gray-200 flex-shrink-0">
-        {/* Timer */}
-        <div className="p-4 border-b border-gray-200">
-          <div className="text-center">
-            <p className="text-xs text-gray-500 mb-2 font-korean-body">남은 시간</p>
-            <p className={`text-3xl font-mono ${timeRemaining < 60 ? 'text-red-500' : 'text-gray-900'}`}>
+        <aside className="grid h-full min-h-0 grid-rows-[auto_1fr] gap-6">
+          <section className="rounded-[20px] bg-white px-6 py-5 text-center shadow-[0_18px_50px_rgba(31,41,55,0.08)]">
+            <p className="text-xs font-label-md text-zinc-400">남은 시간</p>
+            <p className="mt-1 font-display-lg text-[36px] leading-[42px] font-bold text-[#8c5260]">
               {formatTime(timeRemaining)}
             </p>
-          </div>
-        </div>
+          </section>
 
-        {/* Memo/Notes Area */}
-        <div className="flex-1 flex flex-col p-4 min-h-0">
-          <label className="text-sm text-gray-700 mb-2 font-korean-heading">메모</label>
-          <textarea
-            value={memo}
-            onChange={(e) => setMemo(e.target.value)}
-            placeholder="대화 내용이나 기억하고 싶은 점을 메모하세요..."
-            className="flex-1 p-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-200 focus:border-transparent resize-none font-korean-body text-sm"
-          />
-          <p className="text-xs text-gray-400 mt-2 font-korean-body">
-            통화 종료 후에도 저장됩니다
-          </p>
-        </div>
+          <section className="flex min-h-0 flex-col rounded-[24px] bg-white p-7 shadow-[0_18px_50px_rgba(31,41,55,0.08)]">
+            <label htmlFor="video-memo" className="flex items-center gap-2 text-sm font-label-md text-zinc-700">
+              <FileText className="h-4 w-4 text-[#8c5260]" />
+              메모
+            </label>
+            <textarea
+              id="video-memo"
+              value={memo}
+              onChange={(event) => setMemo(event.target.value)}
+              maxLength={500}
+              placeholder="지은님과의 대화에서 기억하고 싶은 점을 적어보세요..."
+              className="mt-5 min-h-0 w-full flex-1 resize-none rounded-xl border border-zinc-100 bg-zinc-50 p-4 text-sm leading-6 text-zinc-700 outline-none placeholder:text-zinc-400 focus:border-pink-200 focus:bg-white focus:ring-2 focus:ring-pink-100"
+            />
+            <div className="mt-4 flex justify-between text-xs text-zinc-400">
+              <span>자동 저장됨</span>
+              <span>{memo.length}/500</span>
+            </div>
+          </section>
+        </aside>
       </div>
 
-      {/* Right Spacer */}
-      <div className="w-20 flex-shrink-0"></div>
-    </div>
+      {showReportModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/35 px-6">
+          <div className="w-full max-w-[490px] rounded-[32px] bg-white/95 p-10 shadow-[0_30px_90px_rgba(89,38,62,0.28)] backdrop-blur-md">
+            <div className="mb-7 flex items-center gap-3">
+              <OctagonAlert className="h-6 w-6 text-red-500" />
+              <h2 className="font-headline-md text-[28px] leading-9 text-zinc-900">신고하기</h2>
+            </div>
+
+            <div className="mb-6 flex items-center gap-2 rounded-2xl border border-red-100 bg-red-50/40 px-4 py-4 text-sm font-label-md text-red-600">
+              <AlertTriangle className="h-4 w-4 shrink-0" />
+              신고 제출 시 소개팅방에서 즉시 퇴장 처리됩니다.
+            </div>
+
+            <p className="mb-8 break-keep text-sm leading-6 text-zinc-500">
+              <span className="block whitespace-nowrap">허위 신고 또는 신고 시스템 남용 시</span>
+              <span className="block whitespace-nowrap">서비스 이용에 제한을 받을 수 있습니다.</span>
+            </p>
+
+            <label htmlFor="report-detail" className="mb-3 block text-sm font-label-md text-zinc-400">
+              상세 내용 (필수)
+            </label>
+            <textarea
+              id="report-detail"
+              value={reportDetail}
+              onChange={(event) => setReportDetail(event.target.value)}
+              placeholder="신고 내용을 상세히 작성해 주세요."
+              className="h-36 w-full resize-none rounded-2xl border border-transparent bg-white p-5 text-sm leading-6 text-zinc-700 shadow-[inset_0_0_0_1px_rgba(244,244,245,0.9)] outline-none placeholder:text-zinc-400 focus:border-pink-200 focus:ring-2 focus:ring-pink-100"
+            />
+
+            <div className="mt-8 grid grid-cols-2 gap-4">
+              <button
+                type="button"
+                onClick={() => setShowReportModal(false)}
+                className="rounded-2xl border border-zinc-100 bg-white px-6 py-4 font-label-md text-sm text-zinc-600 transition-colors hover:bg-zinc-50"
+              >
+                취소
+              </button>
+              <button
+                type="button"
+                onClick={handleSubmitReport}
+                disabled={!reportDetail.trim()}
+                className="rounded-2xl bg-pink-300 px-6 py-4 font-label-md text-sm text-white shadow-[0_10px_24px_rgba(244,114,182,0.35)] transition-colors hover:bg-pink-400 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                신고 제출
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
   );
 }

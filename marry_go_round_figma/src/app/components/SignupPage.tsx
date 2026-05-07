@@ -385,8 +385,9 @@ export function SignupPage({ onComplete, onBack, onLogin }: SignupPageProps) {
 
                   <div className="mb-10">
                     <h2 className="font-headline-lg text-headline-lg text-on-surface mb-4">본인 인증</h2>
-                    <p className="font-body-md text-body-md text-on-surface-variant">
-                      안전한 커뮤니티 운영을 위해 주민등록증을 업로드해주세요. 공개 프로필에는 표시되지 않습니다.
+                    <p className="font-body-md text-body-md text-on-surface-variant break-keep max-w-[760px]">
+                      <span className="block">안전한 커뮤니티 운영을 위해 주민등록증을 업로드해주세요.</span>
+                      <span className="block">공개 프로필에는 표시되지 않습니다.</span>
                     </p>
                   </div>
 

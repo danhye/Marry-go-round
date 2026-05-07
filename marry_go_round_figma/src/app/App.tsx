@@ -194,7 +194,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-on-background relative flex flex-col font-body-md">
+    <div className="min-h-screen bg-background text-on-background relative flex flex-col font-body-md pt-20">
       <Header
         isLoggedIn={isLoggedIn}
         onLoginToggle={handleLoginToggle}

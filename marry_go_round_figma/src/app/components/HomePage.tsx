@@ -5,16 +5,17 @@ interface HomePageProps {
 export function HomePage({ onJoin }: HomePageProps) {
   return (
     <>
-      <main className="flex-grow flex flex-col items-center w-full max-w-container-max mx-auto px-6 py-8 md:py-12 gap-12 pt-28">
+      <main className="flex-grow flex flex-col items-center w-full max-w-container-max mx-auto px-6 py-8 md:py-12 gap-12">
         <section className="w-full relative overflow-hidden rounded-3xl bg-surface-container-lowest shadow-sm border border-zinc-100 flex flex-col md:flex-row items-start md:items-center justify-between p-8 md:p-12 gap-8 group">
           <div className="flex flex-col gap-4 max-w-2xl z-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-100 text-pink-900 w-max font-label-md text-label-md">
               <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
               오늘 밤 8시 시작
             </div>
-            <h1 className="font-display-lg text-display-lg text-on-surface">오늘 밤, 새로운 인연을 만나보세요.</h1>
-            <p className="font-body-lg text-body-lg text-on-surface-variant">
-              끝없는 스와이프 대신, 정해진 시간에 시작되는 온라인 소개팅에 참여해보세요. 몇 가지 질문을 바탕으로 어울리는 상대와 짧지만 의미 있는 대화를 나눌 수 있습니다.
+            <h1 className="font-display-lg text-display-lg text-on-surface whitespace-nowrap">새로운 인연을 만나보세요.</h1>
+            <p className="font-body-lg text-body-lg text-on-surface-variant mt-4">
+              끝없는 스와이프 대신, 정해진 시간에 시작되는 온라인 소개팅에 참여해보세요.<br />
+              몇 가지 질문을 바탕으로 어울리는 상대와 짧지만 의미 있는 대화를 나눌 수 있습니다.
             </p>
           </div>
           <div className="flex flex-col items-start md:items-end gap-3 shrink-0 z-10">

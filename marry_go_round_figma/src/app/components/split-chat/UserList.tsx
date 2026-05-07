@@ -4,6 +4,7 @@ interface MatchedUser {
   id: number;
   name: string;
   age: number;
+  image: string;
   lastMessage: string;
   timestamp: string;
   unreadCount: number;
@@ -47,7 +48,7 @@ export function UserList({ users, selectedUserId, onSelectUser }: UserListProps)
           </div>
         ) : (
           <div>
-            {users.map((user, index) => (
+            {users.map((user) => (
               <div
                 key={user.id}
                 onClick={() => onSelectUser(user.id)}
@@ -58,14 +59,11 @@ export function UserList({ users, selectedUserId, onSelectUser }: UserListProps)
                 }`}
               >
                 <div className="relative flex-shrink-0">
-                  <div
-                    className="w-14 h-14 rounded-full flex items-center justify-center text-white font-headline-md shadow-sm"
-                    style={{
-                      background: `linear-gradient(135deg, ${['#FFB3D9', '#A8E6FF', '#D9B3FF', '#FFE97F'][index % 4]} 0%, ${['#FF69B4', '#6EC1E4', '#B388EB', '#FFD93D'][index % 4]} 100%)`,
-                    }}
-                  >
-                    {user.name.charAt(0)}
-                  </div>
+                  <img
+                    src={user.image}
+                    alt={`${user.name} 프로필`}
+                    className="w-14 h-14 rounded-full object-cover object-top border-2 border-white shadow-sm"
+                  />
                   {user.unreadCount > 0 ? (
                     <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full"></div>
                   ) : (
