@@ -24,6 +24,10 @@ pipeline {
         stage('Deploy Compose') {
             steps {
                 sh """
+                  docker compose --env-file ${DEPLOY_DIR}/.env down --remove-orphans || true
+
+                  docker rm -f marry-go-round-redis marry-go-round-postgres marry-go-round-api marry-go-round-nginx 2>/dev/null || true
+
                   docker compose --env-file ${DEPLOY_DIR}/.env up -d --build
                 """
             }
