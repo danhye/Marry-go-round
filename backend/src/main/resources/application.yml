@@ -38,3 +38,7 @@ jwt:
 ai:
   server:
     base-url: ${AI_SERVER_BASE_URL:http://localhost:8000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
