@@ -1,43 +1,34 @@
-# dependencies
-node_modules/
-
-# build outputs
-dist/
-build/
-
-# vite cache
-.vite/
-
-# environment variables
+# Common
 .env
 .env.local
 .env.*.local
 
-# logs
+# Java/Gradle
+**/.gradle/
+**/build/
+*.iml
+backend/bin/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+
+# Node/Frontend
+node_modules/
+dist/
+.vite/
+package-lock.json
+coverage/
+
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
-
-# IDE settings
-.vscode/
-.idea/
-
-# package lock
-package-lock.json
-
-# coverage
-coverage/
-=======
-.env
-**/.gradle/
-**/build/
-
-.idea/
-*.iml
 
 # Python
 __pycache__/
