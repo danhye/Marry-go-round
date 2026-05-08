@@ -1,8 +1,8 @@
-package com.marrygoround.backend.domain.round.repository;
+package com.marrygoround.backend.api.round.repository;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marrygoround.backend.domain.round.dto.RoundPairingInfo;
+import com.marrygoround.backend.api.round.dto.RoundPairingInfo;
 import com.marrygoround.backend.global.exception.GlobalException;
 import com.marrygoround.backend.global.response.ResultCode;
 import lombok.RequiredArgsConstructor;
