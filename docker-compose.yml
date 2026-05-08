@@ -30,6 +30,8 @@ services:
       SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD}
       AI_SERVER_BASE_URL: ${AI_SERVER_BASE_URL}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      OPENVIDU_URL: http://openvidu:4443
+      OPENVIDU_SECRET: ${OPENVIDU_SECRET:-MARRY_SECRET}
     depends_on:
       postgres:
         condition: service_healthy
@@ -37,6 +39,8 @@ services:
         condition: service_healthy
       ai-api:
         condition: service_healthy
+      openvidu:
+        condition: service_started
     networks:
       - app-net
 
@@ -94,6 +98,17 @@ services:
       retries: 5
     volumes:
       - redis_data:/data
+    networks:
+      - app-net
+
+  openvidu:
+    image: openvidu/openvidu-dev:2.30.0
+    container_name: marry-go-round-openvidu
+    restart: unless-stopped
+    ports:
+      - "4443:4443"
+    environment:
+      OPENVIDU_SECRET: ${OPENVIDU_SECRET:-MARRY_SECRET}
     networks:
       - app-net
 
