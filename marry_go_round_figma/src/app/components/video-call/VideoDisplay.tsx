@@ -15,7 +15,7 @@ export function VideoDisplay({ selfCameraOn, partnerCameraOn, partnerName }: Vid
           <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
             {/* Simulated partner video */}
             <div className="text-center">
-              <div className="w-40 h-40 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center text-white text-5xl">
+              <div className="w-40 h-40 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary-400 to-purple-400 flex items-center justify-center text-white text-5xl">
                 {partnerName}
               </div>
               <p className="text-gray-400">{partnerName}님의 영상</p>
@@ -42,7 +42,7 @@ export function VideoDisplay({ selfCameraOn, partnerCameraOn, partnerName }: Vid
         {selfCameraOn ? (
           <div className="w-full h-full bg-gradient-to-br from-gray-700 to-gray-800 flex items-center justify-center">
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white text-xl">
+              <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-primary-300 to-purple-300 flex items-center justify-center text-white text-xl">
                 나
               </div>
             </div>

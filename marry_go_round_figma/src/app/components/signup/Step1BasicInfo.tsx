@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { User, Mail, Lock, MapPin, Calendar } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { User, Mail, Lock, MapPin, Calendar, CheckCircle2 } from 'lucide-react';
+import { sendVerificationCode, verifyCode } from '../../../api/mockAuth';
 
 interface Step1Props {
   data: any;
@@ -28,6 +29,73 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const [isEmailSending, setIsEmailSending] = useState(false);
+  const [isEmailSent, setIsEmailSent] = useState(false);
+  const [verificationCode, setVerificationCode] = useState('');
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [isEmailVerified, setIsEmailVerified] = useState(!!data.emailVerifyToken);
+  const [timeLeft, setTimeLeft] = useState(300);
+
+  useEffect(() => {
+    let timer: any;
+    if (isEmailSent && !isEmailVerified && timeLeft > 0) {
+      timer = setInterval(() => {
+        setTimeLeft((prev) => prev - 1);
+      }, 1000);
+    } else if (timeLeft === 0) {
+      setIsEmailSent(false);
+    }
+    return () => clearInterval(timer);
+  }, [isEmailSent, isEmailVerified, timeLeft]);
+
+  const formatTime = (seconds: number) => {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${s.toString().padStart(2, '0')}`;
+  };
+
+  const handleSendEmail = async () => {
+    if (!formData.email) {
+      setErrors({ ...errors, email: '이메일을 입력해주세요' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      setErrors({ ...errors, email: '올바른 이메일 형식이 아닙니다.' });
+      return;
+    }
+
+    setIsEmailSending(true);
+    setErrors({ ...errors, email: '' });
+    try {
+      await sendVerificationCode(formData.email);
+      setIsEmailSent(true);
+      setTimeLeft(300);
+      setVerificationCode('');
+    } catch (e) {
+      setErrors({ ...errors, email: '인증번호 발송에 실패했습니다.' });
+    } finally {
+      setIsEmailSending(false);
+    }
+  };
+
+  const handleVerifyCode = async () => {
+    if (!verificationCode) {
+      setErrors({ ...errors, code: '인증번호를 입력해주세요' });
+      return;
+    }
+    setIsVerifying(true);
+    setErrors({ ...errors, code: '' });
+    try {
+      const res = await verifyCode(formData.email, verificationCode);
+      setIsEmailVerified(true);
+      onUpdate({ emailVerifyToken: res.emailVerifyToken });
+    } catch (e: any) {
+      setErrors({ ...errors, code: e.message || '인증에 실패했습니다.' });
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
   const handleRegionToggle = (region: string) => {
     const newRegions = formData.regions.includes(region)
       ? formData.regions.filter((r: string) => r !== region)
@@ -43,7 +111,7 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
     if (!formData.gender) newErrors.gender = '성별을 선택해주세요';
     if (formData.regions.length === 0) newErrors.regions = '선호 지역을 선택해주세요';
     if (!formData.availability) newErrors.availability = '참여 가능 시간을 선택해주세요';
-    if (!formData.email) newErrors.email = '이메일을 입력해주세요';
+    if (!isEmailVerified) newErrors.email = '이메일 인증을 완료해주세요';
     if (!formData.password) newErrors.password = '비밀번호를 입력해주세요';
 
     setErrors(newErrors);
@@ -74,7 +142,7 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
             value={formData.nickname}
             onChange={(e) => setFormData({ ...formData, nickname: e.target.value })}
             className={`w-full pl-11 pr-4 py-3 border rounded-xl focus:outline-none focus:ring-2 ${
-              errors.nickname ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-pink-200'
+              errors.nickname ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-primary-200'
             }`}
             placeholder="닉네임을 입력하세요"
           />
@@ -93,7 +161,7 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
               value={formData.age}
               onChange={(e) => setFormData({ ...formData, age: e.target.value })}
               className={`w-full pl-11 pr-4 py-3 border rounded-xl focus:outline-none focus:ring-2 ${
-                errors.age ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-pink-200'
+                errors.age ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-primary-200'
               }`}
               placeholder="나이"
             />
@@ -109,8 +177,8 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
               onClick={() => setFormData({ ...formData, gender: 'male' })}
               className={`flex-1 py-3 rounded-xl border transition-all ${
                 formData.gender === 'male'
-                  ? 'bg-pink-500 text-white border-pink-500'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-pink-300'
+                  ? 'bg-primary-500 text-white border-primary-500'
+                  : 'bg-white text-gray-700 border-gray-300 hover:border-primary-300'
               }`}
             >
               남성
@@ -120,8 +188,8 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
               onClick={() => setFormData({ ...formData, gender: 'female' })}
               className={`flex-1 py-3 rounded-xl border transition-all ${
                 formData.gender === 'female'
-                  ? 'bg-pink-500 text-white border-pink-500'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-pink-300'
+                  ? 'bg-primary-500 text-white border-primary-500'
+                  : 'bg-white text-gray-700 border-gray-300 hover:border-primary-300'
               }`}
             >
               여성
@@ -167,8 +235,8 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
               onClick={() => setFormData({ ...formData, availability: option.value })}
               className={`py-3 rounded-xl border transition-all ${
                 formData.availability === option.value
-                  ? 'bg-pink-500 text-white border-pink-500'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-pink-300'
+                  ? 'bg-primary-500 text-white border-primary-500'
+                  : 'bg-white text-gray-700 border-gray-300 hover:border-primary-300'
               }`}
             >
               {option.label}
@@ -178,22 +246,73 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
         {errors.availability && <p className="mt-1 text-sm text-red-500">{errors.availability}</p>}
       </div>
 
-      {/* Email */}
+      {/* Email Verification */}
       <div>
-        <label className="block text-gray-700 mb-2">이메일</label>
-        <div className="relative">
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-          <input
-            type="email"
-            value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className={`w-full pl-11 pr-4 py-3 border rounded-xl focus:outline-none focus:ring-2 ${
-              errors.email ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-pink-200'
-            }`}
-            placeholder="email@example.com"
-          />
+        <label className="block text-gray-700 mb-2">이메일 인증</label>
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <input
+              type="email"
+              value={formData.email}
+              onChange={(e) => {
+                setFormData({ ...formData, email: e.target.value });
+                if (isEmailVerified) setIsEmailVerified(false);
+              }}
+              disabled={isEmailVerified}
+              className={`w-full pl-11 pr-4 py-3 border rounded-xl focus:outline-none focus:ring-2 disabled:bg-gray-50 disabled:text-gray-500 ${
+                errors.email ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-primary-200'
+              }`}
+              placeholder="email@example.com"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={handleSendEmail}
+            disabled={isEmailSending || isEmailVerified || !formData.email}
+            className="px-4 py-3 bg-primary-50 text-primary-600 rounded-xl font-medium disabled:opacity-50 border border-primary-200 whitespace-nowrap transition-colors"
+          >
+            {isEmailVerified ? (
+              <span className="flex items-center gap-1"><CheckCircle2 className="w-4 h-4" /> 인증 완료</span>
+            ) : isEmailSending ? (
+              '발송 중...'
+            ) : isEmailSent ? (
+              '재발송'
+            ) : (
+              '인증번호 받기'
+            )}
+          </button>
         </div>
         {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email}</p>}
+
+        {isEmailSent && !isEmailVerified && (
+          <div className="mt-3 flex gap-2">
+            <div className="relative flex-1">
+              <input
+                type="text"
+                value={verificationCode}
+                onChange={(e) => setVerificationCode(e.target.value)}
+                placeholder="인증번호 6자리"
+                maxLength={6}
+                className={`w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 ${
+                  errors.code ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-primary-200'
+                }`}
+              />
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-red-500 font-medium">
+                {formatTime(timeLeft)}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleVerifyCode}
+              disabled={isVerifying || !verificationCode || verificationCode.length < 6}
+              className="px-6 py-3 bg-primary-600 text-white rounded-xl font-medium disabled:opacity-50 whitespace-nowrap hover:bg-primary-700 transition-colors"
+            >
+              {isVerifying ? '확인 중...' : '확인'}
+            </button>
+          </div>
+        )}
+        {errors.code && <p className="mt-1 text-sm text-red-500">{errors.code}</p>}
       </div>
 
       {/* Password */}
@@ -206,7 +325,7 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
             value={formData.password}
             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
             className={`w-full pl-11 pr-4 py-3 border rounded-xl focus:outline-none focus:ring-2 ${
-              errors.password ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-pink-200'
+              errors.password ? 'border-red-300 focus:ring-red-200' : 'border-gray-300 focus:ring-primary-200'
             }`}
             placeholder="비밀번호를 입력하세요"
           />
@@ -224,9 +343,14 @@ export function Step1BasicInfo({ data, onUpdate, onNext, onCancel }: Step1Props)
         </button>
         <button
           onClick={handleNext}
-          className="flex-1 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl hover:from-pink-600 hover:to-purple-600 transition-all"
+          disabled={!isEmailVerified}
+          className={`flex-1 py-3 rounded-xl transition-all ${
+            isEmailVerified
+              ? 'bg-gradient-to-r from-primary-500 to-primary-400 text-white hover:from-primary-600 hover:to-primary-500'
+              : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+          }`}
         >
-          다음
+          신분증 인증(OCR) 단계로 이동
         </button>
       </div>
     </div>

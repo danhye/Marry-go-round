@@ -86,7 +86,7 @@ export function IcebreakingGame({ open, onClose }: IcebreakingGameProps) {
                 onClick={() => handleChoice('A')}
                 className={`p-6 rounded-2xl border-2 transition-all transform hover:scale-105 ${
                   myChoice === 'A'
-                    ? 'border-pink-500 bg-pink-500/20 text-pink-300'
+                    ? 'border-primary-500 bg-primary-500/20 text-primary-300'
                     : 'border-gray-600 bg-gray-700 text-white hover:border-gray-500'
                 }`}
               >
@@ -115,9 +115,9 @@ export function IcebreakingGame({ open, onClose }: IcebreakingGameProps) {
                 key={index}
                 className={`w-2 h-2 rounded-full transition-all ${
                   index === currentIndex
-                    ? 'bg-pink-500 w-6'
+                    ? 'bg-primary-500 w-6'
                     : index < currentIndex
-                    ? 'bg-pink-500/50'
+                    ? 'bg-primary-500/50'
                     : 'bg-gray-600'
                 }`}
               />

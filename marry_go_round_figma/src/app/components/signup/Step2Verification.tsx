@@ -57,7 +57,7 @@ export function Step2Verification({ data, onUpdate, onNext, onPrevious }: Step2P
           className={`border-2 border-dashed rounded-xl p-8 text-center transition-all ${
             idDocument
               ? 'border-green-300 bg-green-50'
-              : 'border-gray-300 hover:border-pink-300 cursor-pointer'
+              : 'border-gray-300 hover:border-primary-300 cursor-pointer'
           }`}
         >
           <input
@@ -98,7 +98,7 @@ export function Step2Verification({ data, onUpdate, onNext, onPrevious }: Step2P
           className={`border-2 border-dashed rounded-xl p-8 text-center transition-all ${
             employmentDoc
               ? 'border-green-300 bg-green-50'
-              : 'border-gray-300 hover:border-pink-300 cursor-pointer'
+              : 'border-gray-300 hover:border-primary-300 cursor-pointer'
           }`}
         >
           <input
@@ -152,7 +152,7 @@ export function Step2Verification({ data, onUpdate, onNext, onPrevious }: Step2P
         </button>
         <button
           onClick={handleNext}
-          className="flex-1 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl hover:from-pink-600 hover:to-purple-600 transition-all"
+          className="flex-1 py-3 bg-gradient-to-r from-primary-500 to-purple-500 text-white rounded-xl hover:from-primary-600 hover:to-purple-600 transition-all"
         >
           다음
         </button>

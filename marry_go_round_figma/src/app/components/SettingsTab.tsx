@@ -27,7 +27,7 @@ export function SettingsTab() {
                 max="60"
                 value={ageRange[0]}
                 onChange={(e) => setAgeRange([parseInt(e.target.value), ageRange[1]])}
-                className="flex-1 accent-pink-500"
+                className="flex-1 accent-primary-500"
               />
               <input
                 type="range"
@@ -35,7 +35,7 @@ export function SettingsTab() {
                 max="60"
                 value={ageRange[1]}
                 onChange={(e) => setAgeRange([ageRange[0], parseInt(e.target.value)])}
-                className="flex-1 accent-pink-500"
+                className="flex-1 accent-primary-500"
               />
             </div>
           </div>
@@ -52,14 +52,14 @@ export function SettingsTab() {
               max="50"
               value={distance}
               onChange={(e) => setDistance(parseInt(e.target.value))}
-              className="w-full accent-pink-500"
+              className="w-full accent-primary-500"
             />
           </div>
 
           {/* Location */}
           <div>
             <label className="block text-gray-700 mb-2">선호 지역</label>
-            <select className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500 bg-white">
+            <select className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500 bg-white">
               <option>서울 전체</option>
               <option>강남구</option>
               <option>서초구</option>

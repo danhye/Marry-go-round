@@ -17,6 +17,7 @@ interface SignupData {
   idDocument: File | null;
   employmentDoc: File | null;
   profileImages: File[];
+  emailVerifyToken?: string;
 }
 
 interface SignupFlowProps {
@@ -39,6 +40,7 @@ export function SignupFlow({ onComplete, onCancel, onLogin }: SignupFlowProps) {
     idDocument: null,
     employmentDoc: null,
     profileImages: [],
+    emailVerifyToken: '',
   });
 
   const totalSteps = 3;
@@ -88,7 +90,7 @@ export function SignupFlow({ onComplete, onCancel, onLogin }: SignupFlowProps) {
               <BulletinPin className="top-6 right-8" color="#6EC1E4" />
 
               {/* Decorative sticker */}
-              <div className="absolute -top-6 -right-6 w-20 h-20 bg-gradient-to-br from-purple-300 to-pink-300 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-3xl transform rotate-12">
+              <div className="absolute -top-6 -right-6 w-20 h-20 bg-gradient-to-br from-purple-300 to-primary-300 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-3xl transform rotate-12">
                 ✨
               </div>
 

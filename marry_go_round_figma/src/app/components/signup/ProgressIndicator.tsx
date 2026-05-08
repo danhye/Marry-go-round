@@ -21,9 +21,9 @@ export function ProgressIndicator({ currentStep, totalSteps }: ProgressIndicator
               <div
                 className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${
                   isCompleted
-                    ? 'bg-pink-500 text-white'
+                    ? 'bg-primary-500 text-white'
                     : isCurrent
-                    ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white'
+                    ? 'bg-gradient-to-r from-primary-500 to-purple-500 text-white'
                     : 'bg-gray-200 text-gray-500'
                 }`}
               >
@@ -45,7 +45,7 @@ export function ProgressIndicator({ currentStep, totalSteps }: ProgressIndicator
             {stepNumber < totalSteps && (
               <div
                 className={`w-24 h-1 mx-2 mb-6 transition-all ${
-                  isCompleted ? 'bg-pink-500' : 'bg-gray-200'
+                  isCompleted ? 'bg-primary-500' : 'bg-gray-200'
                 }`}
               />
             )}

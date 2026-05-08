@@ -26,8 +26,8 @@ export function CancelModal({ open, onOpenChange, onConfirm }: CancelModalProps)
           <div className="absolute -top-3 left-1/3 w-24 h-6 bg-white/30 backdrop-blur-sm border-y border-white/50 transform -rotate-6" />
 
           <div className="flex flex-col items-center text-center space-y-4">
-            <div className="bg-gradient-to-br from-pink-100 to-pink-200 p-4 rounded-full border-4 border-white shadow-lg">
-              <AlertTriangle className="w-8 h-8 text-pink-600" />
+            <div className="bg-gradient-to-br from-primary-100 to-primary-200 p-4 rounded-full border-4 border-white shadow-lg">
+              <AlertTriangle className="w-8 h-8 text-primary-600" />
             </div>
 
             <Dialog.Title className="text-gray-800 font-korean-display text-2xl">
@@ -55,7 +55,7 @@ export function CancelModal({ open, onOpenChange, onConfirm }: CancelModalProps)
           </div>
 
           <Dialog.Close asChild>
-            <button className="absolute top-4 right-4 p-2 bg-white text-gray-700 hover:bg-pink-50 rounded-full transition-all shadow-md border-2 border-white hover:scale-110 hover:rotate-12">
+            <button className="absolute top-4 right-4 p-2 bg-white text-gray-700 hover:bg-primary-50 rounded-full transition-all shadow-md border-2 border-white hover:scale-110 hover:rotate-12">
               <X className="w-5 h-5" />
             </button>
           </Dialog.Close>

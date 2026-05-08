@@ -72,9 +72,9 @@ export function NotificationPanel({ onClose, onNavigate }: NotificationPanelProp
   const getIcon = (type: NotificationType) => {
     switch (type) {
       case 'message':
-        return <MessageCircle className="w-5 h-5 text-pink-500" />;
+        return <MessageCircle className="w-5 h-5 text-primary-500" />;
       case 'match':
-        return <Heart className="w-5 h-5 text-pink-500" />;
+        return <Heart className="w-5 h-5 text-primary-500" />;
       case 'session':
         return <Video className="w-5 h-5 text-purple-500" />;
       case 'voting':
@@ -101,10 +101,10 @@ export function NotificationPanel({ onClose, onNavigate }: NotificationPanelProp
   const unreadCount = notifications.filter((notification) => !notification.isRead).length;
 
   return (
-    <div className="absolute top-full right-0 mt-2 w-[360px] bg-white rounded-2xl shadow-xl border border-pink-100 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 z-50">
-      <div className="absolute -top-2 right-4 w-4 h-4 bg-white border-l border-t border-pink-100 rotate-45" />
+    <div className="absolute top-full right-0 mt-2 w-[360px] bg-white rounded-2xl shadow-xl border border-primary-100 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 z-50">
+      <div className="absolute -top-2 right-4 w-4 h-4 bg-white border-l border-t border-primary-100 rotate-45" />
 
-      <div className="p-4 border-b border-gray-100 bg-gradient-to-r from-pink-50/30 to-purple-50/30 flex items-center justify-between">
+      <div className="p-4 border-b border-gray-100 bg-gradient-to-r from-primary-50/30 to-purple-50/30 flex items-center justify-between">
         <div>
           <h3 className="text-gray-900">알림</h3>
           {unreadCount > 0 && (
@@ -138,12 +138,12 @@ export function NotificationPanel({ onClose, onNavigate }: NotificationPanelProp
                 key={notification.id}
                 onClick={() => handleNotificationClick(notification)}
                 className={`w-full p-4 flex items-start gap-3 hover:bg-gray-50 active:bg-gray-100 transition-all border-b border-gray-100 last:border-b-0 text-left ${
-                  !notification.isRead ? 'bg-pink-50/80 hover:bg-pink-50' : ''
+                  !notification.isRead ? 'bg-primary-50/80 hover:bg-primary-50' : ''
                 }`}
               >
                 <div
                   className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
-                    !notification.isRead ? 'bg-pink-100' : 'bg-gray-100'
+                    !notification.isRead ? 'bg-primary-100' : 'bg-gray-100'
                   }`}
                 >
                   {getIcon(notification.type)}
@@ -155,7 +155,7 @@ export function NotificationPanel({ onClose, onNavigate }: NotificationPanelProp
                       {notification.title}
                     </h4>
                     {!notification.isRead && (
-                      <div className="w-2 h-2 bg-pink-500 rounded-full flex-shrink-0 mt-1.5" />
+                      <div className="w-2 h-2 bg-primary-500 rounded-full flex-shrink-0 mt-1.5" />
                     )}
                   </div>
                   <p className="text-sm text-gray-600 mb-1">{notification.description}</p>

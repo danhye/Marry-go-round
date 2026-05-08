@@ -25,7 +25,7 @@ export function ProfilePanel({ profile, onReport }: ProfilePanelProps) {
         {/* Profile Card */}
         <div className="bg-gray-700/50 rounded-xl p-4 mb-4">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-pink-400 to-purple-400 flex items-center justify-center text-white text-xl flex-shrink-0">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary-400 to-purple-400 flex items-center justify-center text-white text-xl flex-shrink-0">
               {profile.name}
             </div>
             <div className="flex-1 min-w-0">
@@ -47,7 +47,7 @@ export function ProfilePanel({ profile, onReport }: ProfilePanelProps) {
             </p>
             <button
               onClick={() => setExpanded(!expanded)}
-              className="mt-2 flex items-center gap-1 text-pink-400 text-sm hover:text-pink-300 transition-colors"
+              className="mt-2 flex items-center gap-1 text-primary-400 text-sm hover:text-primary-300 transition-colors"
             >
               {expanded ? (
                 <>

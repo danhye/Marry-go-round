@@ -148,7 +148,7 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
       case 'sent':
         return <Check className="w-3 h-3 text-gray-400" />;
       case 'read':
-        return <CheckCheck className="w-3 h-3 text-pink-400" />;
+        return <CheckCheck className="w-3 h-3 text-primary-400" />;
       case 'failed':
         return <AlertCircle className="w-3 h-3 text-red-400" />;
       default:
@@ -249,13 +249,13 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
                 <div 
                   className={`${
                     message.sender === 'me' 
-                      ? 'bg-pink-600 rounded-2xl rounded-br-sm text-white shadow-sm shadow-pink-600/20' 
+                      ? 'bg-primary-600 rounded-2xl rounded-br-sm text-white shadow-sm shadow-primary-600/20' 
                       : 'bg-white rounded-2xl rounded-bl-sm text-on-surface border border-zinc-200 shadow-sm'
                   } p-4`}
                 >
                   <p className="font-body-md text-body-md leading-relaxed break-words">{message.text}</p>
                   
-                  <div className={`flex items-center gap-1 mt-1 text-[10px] ${message.sender === 'me' ? 'text-pink-100 justify-end' : 'text-on-surface-variant justify-end'}`}>
+                  <div className={`flex items-center gap-1 mt-1 text-[10px] ${message.sender === 'me' ? 'text-primary-100 justify-end' : 'text-on-surface-variant justify-end'}`}>
                     <span>{message.timestamp}</span>
                     {message.sender === 'me' && (
                       <>
@@ -293,7 +293,7 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
         {/* Chat Input Area */}
         <div className="p-4 px-6 border-t border-zinc-200 bg-surface-container-lowest w-full z-20 shrink-0 sticky bottom-0">
           <div className="flex items-center gap-3">
-            <button className="p-2 text-on-surface-variant hover:text-pink-600 transition-colors">
+            <button className="p-2 text-on-surface-variant hover:text-primary-600 transition-colors">
               <span className="material-symbols-outlined">add_circle</span>
             </button>
             <div className="flex-grow relative">
@@ -303,9 +303,9 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Type a message..." 
-                className="w-full pl-4 pr-12 py-3 bg-surface border border-zinc-200 rounded-full font-body-md text-body-md focus:outline-none focus:border-pink-600 focus:ring-1 focus:ring-pink-600 transition-all"
+                className="w-full pl-4 pr-12 py-3 bg-surface border border-zinc-200 rounded-full font-body-md text-body-md focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 transition-all"
               />
-              <button className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-on-surface-variant hover:text-pink-600 transition-colors">
+              <button className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-on-surface-variant hover:text-primary-600 transition-colors">
                 <span className="material-symbols-outlined text-xl">sentiment_satisfied</span>
               </button>
             </div>
@@ -314,7 +314,7 @@ export function ChatWindow({ selectedUser, onExit }: ChatWindowProps) {
               disabled={!inputValue.trim()}
               className={`p-3 rounded-full transition-colors shadow-sm flex items-center justify-center ${
                 inputValue.trim()
-                  ? 'bg-pink-600 text-white hover:bg-pink-700 shadow-pink-600/20'
+                  ? 'bg-primary-600 text-white hover:bg-primary-700 shadow-primary-600/20'
                   : 'bg-zinc-200 text-zinc-400 cursor-not-allowed'
               }`}
             >

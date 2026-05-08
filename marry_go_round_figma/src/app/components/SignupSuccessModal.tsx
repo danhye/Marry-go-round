@@ -26,16 +26,16 @@ export function SignupSuccessModal({ open, onOpenChange, onLogin }: SignupSucces
           <div className="absolute -top-3 right-1/4 w-24 h-6 bg-white/30 backdrop-blur-sm border-y border-white/50 transform rotate-6" />
 
           {/* Decorative sticker */}
-          <div className="absolute -top-6 -left-6 w-20 h-20 bg-gradient-to-br from-pink-300 to-purple-300 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-3xl transform rotate-12">
+          <div className="absolute -top-6 -left-6 w-20 h-20 bg-gradient-to-br from-primary-300 to-purple-300 rounded-full border-4 border-white shadow-xl flex items-center justify-center text-3xl transform rotate-12">
             🎉
           </div>
 
           <div className="text-center">
             {/* Success Icon with Animation */}
             <div className="relative inline-flex mb-6">
-              <div className="absolute inset-0 bg-gradient-to-r from-pink-400 to-purple-400 rounded-full blur-xl opacity-50 animate-pulse"></div>
-              <div className="relative inline-flex p-4 bg-gradient-to-r from-pink-100 to-purple-100 rounded-full animate-in zoom-in duration-500 border-4 border-white shadow-lg">
-                <CheckCircle2 className="w-16 h-16 text-pink-600 animate-in zoom-in duration-700 delay-150" />
+              <div className="absolute inset-0 bg-gradient-to-r from-primary-400 to-purple-400 rounded-full blur-xl opacity-50 animate-pulse"></div>
+              <div className="relative inline-flex p-4 bg-gradient-to-r from-primary-100 to-purple-100 rounded-full animate-in zoom-in duration-500 border-4 border-white shadow-lg">
+                <CheckCircle2 className="w-16 h-16 text-primary-600 animate-in zoom-in duration-700 delay-150" />
               </div>
               <Sparkles className="absolute -top-2 -right-2 w-6 h-6 text-yellow-400 animate-bounce" />
             </div>
@@ -68,7 +68,7 @@ export function SignupSuccessModal({ open, onOpenChange, onLogin }: SignupSucces
             </div>
 
             {/* Welcome Message */}
-            <div className="mt-6 p-4 bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl border-3 border-pink-200 animate-in fade-in duration-500 delay-1000 shadow-md">
+            <div className="mt-6 p-4 bg-gradient-to-r from-primary-50 to-purple-50 rounded-2xl border-3 border-primary-200 animate-in fade-in duration-500 delay-1000 shadow-md">
               <p className="font-korean-body text-sm text-gray-700">
                 ✨ <span className="font-korean-heading">Marry Go Round</span>에서 특별한 인연을 만나보세요!
               </p>

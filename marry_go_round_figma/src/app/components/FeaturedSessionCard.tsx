@@ -71,7 +71,7 @@ export function FeaturedSessionCard({ isRegistered, onManage, onRegister }: Feat
                 <span>2026년 5월 3일 (토)</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-pink-500" />
+                <Clock className="w-4 h-4 text-primary-500" />
                 <span>오후 7:00 - 9:00</span>
               </div>
             </div>

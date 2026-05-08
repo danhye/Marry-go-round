@@ -34,8 +34,8 @@ export function Step1Email({ onSubmit, onCancel }: Step1EmailProps) {
       </button>
 
       <div className="text-center mb-8">
-        <div className="inline-flex p-3 bg-pink-100 rounded-full mb-4">
-          <Mail className="w-8 h-8 text-pink-600" />
+        <div className="inline-flex p-3 bg-primary-100 rounded-full mb-4">
+          <Mail className="w-8 h-8 text-primary-600" />
         </div>
         <h2 className="font-headline-lg text-on-surface font-semibold mb-2">비밀번호 재설정</h2>
         <p className="font-body-md text-zinc-500">가입하신 이메일 주소를 입력해주세요</p>
@@ -53,7 +53,7 @@ export function Step1Email({ onSubmit, onCancel }: Step1EmailProps) {
               className={`w-full pl-10 pr-4 py-3 border rounded-xl focus:outline-none focus:ring-2 transition-all font-body-md text-on-surface ${
                 error
                   ? 'border-red-300 focus:ring-red-200'
-                  : 'border-zinc-200 focus:ring-pink-200 focus:border-pink-400'
+                  : 'border-zinc-200 focus:ring-primary-200 focus:border-primary-400'
               }`}
               placeholder="email@example.com"
             />
@@ -63,14 +63,14 @@ export function Step1Email({ onSubmit, onCancel }: Step1EmailProps) {
 
         <button
           type="submit"
-          className="w-full py-3 bg-pink-600 text-white rounded-xl hover:bg-pink-700 transition-all active:scale-95 font-label-md shadow-[0_4px_14px_rgba(219,39,119,0.3)]"
+          className="w-full py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-all active:scale-95 font-label-md shadow-[0_4px_14px_rgba(219,39,119,0.3)]"
         >
           비밀번호 재설정 링크 보내기
         </button>
       </form>
 
-      <div className="mt-5 p-4 bg-pink-50 border border-pink-100 rounded-xl">
-        <p className="text-sm text-pink-800 font-body-md">
+      <div className="mt-5 p-4 bg-primary-50 border border-primary-100 rounded-xl">
+        <p className="text-sm text-primary-800 font-body-md">
           💡 재설정 링크는 이메일로 전송되며, 24시간 동안 유효합니다.
         </p>
       </div>

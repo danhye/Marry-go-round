@@ -44,7 +44,7 @@ export function ProfileTab() {
               </button>
               <button
                 onClick={handleSave}
-                className="px-4 py-2 text-sm bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors"
+                className="px-4 py-2 text-sm bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors"
               >
                 저장
               </button>
@@ -60,7 +60,7 @@ export function ProfileTab() {
                 type="text"
                 value={formData.nickname}
                 onChange={(e) => setFormData({ ...formData, nickname: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
               />
             ) : (
               <div className="flex items-center gap-1.5">
@@ -84,7 +84,7 @@ export function ProfileTab() {
                 type="number"
                 value={formData.age}
                 onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
               />
             ) : (
               <p className="text-gray-900 text-sm">{formData.age}세</p>
@@ -98,7 +98,7 @@ export function ProfileTab() {
                 type="number"
                 value={formData.height}
                 onChange={(e) => setFormData({ ...formData, height: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
                 placeholder="165"
               />
             ) : (
@@ -118,7 +118,7 @@ export function ProfileTab() {
                 type="number"
                 value={formData.weight}
                 onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
                 placeholder="52"
               />
             ) : (
@@ -135,7 +135,7 @@ export function ProfileTab() {
                 type="text"
                 value={formData.mbti}
                 onChange={(e) => setFormData({ ...formData, mbti: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
                 maxLength={4}
               />
             ) : (
@@ -150,7 +150,7 @@ export function ProfileTab() {
                 type="text"
                 value={formData.education}
                 onChange={(e) => setFormData({ ...formData, education: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
               />
             ) : (
               <p className="text-gray-900 text-sm">{formData.education}</p>
@@ -164,7 +164,7 @@ export function ProfileTab() {
                 type="text"
                 value={formData.occupation}
                 onChange={(e) => setFormData({ ...formData, occupation: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
               />
             ) : (
               <p className="text-gray-900 text-sm">{formData.occupation}</p>
@@ -177,7 +177,7 @@ export function ProfileTab() {
               <select
                 value={formData.religion}
                 onChange={(e) => setFormData({ ...formData, religion: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
               >
                 <option>무교</option>
                 <option>기독교</option>
@@ -196,7 +196,7 @@ export function ProfileTab() {
               <select
                 value={formData.smoking}
                 onChange={(e) => setFormData({ ...formData, smoking: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
               >
                 <option>비흡연</option>
                 <option>흡연</option>
@@ -212,7 +212,7 @@ export function ProfileTab() {
               <select
                 value={formData.drinking}
                 onChange={(e) => setFormData({ ...formData, drinking: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500"
               >
                 <option>안 마심</option>
                 <option>가끔 마심</option>
@@ -229,7 +229,7 @@ export function ProfileTab() {
               <textarea
                 value={formData.bio}
                 onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-pink-500 resize-none"
+                className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-primary-500 resize-none"
                 rows={4}
               />
             ) : (
@@ -257,7 +257,7 @@ export function ProfileTab() {
                 </div>
                 <span className="text-gray-900">재직 인증</span>
                 <span className="text-gray-500">미인증</span>
-                <button className="ml-auto text-pink-500 hover:text-pink-600">
+                <button className="ml-auto text-primary-500 hover:text-primary-600">
                   인증하기
                 </button>
               </div>

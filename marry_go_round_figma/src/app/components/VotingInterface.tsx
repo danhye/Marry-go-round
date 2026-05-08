@@ -150,7 +150,7 @@ export function VotingInterface({ onSubmit, onCancel }: VotingInterfaceProps) {
   };
 
   return (
-    <div className="h-screen overflow-hidden bg-gradient-to-br from-sky-50 via-white to-pink-50 font-body-md text-on-background">
+    <div className="h-screen overflow-hidden bg-gradient-to-br from-sky-50 via-white to-primary-50 font-body-md text-on-background">
       <main className="mx-auto grid h-full max-w-[1360px] grid-cols-[minmax(760px,1fr)_300px] gap-8 px-9 py-8">
         <section className="flex min-h-0 flex-col pb-20">
           <div className="mb-6 shrink-0">
@@ -169,16 +169,16 @@ export function VotingInterface({ onSubmit, onCancel }: VotingInterfaceProps) {
                   key={candidate.id}
                   className={`flex min-h-0 flex-col items-center justify-center rounded-xl border bg-white/90 px-6 py-5 shadow-[0_18px_50px_rgba(31,41,55,0.06)] transition-all ${
                     isSelected
-                      ? 'border-pink-300 ring-2 ring-pink-200'
+                      ? 'border-primary-300 ring-2 ring-primary-200'
                       : isDisabled
                         ? 'border-white opacity-45'
-                        : 'border-white hover:border-pink-100'
+                        : 'border-white hover:border-primary-100'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => setProfileCandidate(candidate)}
-                    className="rounded-full transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:ring-offset-2"
+                    className="rounded-full transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-300 focus:ring-offset-2"
                     aria-label={`${candidate.name} 프로필 보기`}
                   >
                     <img
@@ -198,8 +198,8 @@ export function VotingInterface({ onSubmit, onCancel }: VotingInterfaceProps) {
                     disabled={isDisabled}
                     className={`mt-5 h-10 min-w-[132px] rounded-full border px-7 font-label-md text-sm transition-all ${
                       isSelected
-                        ? 'border-pink-300 bg-pink-300 text-white shadow-[0_8px_18px_rgba(244,114,182,0.28)]'
-                        : 'border-pink-200 bg-white text-[#8c5260] hover:border-pink-300 hover:bg-pink-50 disabled:cursor-not-allowed disabled:hover:bg-white'
+                        ? 'border-primary-300 bg-primary-300 text-white shadow-[0_8px_18px_rgba(244,114,182,0.28)]'
+                        : 'border-primary-200 bg-white text-[#8c5260] hover:border-primary-300 hover:bg-primary-50 disabled:cursor-not-allowed disabled:hover:bg-white'
                     }`}
                   >
                     {isSelected ? '선택됨' : '선택하기'}
@@ -229,7 +229,7 @@ export function VotingInterface({ onSubmit, onCancel }: VotingInterfaceProps) {
               onChange={(event) => setMemo(event.target.value)}
               maxLength={500}
               placeholder="지은님과의 대화에서 기억하고 싶은 점을 적어보세요..."
-              className="mt-5 min-h-0 w-full flex-1 resize-none rounded-xl border border-zinc-100 bg-zinc-50 p-4 text-sm leading-6 text-zinc-700 outline-none placeholder:text-zinc-400 focus:border-pink-200 focus:bg-white focus:ring-2 focus:ring-pink-100"
+              className="mt-5 min-h-0 w-full flex-1 resize-none rounded-xl border border-zinc-100 bg-zinc-50 p-4 text-sm leading-6 text-zinc-700 outline-none placeholder:text-zinc-400 focus:border-primary-200 focus:bg-white focus:ring-2 focus:ring-primary-100"
             />
             <div className="mt-4 flex justify-between text-xs text-zinc-400">
               <span>자동 저장됨</span>
@@ -242,7 +242,7 @@ export function VotingInterface({ onSubmit, onCancel }: VotingInterfaceProps) {
       <div className="fixed bottom-6 left-1/2 z-20 w-[560px] -translate-x-1/2 rounded-full border border-zinc-100 bg-white px-5 py-2.5 shadow-[0_16px_40px_rgba(31,41,55,0.16)]">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="rounded-full bg-pink-50 px-4 py-1.5 font-label-md text-sm text-[#8c5260]">
+            <span className="rounded-full bg-primary-50 px-4 py-1.5 font-label-md text-sm text-[#8c5260]">
               <strong className="text-base">{selectedIds.length}</strong> / {maxSelections} 선택됨
             </span>
             <span className="text-xs text-zinc-500">최대 2명까지 선택 가능합니다.</span>
@@ -251,7 +251,7 @@ export function VotingInterface({ onSubmit, onCancel }: VotingInterfaceProps) {
             type="button"
             onClick={handleSubmitClick}
             disabled={selectedIds.length === 0}
-            className="rounded-full bg-pink-300 px-6 py-2.5 font-label-md text-sm text-white shadow-[0_10px_22px_rgba(244,114,182,0.35)] transition-colors hover:bg-pink-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full bg-primary-300 px-6 py-2.5 font-label-md text-sm text-white shadow-[0_10px_22px_rgba(244,114,182,0.35)] transition-colors hover:bg-primary-400 disabled:cursor-not-allowed disabled:opacity-60"
           >
             투표 완료
           </button>
@@ -320,7 +320,7 @@ export function VotingInterface({ onSubmit, onCancel }: VotingInterfaceProps) {
                       <p className="mt-1 font-body-md text-sm font-medium text-on-background">{profileCandidate.physical}</p>
                     </div>
                   </div>
-                  <span className="mt-4 inline-flex rounded-md bg-pink-50 px-2.5 py-1 font-body-md text-sm font-medium text-pink-600">
+                  <span className="mt-4 inline-flex rounded-md bg-primary-50 px-2.5 py-1 font-body-md text-sm font-medium text-primary-600">
                     {profileCandidate.mbti}
                   </span>
                 </section>

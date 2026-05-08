@@ -39,8 +39,8 @@ export function Step3NewPassword({ onSubmit, onBack }: Step3NewPasswordProps) {
       </button>
 
       <div className="text-center mb-8">
-        <div className="inline-flex p-3 bg-pink-100 rounded-full mb-4">
-          <Lock className="w-8 h-8 text-pink-600" />
+        <div className="inline-flex p-3 bg-primary-100 rounded-full mb-4">
+          <Lock className="w-8 h-8 text-primary-600" />
         </div>
         <h2 className="font-headline-lg text-on-surface font-semibold mb-2">새 비밀번호 설정</h2>
         <p className="font-body-md text-zinc-500">새로운 비밀번호를 입력해주세요</p>
@@ -56,7 +56,7 @@ export function Step3NewPassword({ onSubmit, onBack }: Step3NewPasswordProps) {
               value={password}
               onChange={(e) => { setPassword(e.target.value); setErrors({ ...errors, password: undefined }); }}
               className={`w-full pl-10 pr-10 py-3 border rounded-xl focus:outline-none focus:ring-2 transition-all font-body-md text-on-surface ${
-                errors.password ? 'border-red-300 focus:ring-red-200' : 'border-zinc-200 focus:ring-pink-200 focus:border-pink-400'
+                errors.password ? 'border-red-300 focus:ring-red-200' : 'border-zinc-200 focus:ring-primary-200 focus:border-primary-400'
               }`}
               placeholder="새 비밀번호를 입력하세요"
             />
@@ -76,7 +76,7 @@ export function Step3NewPassword({ onSubmit, onBack }: Step3NewPasswordProps) {
               value={confirmPassword}
               onChange={(e) => { setConfirmPassword(e.target.value); setErrors({ ...errors, confirmPassword: undefined }); }}
               className={`w-full pl-10 pr-10 py-3 border rounded-xl focus:outline-none focus:ring-2 transition-all font-body-md text-on-surface ${
-                errors.confirmPassword ? 'border-red-300 focus:ring-red-200' : 'border-zinc-200 focus:ring-pink-200 focus:border-pink-400'
+                errors.confirmPassword ? 'border-red-300 focus:ring-red-200' : 'border-zinc-200 focus:ring-primary-200 focus:border-primary-400'
               }`}
               placeholder="비밀번호를 다시 입력하세요"
             />
@@ -89,14 +89,14 @@ export function Step3NewPassword({ onSubmit, onBack }: Step3NewPasswordProps) {
 
         <button
           type="submit"
-          className="w-full py-3 bg-pink-600 text-white rounded-xl hover:bg-pink-700 transition-all active:scale-95 shadow-[0_4px_14px_rgba(219,39,119,0.3)] font-label-md"
+          className="w-full py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-all active:scale-95 shadow-[0_4px_14px_rgba(219,39,119,0.3)] font-label-md"
         >
           비밀번호 변경
         </button>
       </form>
 
-      <div className="mt-5 p-4 bg-pink-50 border border-pink-100 rounded-xl">
-        <p className="text-sm text-pink-800 font-body-md">
+      <div className="mt-5 p-4 bg-primary-50 border border-primary-100 rounded-xl">
+        <p className="text-sm text-primary-800 font-body-md">
           🔒 안전한 비밀번호를 위해 영문, 숫자, 특수문자를 조합하세요
         </p>
       </div>

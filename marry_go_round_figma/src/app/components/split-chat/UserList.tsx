@@ -31,7 +31,7 @@ export function UserList({ users, selectedUserId, onSelectUser }: UserListProps)
           <input
             type="text"
             placeholder="Search messages..."
-            className="w-full pl-10 pr-4 py-2 bg-surface border border-zinc-200 rounded-full font-body-md text-body-md focus:outline-none focus:border-pink-600 focus:ring-1 focus:ring-pink-600 transition-all text-on-surface"
+            className="w-full pl-10 pr-4 py-2 bg-surface border border-zinc-200 rounded-full font-body-md text-body-md focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 transition-all text-on-surface"
           />
         </div>
       </div>
@@ -54,7 +54,7 @@ export function UserList({ users, selectedUserId, onSelectUser }: UserListProps)
                 onClick={() => onSelectUser(user.id)}
                 className={`flex items-center p-4 gap-4 cursor-pointer transition-colors ${
                   selectedUserId === user.id
-                    ? 'bg-pink-50 border-l-4 border-pink-600 hover:bg-pink-100'
+                    ? 'bg-primary-50 border-l-4 border-primary-600 hover:bg-primary-100'
                     : 'hover:bg-zinc-50 border-l-4 border-transparent'
                 }`}
               >
@@ -82,7 +82,7 @@ export function UserList({ users, selectedUserId, onSelectUser }: UserListProps)
                 </div>
                 
                 {user.unreadCount > 0 && selectedUserId !== user.id && (
-                  <div className="w-2.5 h-2.5 bg-pink-600 rounded-full flex-shrink-0"></div>
+                  <div className="w-2.5 h-2.5 bg-primary-600 rounded-full flex-shrink-0"></div>
                 )}
               </div>
             ))}

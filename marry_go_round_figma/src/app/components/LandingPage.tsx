@@ -1,4 +1,7 @@
+import React from 'react';
 import { Heart, MessageCircle, Users } from 'lucide-react';
+// ⭐️ 팀 규칙에 맞춰 중괄호 { } 를 사용하여 불러옵니다.
+import { Button } from './ui/Button'; 
 
 interface LandingPageProps {
   onLogin: () => void;
@@ -23,18 +26,23 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
           </button>
 
           <div className="hidden md:flex items-center gap-4">
-            <button
+            {/* 로그인 (파스텔 핑크 아웃라인) */}
+            <Button
+              variant="outline"
               onClick={onLogin}
-              className="bg-white text-pink-600 border-2 border-pink-400 px-6 py-2 rounded-lg font-medium hover:bg-pink-50 transition-colors active:scale-95 duration-200 ease-in-out"
+              className="px-6 py-2 rounded-full text-[#FF99AB] border border-[#FFB6C1] hover:bg-primary-50 transition-colors bg-white font-medium text-sm"
             >
               로그인
-            </button>
-            <button
+            </Button>
+
+            {/* 회원가입 (메인 버튼과 동일한 파스텔 그라데이션, 크기만 작게) */}
+            <Button
+              variant="default"
               onClick={onSignupClick}
-              className="bg-pink-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-pink-700 transition-colors active:scale-95 duration-200 ease-in-out shadow-sm"
+              className="px-6 py-2 rounded-full bg-gradient-to-br from-[#FFB6C1] to-[#FF99AB] text-white border border-white/40 shadow-sm hover:opacity-90 transition-opacity font-medium text-sm"
             >
               회원가입
-            </button>
+            </Button>
           </div>
         </div>
       </nav>
@@ -44,7 +52,10 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
           <div className="flex flex-col items-center gap-6 z-10 max-w-3xl">
             <h1 className="font-display-lg text-[40px] md:text-display-lg text-on-surface leading-tight">
               한 번의 대화로<br />
-              <span className="text-primary">새로운 인연을 만나보세요</span>
+              {/* 글자에 버튼과 동일한 그라데이션을 입히는 테일윈드 마법! */}
+              <span className="bg-gradient-to-br from-[#FFB6C1] to-[#FF99AB] bg-clip-text text-transparent font-extrabold">
+                새로운 인연을 만나보세요
+              </span>
             </h1>
 
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">
@@ -52,18 +63,23 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
             </p>
 
             <div className="flex items-center gap-4 mt-6">
-              <button
+              {/* 메인 버튼 1: 핑크 그라데이션 SVG 스타일 강제 주입 */}
+              <Button
+                variant="default"
                 onClick={onSignupClick}
-                className="bg-pink-600 text-white px-8 py-4 rounded-xl font-label-md text-label-md shadow-[0_4px_14px_rgba(219,39,119,0.4)] hover:bg-pink-700 transition-all active:scale-95"
+                className="w-[200px] h-[64px] rounded-[32px] font-bold text-[18px] bg-gradient-to-br from-[#FFB6C1] to-[#FF99AB] text-white border-2 border-white/40 shadow-[0_4px_12px_rgba(255,182,193,0.5)] hover:opacity-90 transition-all"
               >
-                시작하기
-              </button>
-              <button
+                지금 시작하기
+              </Button>
+
+              {/* 메인 버튼 2: 반투명+핑크테두리 SVG 스타일 강제 주입 */}
+              <Button
+                variant="outline"
                 onClick={onLogin}
-                className="bg-white text-pink-600 border-2 border-pink-400 px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-pink-50 transition-all active:scale-95"
+                className="w-[200px] h-[64px] rounded-[32px] font-bold text-[18px] bg-white/30 text-[#FFB6C1] border-2 border-[#FFB6C1] hover:bg-white/50 backdrop-blur-sm transition-all"
               >
-                로그인
-              </button>
+                서비스 둘러보기
+              </Button>
             </div>
           </div>
         </section>
@@ -78,7 +94,7 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-surface-container-lowest p-8 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-surface-variant flex flex-col items-center text-center gap-4 hover:-translate-y-1 transition-transform duration-300">
-              <div className="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+              <div className="w-16 h-16 rounded-full bg-primary-50 flex items-center justify-center text-primary-500">
                 <Users className="w-8 h-8" />
               </div>
               <h3 className="font-headline-md text-2xl text-on-surface mt-2">정해진 세션</h3>
@@ -89,7 +105,7 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
             </div>
 
             <div className="bg-surface-container-lowest p-8 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-surface-variant flex flex-col items-center text-center gap-4 hover:-translate-y-1 transition-transform duration-300">
-              <div className="w-16 h-16 rounded-full bg-[#A8E6FF] flex items-center justify-center text-[#0277BD]">
+              <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center text-blue-500">
                 <MessageCircle className="w-8 h-8" />
               </div>
               <h3 className="font-headline-md text-2xl text-on-surface mt-2">일대일 대화</h3>
@@ -100,7 +116,7 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
             </div>
 
             <div className="bg-surface-container-lowest p-8 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-surface-variant flex flex-col items-center text-center gap-4 hover:-translate-y-1 transition-transform duration-300">
-              <div className="w-16 h-16 rounded-full bg-[#FFE97F] flex items-center justify-center text-[#9E8200]">
+              <div className="w-16 h-16 rounded-full bg-yellow-50 flex items-center justify-center text-yellow-600">
                 <Heart className="w-8 h-8" />
               </div>
               <h3 className="font-headline-md text-2xl text-on-surface mt-2">서로의 선택</h3>
@@ -127,9 +143,9 @@ export function LandingPage({ onLogin, onSignupClick }: LandingPageProps) {
             </div>
           </button>
           <div className="flex gap-6">
-            <a className="text-zinc-500 hover:text-pink-500 hover:underline decoration-pink-300 underline-offset-4 transition-all duration-300 cursor-pointer">안전 가이드</a>
-            <a className="text-zinc-500 hover:text-pink-500 hover:underline decoration-pink-300 underline-offset-4 transition-all duration-300 cursor-pointer">개인정보처리방침</a>
-            <a className="text-zinc-500 hover:text-pink-500 hover:underline decoration-pink-300 underline-offset-4 transition-all duration-300 cursor-pointer">이용약관</a>
+            <a className="text-zinc-500 hover:text-primary-500 hover:underline decoration-primary-300 underline-offset-4 transition-all duration-300 cursor-pointer">안전 가이드</a>
+            <a className="text-zinc-500 hover:text-primary-500 hover:underline decoration-primary-300 underline-offset-4 transition-all duration-300 cursor-pointer">개인정보처리방침</a>
+            <a className="text-zinc-500 hover:text-primary-500 hover:underline decoration-primary-300 underline-offset-4 transition-all duration-300 cursor-pointer">이용약관</a>
           </div>
         </div>
       </footer>

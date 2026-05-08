@@ -66,7 +66,7 @@ export function VideoWaitingRoom({ onClose, onEnter }: VideoWaitingRoomProps) {
         <div className="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
           <div className="flex items-center gap-3">
             <img src="/logo.png" alt="Marry Go Round 로고" className="h-8 w-auto object-contain" />
-            <span className="text-xl font-bold tracking-tight text-pink-600 font-display-lg hidden md:block flex items-center gap-1">
+            <span className="text-xl font-bold tracking-tight text-primary-600 font-display-lg hidden md:block flex items-center gap-1">
               M<Heart className="w-4 h-4 inline fill-[#ba1a1a] text-[#ba1a1a]" />RRY Go Round
             </span>
           </div>
@@ -102,7 +102,7 @@ export function VideoWaitingRoom({ onClose, onEnter }: VideoWaitingRoomProps) {
               disabled={!canEnter}
               className={`mt-4 w-full py-4 rounded-xl font-label-md text-label-md transition-all active:scale-95 ${
                 canEnter
-                  ? 'bg-pink-600 text-white hover:bg-pink-700 shadow-[0_4px_14px_rgba(219,39,119,0.3)]'
+                  ? 'bg-primary-600 text-white hover:bg-primary-700 shadow-[0_4px_14px_rgba(219,39,119,0.3)]'
                   : 'bg-zinc-100 text-zinc-400 cursor-not-allowed'
               }`}
             >

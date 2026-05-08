@@ -21,7 +21,7 @@ export function CareerVerificationPage({ onBack, onNext }: CareerVerificationPag
         <div className="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto font-display-lg antialiased">
           <button onClick={onBack} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <img src="/logo.png" alt="Marry Go Round 로고" className="h-8 w-auto object-contain" />
-            <span className="text-xl font-bold tracking-tight text-pink-600 hidden md:block">Marry Go Round</span>
+            <span className="text-xl font-bold tracking-tight text-primary-600 hidden md:block">Marry Go Round</span>
           </button>
 
           <div className="flex items-center gap-4">
@@ -29,7 +29,7 @@ export function CareerVerificationPage({ onBack, onNext }: CareerVerificationPag
             <button
               type="button"
               aria-label="커리어 인증 도움말"
-              className="text-zinc-500 hover:text-pink-700 transition-colors flex items-center"
+              className="text-zinc-500 hover:text-primary-700 transition-colors flex items-center"
             >
               <span className="material-symbols-outlined">help_outline</span>
             </button>
@@ -40,7 +40,7 @@ export function CareerVerificationPage({ onBack, onNext }: CareerVerificationPag
       <main className="flex-grow pt-20 flex">
         <div className="max-w-container-max mx-auto w-full flex flex-col md:flex-row min-h-[calc(100vh-80px)]">
           <section className="hidden md:flex md:w-1/2 bg-surface-container-lowest p-6 lg:p-12 items-center justify-center border-r border-outline-variant relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-pink-100/50 via-white to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary-100/50 via-white to-transparent pointer-events-none" />
 
             <div className="relative w-full max-w-md aspect-square rounded-[32px] overflow-hidden shadow-[0_8px_40px_rgba(0,0,0,0.08)] bg-white border border-outline-variant/30 flex items-center justify-center">
               <img
@@ -71,7 +71,7 @@ export function CareerVerificationPage({ onBack, onNext }: CareerVerificationPag
               </div>
 
               <div className="flex items-center gap-4 p-4 bg-surface rounded-xl border border-outline-variant mb-6">
-                <div className="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-pink-600 shrink-0">
+                <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 shrink-0">
                   <span className="material-symbols-outlined fill">business</span>
                 </div>
                 <div>
@@ -81,7 +81,7 @@ export function CareerVerificationPage({ onBack, onNext }: CareerVerificationPag
               </div>
 
               <div className="mb-6">
-                <label className="border-2 border-dashed border-outline-variant rounded-3xl bg-white hover:bg-zinc-50 hover:border-pink-500 transition-colors cursor-pointer p-10 flex flex-col items-center justify-center text-center group">
+                <label className="border-2 border-dashed border-outline-variant rounded-3xl bg-white hover:bg-zinc-50 hover:border-primary-500 transition-colors cursor-pointer p-10 flex flex-col items-center justify-center text-center group">
                   <input
                     type="file"
                     accept=".jpg,.jpeg,.png,.pdf"
@@ -95,7 +95,7 @@ export function CareerVerificationPage({ onBack, onNext }: CareerVerificationPag
                         <span className="material-symbols-outlined text-[32px]">task_alt</span>
                       </div>
                       <h4 className="font-label-md text-label-md text-on-surface mb-1 break-all">{selectedFile.name}</h4>
-                      <p className="font-body-md text-[14px] text-pink-600">클릭해서 다른 파일로 변경</p>
+                      <p className="font-body-md text-[14px] text-primary-600">클릭해서 다른 파일로 변경</p>
                     </>
                   ) : (
                     <>

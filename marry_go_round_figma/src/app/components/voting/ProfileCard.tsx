@@ -18,7 +18,7 @@ interface ProfileCardProps {
 
 export function ProfileCard({ candidate, isSelected, isDisabled, onClick }: ProfileCardProps) {
   const gradients = [
-    'from-pink-400 to-pink-600',
+    'from-primary-400 to-primary-600',
     'from-blue-400 to-blue-600',
     'from-purple-400 to-purple-600',
     'from-amber-400 to-orange-500',
@@ -31,15 +31,15 @@ export function ProfileCard({ candidate, isSelected, isDisabled, onClick }: Prof
       disabled={isDisabled && !isSelected}
       className={`relative w-full rounded-2xl p-6 border text-left transition-all duration-200 ${
         isSelected
-          ? 'bg-pink-50 border-pink-400 shadow-md ring-2 ring-pink-400 ring-offset-1'
+          ? 'bg-primary-50 border-primary-400 shadow-md ring-2 ring-primary-400 ring-offset-1'
           : isDisabled
           ? 'opacity-40 cursor-not-allowed bg-white border-zinc-100'
-          : 'bg-white border-zinc-100 hover:border-pink-200 hover:shadow-md cursor-pointer shadow-sm'
+          : 'bg-white border-zinc-100 hover:border-primary-200 hover:shadow-md cursor-pointer shadow-sm'
       }`}
     >
       {/* Selection Badge */}
       {isSelected && (
-        <div className="absolute -top-2.5 -right-2.5 w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center shadow-md">
+        <div className="absolute -top-2.5 -right-2.5 w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center shadow-md">
           <Check className="w-4 h-4 text-white" />
         </div>
       )}
@@ -63,12 +63,12 @@ export function ProfileCard({ candidate, isSelected, isDisabled, onClick }: Prof
       </p>
 
       {/* Memo */}
-      <div className={`rounded-xl p-3 border ${isSelected ? 'bg-pink-100/60 border-pink-200' : 'bg-zinc-50 border-zinc-100'}`}>
+      <div className={`rounded-xl p-3 border ${isSelected ? 'bg-primary-100/60 border-primary-200' : 'bg-zinc-50 border-zinc-100'}`}>
         <div className="flex items-start gap-2">
-          <FileText className={`w-4 h-4 flex-shrink-0 mt-0.5 ${isSelected ? 'text-pink-500' : 'text-zinc-400'}`} />
+          <FileText className={`w-4 h-4 flex-shrink-0 mt-0.5 ${isSelected ? 'text-primary-500' : 'text-zinc-400'}`} />
           <div className="flex-1 min-w-0">
-            <p className={`text-xs font-label-md mb-0.5 ${isSelected ? 'text-pink-600' : 'text-zinc-500'}`}>내 메모</p>
-            <p className={`text-sm font-body-md line-clamp-2 ${isSelected ? 'text-pink-800' : 'text-zinc-700'}`}>{candidate.memo}</p>
+            <p className={`text-xs font-label-md mb-0.5 ${isSelected ? 'text-primary-600' : 'text-zinc-500'}`}>내 메모</p>
+            <p className={`text-sm font-body-md line-clamp-2 ${isSelected ? 'text-primary-800' : 'text-zinc-700'}`}>{candidate.memo}</p>
           </div>
         </div>
       </div>

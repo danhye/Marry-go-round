@@ -69,21 +69,21 @@ export function ChatInterface({ onBack }: ChatInterfaceProps) {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-gradient-to-br from-cream-50 via-pink-50/30 to-purple-50/30">
+    <div className="flex flex-col h-screen bg-gradient-to-br from-cream-50 via-primary-50/30 to-purple-50/30">
       {/* Top Bar */}
-      <div className="bg-white border-b border-pink-100 px-4 py-3 shadow-sm">
+      <div className="bg-white border-b border-primary-100 px-4 py-3 shadow-sm">
         <div className="container mx-auto max-w-4xl flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               onClick={onBack}
-              className="p-2 hover:bg-pink-50 rounded-full transition-colors"
+              className="p-2 hover:bg-primary-50 rounded-full transition-colors"
             >
               <ArrowLeft className="w-5 h-5 text-gray-600" />
             </button>
 
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white">
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-primary-300 to-purple-300 flex items-center justify-center text-white">
                   지은
                 </div>
                 <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
@@ -99,7 +99,7 @@ export function ChatInterface({ onBack }: ChatInterfaceProps) {
             </div>
           </div>
 
-          <button className="p-2 hover:bg-pink-50 rounded-full transition-colors">
+          <button className="p-2 hover:bg-primary-50 rounded-full transition-colors">
             <MoreVertical className="w-5 h-5 text-gray-600" />
           </button>
         </div>
@@ -116,8 +116,8 @@ export function ChatInterface({ onBack }: ChatInterfaceProps) {
               <div
                 className={`max-w-[70%] md:max-w-[60%] ${
                   message.sender === 'me'
-                    ? 'bg-gradient-to-br from-purple-400/90 to-pink-400/90 text-white'
-                    : 'bg-white/80 text-gray-800 border border-pink-100'
+                    ? 'bg-gradient-to-br from-purple-400/90 to-primary-400/90 text-white'
+                    : 'bg-white/80 text-gray-800 border border-primary-100'
                 } rounded-3xl px-5 py-3 shadow-sm`}
               >
                 <p className="leading-relaxed">{message.text}</p>
@@ -135,10 +135,10 @@ export function ChatInterface({ onBack }: ChatInterfaceProps) {
       </div>
 
       {/* Input Area */}
-      <div className="bg-white/90 backdrop-blur-sm border-t border-pink-100 px-4 py-4 shadow-lg">
+      <div className="bg-white/90 backdrop-blur-sm border-t border-primary-100 px-4 py-4 shadow-lg">
         <div className="container mx-auto max-w-4xl">
           <div className="flex items-end gap-3">
-            <div className="flex-1 bg-gray-50/80 rounded-3xl border border-pink-100 focus-within:border-purple-300 transition-colors">
+            <div className="flex-1 bg-gray-50/80 rounded-3xl border border-primary-100 focus-within:border-purple-300 transition-colors">
               <textarea
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
@@ -158,7 +158,7 @@ export function ChatInterface({ onBack }: ChatInterfaceProps) {
               disabled={!inputValue.trim()}
               className={`p-3 rounded-full transition-all transform hover:scale-105 ${
                 inputValue.trim()
-                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-md hover:shadow-lg'
+                  ? 'bg-gradient-to-r from-purple-500 to-primary-500 text-white shadow-md hover:shadow-lg'
                   : 'bg-gray-200 text-gray-400 cursor-not-allowed'
               }`}
             >

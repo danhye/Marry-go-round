@@ -17,8 +17,9 @@ import { LandingPage } from './components/LandingPage';
 import { LoginPage } from './components/LoginPage';
 import { HomePage } from './components/HomePage';
 import { CareerVerificationPage } from './components/CareerVerificationPage';
+import { SignupSuccessPage } from './components/SignupSuccessPage';
 
-type View = 'home' | 'chatList' | 'chatDetail' | 'profile' | 'signup' | 'waitingRoom' | 'videoCall' | 'voting' | 'passwordReset' | 'splitChat' | 'login' | 'careerVerification';
+type View = 'home' | 'chatList' | 'chatDetail' | 'profile' | 'signup' | 'signupSuccess' | 'waitingRoom' | 'videoCall' | 'voting' | 'passwordReset' | 'splitChat' | 'login' | 'careerVerification';
 
 export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -108,10 +109,18 @@ export default function App() {
       <SignupPage
         onComplete={() => {
           setIsLoggedIn(true);
-          setCurrentView('home');
+          setCurrentView('signupSuccess');
         }}
         onBack={() => setCurrentView('home')}
         onLogin={() => setCurrentView('login')}
+      />
+    );
+  }
+
+  if (currentView === 'signupSuccess') {
+    return (
+      <SignupSuccessPage
+        onStart={() => setCurrentView('home')}
       />
     );
   }

@@ -6,7 +6,7 @@ const tutorials = [
     icon: Repeat,
     title: '로테이션 소개팅 방식',
     description: '여러 명과 짧은 시간씩 만나며 다양한 인연을 만나보세요',
-    color: 'from-pink-400 to-pink-300',
+    color: 'from-primary-400 to-primary-300',
   },
   {
     id: 2,
@@ -20,7 +20,7 @@ const tutorials = [
     icon: Heart,
     title: '투표 후 매칭',
     description: '마음에 드는 상대에게 투표하고 상호 매칭을 확인하세요',
-    color: 'from-pink-300 to-purple-300',
+    color: 'from-primary-300 to-purple-300',
   },
 ];
 
@@ -38,7 +38,7 @@ export function TutorialSection() {
             return (
               <div
                 key={tutorial.id}
-                className="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-pink-100"
+                className="group bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-primary-100"
               >
                 <div className={`bg-gradient-to-br ${tutorial.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
                   <Icon className="w-8 h-8 text-white" />

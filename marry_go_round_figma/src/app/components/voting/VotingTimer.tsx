@@ -21,7 +21,7 @@ export function VotingTimer({ duration }: VotingTimerProps) {
 
   return (
     <div className="flex items-center justify-center gap-3">
-      <Clock className={`w-5 h-5 ${isLowTime ? 'text-red-500' : 'text-pink-500'}`} />
+      <Clock className={`w-5 h-5 ${isLowTime ? 'text-red-500' : 'text-primary-500'}`} />
       <div>
         <p className="text-xs text-zinc-500 font-body-md">투표 마감까지</p>
         <div className={`text-2xl font-mono font-bold ${isLowTime ? 'text-red-500 animate-pulse' : 'text-on-surface'}`}>

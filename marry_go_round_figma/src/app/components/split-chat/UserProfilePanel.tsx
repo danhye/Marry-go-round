@@ -38,13 +38,13 @@ export function UserProfilePanel({ user, onReport }: UserProfilePanelProps) {
         <div>
           <p className="text-sm text-gray-600 mb-2">관심사</p>
           <div className="flex flex-wrap gap-2">
-            <span className="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-xs">
+            <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-xs">
               음악
             </span>
             <span className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs">
               전시회
             </span>
-            <span className="px-3 py-1 bg-pink-100 text-pink-700 rounded-full text-xs">
+            <span className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-xs">
               카페
             </span>
           </div>

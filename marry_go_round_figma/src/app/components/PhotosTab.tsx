@@ -31,16 +31,16 @@ export function PhotosTab() {
             className="aspect-square bg-gray-100 rounded-lg overflow-hidden group cursor-pointer hover:opacity-90 transition-opacity relative"
           >
             {photo.url ? (
-              <div className="w-full h-full bg-gradient-to-br from-pink-200 to-purple-200 flex items-center justify-center text-gray-400 text-sm">
+              <div className="w-full h-full bg-gradient-to-br from-primary-200 to-purple-200 flex items-center justify-center text-gray-400 text-sm">
                 사진
               </div>
             ) : (
               <div className="w-full h-full flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300">
-                <Plus className="w-6 h-6 text-gray-400 group-hover:text-pink-500 transition-colors" />
+                <Plus className="w-6 h-6 text-gray-400 group-hover:text-primary-500 transition-colors" />
               </div>
             )}
             {photo.isMain && (
-              <div className="absolute top-2 right-2 bg-pink-500 text-white px-2 py-1 rounded-md flex items-center gap-1 text-xs">
+              <div className="absolute top-2 right-2 bg-primary-500 text-white px-2 py-1 rounded-md flex items-center gap-1 text-xs">
                 <Star className="w-3 h-3 fill-white" />
                 대표
               </div>
@@ -59,16 +59,16 @@ export function PhotosTab() {
         ))}
       </div>
 
-      <div className="bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-6 border border-pink-100">
+      <div className="bg-gradient-to-r from-primary-50 to-purple-50 rounded-2xl p-6 border border-primary-100">
         <div className="flex items-start gap-4">
-          <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-pink-400 to-purple-400 rounded-xl flex items-center justify-center">
+          <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-primary-400 to-purple-400 rounded-xl flex items-center justify-center">
             <Sparkles className="w-6 h-6 text-white" />
           </div>
           <div className="flex-1">
             <p className="text-gray-800 mb-4 leading-relaxed">
               다양한 사진을 등록할수록 더 다양한 소개팅에 참여할 수 있고, 매칭 확률도 높아져요 😊
             </p>
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl hover:from-pink-600 hover:to-purple-600 transition-all shadow-md hover:shadow-lg transform hover:scale-105">
+            <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary-500 to-purple-500 text-white rounded-xl hover:from-primary-600 hover:to-purple-600 transition-all shadow-md hover:shadow-lg transform hover:scale-105">
               <Camera className="w-4 h-4" />
               사진 추가하기
             </button>

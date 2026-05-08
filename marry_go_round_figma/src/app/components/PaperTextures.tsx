@@ -55,7 +55,7 @@ interface TapeStripProps {
 
 export function TapeStrip({ type = 'washi', rotation = 0, className = '' }: TapeStripProps) {
   const tapeStyles = {
-    washi: 'bg-gradient-to-r from-pink-200/40 via-purple-200/40 to-pink-200/40 border-y border-pink-300/30',
+    washi: 'bg-gradient-to-r from-primary-200/40 via-purple-200/40 to-primary-200/40 border-y border-primary-300/30',
     frosted: 'bg-white/30 backdrop-blur-sm border-y border-white/50',
     masking: 'bg-yellow-100/50 border-y border-yellow-200/40',
   };

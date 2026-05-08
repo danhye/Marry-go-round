@@ -66,25 +66,25 @@ export function TypographyExample() {
       </div>
 
       {/* Mixed Usage Example */}
-      <div className="bg-gradient-to-br from-pink-50 to-purple-50 rounded-2xl p-6 border-4 border-gray-900/10 shadow-lg">
+      <div className="bg-gradient-to-br from-primary-50 to-purple-50 rounded-2xl p-6 border-4 border-gray-900/10 shadow-lg">
         <h2 className="font-korean-display text-3xl text-gray-900 mb-4">
           올바른 폰트 사용 원칙
         </h2>
         <div className="space-y-3 font-korean-body text-gray-700">
           <p className="flex items-start gap-2">
-            <span className="text-pink-500 flex-shrink-0">✓</span>
+            <span className="text-primary-500 flex-shrink-0">✓</span>
             <span>한글 본문은 <strong className="font-korean-heading">Pretendard</strong> 사용 (가독성 우선)</span>
           </p>
           <p className="flex items-start gap-2">
-            <span className="text-pink-500 flex-shrink-0">✓</span>
+            <span className="text-primary-500 flex-shrink-0">✓</span>
             <span>한글 제목은 <strong className="font-korean-heading">Gmarket Sans</strong> 사용 (부드럽고 친근함)</span>
           </p>
           <p className="flex items-start gap-2">
-            <span className="text-pink-500 flex-shrink-0">✓</span>
+            <span className="text-primary-500 flex-shrink-0">✓</span>
             <span>영문 장식에만 <span className="font-english-fun">Pacifico</span>, <span className="font-english-bold">Permanent Marker</span> 같은 재미있는 폰트 사용</span>
           </p>
           <p className="flex items-start gap-2">
-            <span className="text-pink-500 flex-shrink-0">✓</span>
+            <span className="text-primary-500 flex-shrink-0">✓</span>
             <span>재미있는 느낌은 <strong className="font-korean-heading">레이아웃과 장식 요소</strong>로 표현</span>
           </p>
         </div>

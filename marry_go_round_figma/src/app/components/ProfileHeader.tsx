@@ -8,7 +8,7 @@ export function ProfileHeader() {
     <div className="bg-white rounded-lg border border-gray-200 p-6">
       {/* Profile Image */}
       <div className="flex justify-center mb-4">
-        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white text-3xl">
+        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-primary-300 to-purple-300 flex items-center justify-center text-white text-3xl">
           서연
         </div>
       </div>
@@ -84,7 +84,7 @@ export function ProfileHeader() {
           {interests.map((interest) => (
             <span
               key={interest}
-              className="px-3 py-1 bg-pink-50 text-pink-600 rounded-full text-sm"
+              className="px-3 py-1 bg-primary-50 text-primary-600 rounded-full text-sm"
             >
               {interest}
             </span>

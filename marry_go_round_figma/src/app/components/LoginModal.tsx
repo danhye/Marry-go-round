@@ -71,7 +71,7 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
 
           <button
             onClick={() => onOpenChange(false)}
-            className="absolute top-6 right-6 p-2 bg-white text-gray-700 hover:bg-pink-50 rounded-full transition-all shadow-md border-2 border-white hover:scale-110 hover:rotate-12"
+            className="absolute top-6 right-6 p-2 bg-white text-gray-700 hover:bg-primary-50 rounded-full transition-all shadow-md border-2 border-white hover:scale-110 hover:rotate-12"
             aria-label="로그인 창 닫기"
           >
             <X className="w-5 h-5" />
@@ -79,7 +79,7 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
 
           <div className="mb-8">
             <Dialog.Title className="text-center mb-2 font-korean-display text-3xl relative inline-block w-full">
-              <span className="bg-gradient-to-r from-pink-500 via-purple-500 to-pink-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-primary-500 via-purple-500 to-primary-400 bg-clip-text text-transparent">
                 로그인
               </span>
             </Dialog.Title>
@@ -104,7 +104,7 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
                   className={`w-full pl-11 pr-4 py-3 border-3 rounded-2xl focus:outline-none focus:ring-2 transition-all font-korean-body shadow-md ${
                     errors.email
                       ? 'border-red-300 focus:ring-red-200'
-                      : 'border-gray-200 focus:ring-pink-200 focus:border-pink-400'
+                      : 'border-gray-200 focus:ring-primary-200 focus:border-primary-400'
                   }`}
                   placeholder="email@example.com"
                 />
@@ -126,7 +126,7 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
                   className={`w-full pl-11 pr-4 py-3 border-3 rounded-2xl focus:outline-none focus:ring-2 transition-all font-korean-body shadow-md ${
                     errors.password
                       ? 'border-red-300 focus:ring-red-200'
-                      : 'border-gray-200 focus:ring-pink-200 focus:border-pink-400'
+                      : 'border-gray-200 focus:ring-primary-200 focus:border-primary-400'
                   }`}
                   placeholder="비밀번호를 입력해주세요"
                 />
@@ -141,7 +141,7 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
                   onOpenChange(false);
                   onPasswordResetClick?.();
                 }}
-                className="font-korean-body text-sm text-pink-600 hover:text-pink-700 transition-colors"
+                className="font-korean-body text-sm text-primary-600 hover:text-primary-700 transition-colors"
               >
                 비밀번호 찾기
               </button>
@@ -163,7 +163,7 @@ export function LoginModal({ open, onOpenChange, onLogin, onSignupClick, onPassw
                 onOpenChange(false);
                 onSignupClick?.();
               }}
-              className="text-pink-600 hover:text-pink-700 transition-colors font-korean-heading"
+              className="text-primary-600 hover:text-primary-700 transition-colors font-korean-heading"
             >
               회원가입
             </button>

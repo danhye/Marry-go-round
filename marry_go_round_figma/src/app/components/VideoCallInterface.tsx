@@ -55,7 +55,7 @@ export function VideoCallInterface({ onExit }: VideoCallInterfaceProps) {
   };
 
   return (
-    <main className="h-screen overflow-hidden bg-gradient-to-br from-zinc-50 via-pink-50/40 to-white px-8 py-7 font-body-md">
+    <main className="h-screen overflow-hidden bg-gradient-to-br from-zinc-50 via-primary-50/40 to-white px-8 py-7 font-body-md">
       <div className="mx-auto grid h-full w-full max-w-[1320px] grid-cols-[230px_minmax(0,calc((100vh-80px)*8/9))_280px] items-stretch justify-center gap-6">
         <aside className="h-full min-h-0 overflow-hidden rounded-xl border border-surface-container-low bg-surface-container-lowest p-5 shadow-sm">
           <div className="flex h-full min-h-0 flex-col gap-4">
@@ -91,7 +91,7 @@ export function VideoCallInterface({ onExit }: VideoCallInterfaceProps) {
                 </div>
                 <div className="flex items-center justify-between border-b border-zinc-100 py-1.5">
                   <span className="font-body-md text-xs text-zinc-500">MBTI</span>
-                  <span className="rounded-md bg-pink-50 px-2 py-0.5 font-body-md text-xs font-medium text-pink-600">
+                  <span className="rounded-md bg-primary-50 px-2 py-0.5 font-body-md text-xs font-medium text-primary-600">
                     {partnerProfile.mbti}
                   </span>
                 </div>
@@ -110,7 +110,7 @@ export function VideoCallInterface({ onExit }: VideoCallInterfaceProps) {
                 {partnerProfile.interests.map((interest) => (
                   <span
                     key={interest}
-                    className="rounded-full border border-pink-100 bg-pink-50 px-2.5 py-1 text-xs font-label-md text-pink-700"
+                    className="rounded-full border border-primary-100 bg-primary-50 px-2.5 py-1 text-xs font-label-md text-primary-700"
                   >
                     {interest}
                   </span>
@@ -189,7 +189,7 @@ export function VideoCallInterface({ onExit }: VideoCallInterfaceProps) {
               onChange={(event) => setMemo(event.target.value)}
               maxLength={500}
               placeholder="지은님과의 대화에서 기억하고 싶은 점을 적어보세요..."
-              className="mt-5 min-h-0 w-full flex-1 resize-none rounded-xl border border-zinc-100 bg-zinc-50 p-4 text-sm leading-6 text-zinc-700 outline-none placeholder:text-zinc-400 focus:border-pink-200 focus:bg-white focus:ring-2 focus:ring-pink-100"
+              className="mt-5 min-h-0 w-full flex-1 resize-none rounded-xl border border-zinc-100 bg-zinc-50 p-4 text-sm leading-6 text-zinc-700 outline-none placeholder:text-zinc-400 focus:border-primary-200 focus:bg-white focus:ring-2 focus:ring-primary-100"
             />
             <div className="mt-4 flex justify-between text-xs text-zinc-400">
               <span>자동 저장됨</span>
@@ -225,7 +225,7 @@ export function VideoCallInterface({ onExit }: VideoCallInterfaceProps) {
               value={reportDetail}
               onChange={(event) => setReportDetail(event.target.value)}
               placeholder="신고 내용을 상세히 작성해 주세요."
-              className="h-36 w-full resize-none rounded-2xl border border-transparent bg-white p-5 text-sm leading-6 text-zinc-700 shadow-[inset_0_0_0_1px_rgba(244,244,245,0.9)] outline-none placeholder:text-zinc-400 focus:border-pink-200 focus:ring-2 focus:ring-pink-100"
+              className="h-36 w-full resize-none rounded-2xl border border-transparent bg-white p-5 text-sm leading-6 text-zinc-700 shadow-[inset_0_0_0_1px_rgba(244,244,245,0.9)] outline-none placeholder:text-zinc-400 focus:border-primary-200 focus:ring-2 focus:ring-primary-100"
             />
 
             <div className="mt-8 grid grid-cols-2 gap-4">
@@ -240,7 +240,7 @@ export function VideoCallInterface({ onExit }: VideoCallInterfaceProps) {
                 type="button"
                 onClick={handleSubmitReport}
                 disabled={!reportDetail.trim()}
-                className="rounded-2xl bg-pink-300 px-6 py-4 font-label-md text-sm text-white shadow-[0_10px_24px_rgba(244,114,182,0.35)] transition-colors hover:bg-pink-400 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-2xl bg-primary-300 px-6 py-4 font-label-md text-sm text-white shadow-[0_10px_24px_rgba(244,114,182,0.35)] transition-colors hover:bg-primary-400 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 신고 제출
               </button>

@@ -23,7 +23,7 @@ export function Step4Success({ onLogin }: Step4SuccessProps) {
 
       <button
         onClick={onLogin}
-        className="w-full py-3 bg-pink-600 text-white rounded-xl hover:bg-pink-700 transition-all active:scale-95 shadow-[0_4px_14px_rgba(219,39,119,0.3)] font-label-md flex items-center justify-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700"
+        className="w-full py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-all active:scale-95 shadow-[0_4px_14px_rgba(219,39,119,0.3)] font-label-md flex items-center justify-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-500 delay-700"
       >
         <span>로그인하기</span>
         <ArrowRight className="w-4 h-4" />

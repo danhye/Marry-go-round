@@ -136,9 +136,9 @@ export function DeviceStatusPanel({
       </div>
 
       {/* Tips */}
-      <div className="bg-pink-50 border border-pink-100 rounded-xl p-4">
-        <h4 className="font-label-md text-pink-700 mb-2 text-sm">💡 준비 팁</h4>
-        <ul className="text-xs text-pink-600 space-y-1 font-body-md">
+      <div className="bg-primary-50 border border-primary-100 rounded-xl p-4">
+        <h4 className="font-label-md text-primary-700 mb-2 text-sm">💡 준비 팁</h4>
+        <ul className="text-xs text-primary-600 space-y-1 font-body-md">
           <li>• 조용한 환경에서 진행해주세요</li>
           <li>• 밝은 곳에서 얼굴이 잘 보이도록 해주세요</li>
           <li>• 이어폰 사용을 권장합니다</li>

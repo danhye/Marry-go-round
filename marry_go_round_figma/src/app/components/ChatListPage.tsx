@@ -71,7 +71,7 @@ export function ChatListPage({
   onNotificationNavigate
 }: ChatListPageProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cream-50 via-pink-50/30 to-purple-50/30 pt-20">
+    <div className="min-h-screen bg-gradient-to-br from-cream-50 via-primary-50/30 to-purple-50/30 pt-20">
       <Header
         isLoggedIn={isLoggedIn}
         onLoginToggle={onLoginToggle}
@@ -96,14 +96,14 @@ export function ChatListPage({
             <button
               key={room.id}
               onClick={() => onSelectChat(room.id)}
-              className="w-full bg-white/80 hover:bg-white rounded-2xl p-4 transition-all hover:shadow-md border border-pink-100/50 flex items-center gap-4 group"
+              className="w-full bg-white/80 hover:bg-white rounded-2xl p-4 transition-all hover:shadow-md border border-primary-100/50 flex items-center gap-4 group"
             >
               <div className="relative flex-shrink-0">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-pink-300 to-purple-300 flex items-center justify-center text-white">
+                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-primary-300 to-purple-300 flex items-center justify-center text-white">
                   {room.avatar}
                 </div>
                 {room.unreadCount > 0 && (
-                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-pink-500 rounded-full flex items-center justify-center text-white text-xs">
+                  <div className="absolute -top-1 -right-1 w-6 h-6 bg-primary-500 rounded-full flex items-center justify-center text-white text-xs">
                     {room.unreadCount}
                   </div>
                 )}
@@ -116,7 +116,7 @@ export function ChatListPage({
 
               <div className="flex items-center gap-2 flex-shrink-0">
                 <span className="text-gray-500 text-sm">{room.timestamp}</span>
-                <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-pink-500 transition-colors" />
+                <ChevronRight className="w-5 h-5 text-gray-400 group-hover:text-primary-500 transition-colors" />
               </div>
             </button>
           ))}

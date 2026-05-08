@@ -42,7 +42,7 @@ export function ReportBlockModal({ open, onOpenChange, userName }: ReportBlockMo
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="신고하시는 상세한 이유를 입력해주세요"
-                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-200 resize-none font-body-md"
+                className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-200 resize-none font-body-md"
                 rows={5}
               />
             </div>

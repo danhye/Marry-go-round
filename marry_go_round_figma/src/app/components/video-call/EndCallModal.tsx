@@ -37,7 +37,7 @@ export function EndCallModal({ open, onOpenChange, onConfirm }: EndCallModalProp
               </Dialog.Close>
               <button
                 onClick={onConfirm}
-                className="flex-1 py-3 bg-gradient-to-r from-pink-500 to-purple-500 text-white rounded-xl hover:from-pink-600 hover:to-purple-600 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
+                className="flex-1 py-3 bg-gradient-to-r from-primary-500 to-purple-500 text-white rounded-xl hover:from-primary-600 hover:to-purple-600 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2"
               >
                 <span>종료하고 이동</span>
                 <ArrowRight className="w-4 h-4" />

@@ -15,8 +15,8 @@ export function VoteConfirmationModal({ open, onOpenChange, selectedCount, onCon
         <Dialog.Overlay className="fixed inset-0 bg-black/40 backdrop-blur-sm animate-in fade-in z-[9999]" />
         <Dialog.Content className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-2xl p-8 w-[90vw] max-w-md animate-in fade-in zoom-in border border-zinc-100 z-[9999]">
           <div className="text-center">
-            <div className="inline-flex p-4 bg-pink-100 rounded-full mb-4">
-              <Heart className="w-8 h-8 text-pink-600" />
+            <div className="inline-flex p-4 bg-primary-100 rounded-full mb-4">
+              <Heart className="w-8 h-8 text-primary-600" />
             </div>
 
             <Dialog.Title className="font-headline-md text-on-surface text-xl font-semibold mb-3">
@@ -47,7 +47,7 @@ export function VoteConfirmationModal({ open, onOpenChange, selectedCount, onCon
               </Dialog.Close>
               <button
                 onClick={onConfirm}
-                className="flex-1 py-3 bg-pink-600 text-white rounded-xl hover:bg-pink-700 transition-all shadow-[0_4px_14px_rgba(219,39,119,0.3)] active:scale-95 font-label-md text-sm"
+                className="flex-1 py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-all shadow-[0_4px_14px_rgba(219,39,119,0.3)] active:scale-95 font-label-md text-sm"
               >
                 투표 완료
               </button>

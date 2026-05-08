@@ -10,7 +10,7 @@ export function WebcamPreview({ cameraOn }: WebcamPreviewProps) {
       {cameraOn ? (
         <div className="w-full h-full bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center">
           <div className="text-center">
-            <div className="w-28 h-28 mx-auto mb-4 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
+            <div className="w-28 h-28 mx-auto mb-4 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white text-3xl font-bold shadow-lg">
               나
             </div>
             <p className="text-zinc-400 font-body-md text-sm">웹캠 미리보기</p>

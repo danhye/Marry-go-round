@@ -35,7 +35,7 @@ export function PasswordResetFlow({ onClose, onLogin }: PasswordResetFlowProps) 
         <div className="flex justify-between items-center max-w-xl mx-auto px-6 h-20">
           <button onClick={onClose} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <img src="/logo.png" alt="Marry Go Round 로고" className="h-8 w-auto object-contain" />
-            <span className="text-xl font-bold tracking-tight text-pink-600 font-display-lg hidden md:block">
+            <span className="text-xl font-bold tracking-tight text-primary-600 font-display-lg hidden md:block">
               M<Heart className="w-4 h-4 inline fill-[#ba1a1a] text-[#ba1a1a]" />RRY Go Round
             </span>
           </button>
@@ -49,8 +49,8 @@ export function PasswordResetFlow({ onClose, onLogin }: PasswordResetFlowProps) 
           <div className="flex items-center gap-2">
             {stepLabels.map((label, idx) => (
               <div key={idx} className="flex-1 flex flex-col items-center gap-1">
-                <div className={`h-1.5 w-full rounded-full transition-all duration-300 ${idx + 1 <= currentStep ? 'bg-pink-500' : 'bg-zinc-200'}`} />
-                <span className={`text-xs font-body-md hidden md:block ${idx + 1 === currentStep ? 'text-pink-600 font-semibold' : 'text-zinc-400'}`}>{label}</span>
+                <div className={`h-1.5 w-full rounded-full transition-all duration-300 ${idx + 1 <= currentStep ? 'bg-primary-500' : 'bg-zinc-200'}`} />
+                <span className={`text-xs font-body-md hidden md:block ${idx + 1 === currentStep ? 'text-primary-600 font-semibold' : 'text-zinc-400'}`}>{label}</span>
               </div>
             ))}
           </div>

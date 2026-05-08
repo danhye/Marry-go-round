@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Header } from './Header';
+import { getMyProfile, UserProfile } from '../../api/mockUser';
 
 interface ProfilePageProps {
   onHomeClick: () => void;
@@ -30,7 +31,7 @@ function DropdownSelect({ value, options, onChange, ariaLabel }: DropdownSelectP
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full rounded-lg border border-zinc-300 bg-white px-2 py-2 text-xs text-on-surface focus:outline-none focus:border-pink-600 flex items-center justify-between gap-2"
+        className="w-full rounded-lg border border-zinc-300 bg-white px-2 py-2 text-xs text-on-surface focus:outline-none focus:border-primary-600 flex items-center justify-between gap-2"
         aria-label={ariaLabel}
         aria-expanded={open}
       >
@@ -48,8 +49,8 @@ function DropdownSelect({ value, options, onChange, ariaLabel }: DropdownSelectP
                 onChange(option);
                 setOpen(false);
               }}
-              className={`w-full px-3 py-2 text-left text-xs transition-colors hover:bg-pink-50 ${
-                value === option ? 'text-pink-700 bg-pink-50 font-semibold' : 'text-zinc-700'
+              className={`w-full px-3 py-2 text-left text-xs transition-colors hover:bg-primary-50 ${
+                value === option ? 'text-primary-700 bg-primary-50 font-semibold' : 'text-zinc-700'
               }`}
             >
               {option}
@@ -99,6 +100,55 @@ export function ProfilePage({
   const [spotCity, setSpotCity] = useState("서울");
   const [spotDistrict, setSpotDistrict] = useState("강남구");
   const [spotNeighborhood, setSpotNeighborhood] = useState("전체");
+
+  const [isLoading, setIsLoading] = useState(true);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        setIsLoading(true);
+        const data = await getMyProfile();
+        setProfile(data);
+        
+        // Map API data to UI state
+        if (data.images.length > 0) {
+          const repImage = data.images.find(img => img.isRepresentative) || data.images[0];
+          setProfilePic(repImage.imageUrl);
+          setPhotos(data.images.map((img, i) => ({
+            id: img.id,
+            src: img.imageUrl,
+            title: `Photo ${i + 1}`,
+          })));
+        }
+        setAboutText(data.bio);
+        setMbtiValue(data.mbti);
+        setPhysicalValue(`${data.height} cm${data.weight ? ` • ${data.weight} kg` : ''}`);
+        setJobTitleValue(data.jobCategory);
+        setCompanyValue(data.company || "미입력");
+        setSchoolValue(data.university);
+        
+        const drinkingMap: Record<string, string> = { "SOMETIMES": "가끔 마셔요", "OFTEN": "자주 마셔요", "NONE": "마시지 않아요" };
+        setDrinkingValue(drinkingMap[data.drinking] || data.drinking);
+        setSmokingValue(data.smoking ? "흡연" : "비흡연");
+        setReligionValue(data.religion === "NONE" ? "무교" : data.religion);
+        setPreferredSpots(data.preferredRegions);
+        
+      } catch (error: any) {
+        if (error.message.includes('401')) {
+          alert('로그인이 만료되었습니다. 다시 로그인해주세요.');
+          localStorage.removeItem('accessToken');
+          onHomeClick(); // Redirect to home/login
+        } else {
+          console.error("Failed to load profile", error);
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, [onHomeClick]);
 
   const drinkingOptions = ["마시지 않아요", "가끔 마셔요", "분위기에 맞춰요", "자주 마셔요"];
   const smokingOptions = ["비흡연", "가끔", "흡연"];
@@ -249,8 +299,19 @@ export function ProfilePage({
 
       {/* Main Content Canvas */}
       <main className="flex-grow pt-24 max-w-7xl mx-auto w-full px-6 py-12 flex flex-col lg:flex-row gap-12">
-        
-        {/* Left Column: Personal Info */}
+        {isLoading ? (
+          <div className="w-full flex justify-center items-center h-64">
+            <div className="flex flex-col items-center gap-4">
+              <svg className="animate-spin h-10 w-10 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <p className="text-zinc-500 font-body-md text-sm">프로필을 불러오는 중입니다...</p>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* Left Column: Personal Info */}
         <section className="w-full lg:w-1/3 flex flex-col gap-6">
           <h1 className="font-headline-md text-headline-md text-on-background text-3xl">내 프로필</h1>
           
@@ -263,13 +324,13 @@ export function ProfilePage({
                   alt="Profile" 
                   className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-sm"
                 />
-                <label aria-label="Edit Profile Photo" className="absolute bottom-0 right-0 bg-pink-600 text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-pink-700 transition-colors shadow-sm cursor-pointer">
+                <label aria-label="Edit Profile Photo" className="absolute bottom-0 right-0 bg-primary-600 text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-700 transition-colors shadow-sm cursor-pointer">
                   <input type="file" accept="image/*" className="hidden" onChange={handleProfilePhotoChange} />
                   <span className="material-symbols-outlined text-sm">edit</span>
                 </label>
               </div>
               <div>
-                <h2 className="font-headline-md text-on-background text-2xl">Julian Carter</h2>
+                <h2 className="font-headline-md text-on-background text-2xl">{profile?.nickname || profile?.name || "사용자"}</h2>
               </div>
             </div>
             
@@ -281,7 +342,7 @@ export function ProfilePage({
                 <h3 className="font-label-md text-zinc-500">자기소개</h3>
                 <button 
                   onClick={() => setIsEditingAbout(!isEditingAbout)} 
-                  className="text-zinc-400 hover:text-pink-600 transition-colors flex items-center justify-center"
+                  className="text-zinc-400 hover:text-primary-600 transition-colors flex items-center justify-center"
                   aria-label={isEditingAbout ? "자기소개 저장" : "자기소개 수정"}
                 >
                   <span className="material-symbols-outlined text-[18px]">{isEditingAbout ? 'check' : 'edit'}</span>
@@ -292,7 +353,7 @@ export function ProfilePage({
                 <textarea 
                   value={aboutText} 
                   onChange={(e) => setAboutText(e.target.value)}
-                  className="font-body-md text-on-background bg-zinc-50 p-4 rounded-lg text-sm border border-pink-300 focus:outline-none focus:border-pink-600 focus:ring-1 focus:ring-pink-600 w-full resize-none min-h-[100px] transition-all"
+                  className="font-body-md text-on-background bg-zinc-50 p-4 rounded-lg text-sm border border-primary-300 focus:outline-none focus:border-primary-600 focus:ring-1 focus:ring-primary-600 w-full resize-none min-h-[100px] transition-all"
                 />
               ) : (
                 <p className="font-body-md text-on-background bg-zinc-50 p-4 rounded-lg text-sm">
@@ -309,7 +370,7 @@ export function ProfilePage({
                 <h3 className="font-label-md text-zinc-500">기본 정보</h3>
                 <button
                   onClick={() => setIsEditingBasicInfo(!isEditingBasicInfo)}
-                  className="text-zinc-400 hover:text-pink-600 transition-colors flex items-center justify-center"
+                  className="text-zinc-400 hover:text-primary-600 transition-colors flex items-center justify-center"
                   aria-label={isEditingBasicInfo ? "기본 정보 저장" : "기본 정보 수정"}
                 >
                   <span className="material-symbols-outlined text-[18px]">
@@ -324,7 +385,7 @@ export function ProfilePage({
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-zinc-100 last:border-0">
                   <span className="font-body-md text-zinc-500 text-sm">생년월일</span>
-                  <span className="font-body-md text-on-background font-medium text-sm">1992.08.14 <span className="text-zinc-400 font-normal">(31)</span></span>
+                  <span className="font-body-md text-on-background font-medium text-sm">{profile?.birth}</span>
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-zinc-100 last:border-0">
                   <span className="font-body-md text-zinc-500 text-sm">MBTI</span>
@@ -334,10 +395,10 @@ export function ProfilePage({
                       value={mbtiValue} 
                       onChange={(e) => setMbtiValue(e.target.value.toUpperCase())}
                       maxLength={4}
-                      className="font-body-md text-pink-600 bg-pink-50 px-2 py-0.5 rounded-md text-sm border border-pink-300 focus:outline-none focus:border-pink-600 w-16 text-center"
+                      className="font-body-md text-primary-600 bg-primary-50 px-2 py-0.5 rounded-md text-sm border border-primary-300 focus:outline-none focus:border-primary-600 w-16 text-center"
                     />
                   ) : (
-                    <span className="font-body-md text-pink-600 font-medium bg-pink-50 px-2 py-0.5 rounded-md text-sm">{mbtiValue}</span>
+                    <span className="font-body-md text-primary-600 font-medium bg-primary-50 px-2 py-0.5 rounded-md text-sm">{mbtiValue}</span>
                   )}
                 </div>
                 <div className="flex items-center justify-between py-2 border-b border-zinc-100 last:border-0">
@@ -347,7 +408,7 @@ export function ProfilePage({
                       type="text" 
                       value={physicalValue} 
                       onChange={(e) => setPhysicalValue(e.target.value)}
-                      className="font-body-md text-on-background bg-zinc-50 px-2 py-0.5 rounded-md text-sm border border-zinc-300 focus:outline-none focus:border-pink-600 w-32 text-right"
+                      className="font-body-md text-on-background bg-zinc-50 px-2 py-0.5 rounded-md text-sm border border-zinc-300 focus:outline-none focus:border-primary-600 w-32 text-right"
                     />
                   ) : (
                     <span className="font-body-md text-on-background font-medium text-sm">{physicalValue}</span>
@@ -372,7 +433,7 @@ export function ProfilePage({
                   <button
                     type="button"
                     onClick={onCareerVerifyClick}
-                    className="text-xs font-label-md text-zinc-600 hover:text-pink-700 bg-zinc-50 hover:bg-pink-50 border border-zinc-200 hover:border-pink-200 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 whitespace-nowrap shrink-0"
+                    className="text-xs font-label-md text-zinc-600 hover:text-primary-700 bg-zinc-50 hover:bg-primary-50 border border-zinc-200 hover:border-primary-200 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 whitespace-nowrap shrink-0"
                   >
                     <span className="material-symbols-outlined text-[16px]">gpp_maybe</span>
                     미인증
@@ -381,7 +442,7 @@ export function ProfilePage({
                   <button
                     type="button"
                     onClick={() => setIsEditingCareerEducation(!isEditingCareerEducation)}
-                    className="text-zinc-400 hover:text-pink-600 transition-colors flex items-center justify-center"
+                    className="text-zinc-400 hover:text-primary-600 transition-colors flex items-center justify-center"
                     aria-label={isEditingCareerEducation ? "커리어 및 학력 저장" : "커리어 및 학력 수정"}
                   >
                     <span className="material-symbols-outlined text-[18px]">
@@ -400,14 +461,14 @@ export function ProfilePage({
                           type="text"
                           value={companyValue}
                           onChange={(e) => setCompanyValue(e.target.value)}
-                          className="font-body-md text-on-background bg-zinc-50 px-2 py-1 rounded-md text-sm border border-zinc-300 focus:outline-none focus:border-pink-600 w-full"
+                          className="font-body-md text-on-background bg-zinc-50 px-2 py-1 rounded-md text-sm border border-zinc-300 focus:outline-none focus:border-primary-600 w-full"
                           aria-label="Company"
                         />
                         <input
                           type="text"
                           value={jobTitleValue}
                           onChange={(e) => setJobTitleValue(e.target.value)}
-                          className="font-label-md text-xs text-zinc-600 bg-zinc-50 px-2 py-1 rounded-md border border-zinc-300 focus:outline-none focus:border-pink-600 w-full"
+                          className="font-label-md text-xs text-zinc-600 bg-zinc-50 px-2 py-1 rounded-md border border-zinc-300 focus:outline-none focus:border-primary-600 w-full"
                           aria-label="Job title"
                         />
                       </div>
@@ -428,14 +489,14 @@ export function ProfilePage({
                           type="text"
                           value={schoolValue}
                           onChange={(e) => setSchoolValue(e.target.value)}
-                          className="font-body-md text-on-background bg-zinc-50 px-2 py-1 rounded-md text-sm border border-zinc-300 focus:outline-none focus:border-pink-600 w-full"
+                          className="font-body-md text-on-background bg-zinc-50 px-2 py-1 rounded-md text-sm border border-zinc-300 focus:outline-none focus:border-primary-600 w-full"
                           aria-label="School"
                         />
                         <input
                           type="text"
                           value={majorValue}
                           onChange={(e) => setMajorValue(e.target.value)}
-                          className="font-label-md text-xs text-zinc-600 bg-zinc-50 px-2 py-1 rounded-md border border-zinc-300 focus:outline-none focus:border-pink-600 w-full"
+                          className="font-label-md text-xs text-zinc-600 bg-zinc-50 px-2 py-1 rounded-md border border-zinc-300 focus:outline-none focus:border-primary-600 w-full"
                           aria-label="Major"
                         />
                       </div>
@@ -459,7 +520,7 @@ export function ProfilePage({
                 <button
                   type="button"
                   onClick={() => setIsEditingLifestyle(!isEditingLifestyle)}
-                  className="text-zinc-400 hover:text-pink-600 transition-colors flex items-center justify-center"
+                  className="text-zinc-400 hover:text-primary-600 transition-colors flex items-center justify-center"
                   aria-label={isEditingLifestyle ? "라이프스타일 저장" : "라이프스타일 수정"}
                 >
                   <span className="material-symbols-outlined text-[18px]">
@@ -482,8 +543,8 @@ export function ProfilePage({
                           onClick={() => setDrinkingValue(option)}
                           className={`px-3 py-1.5 rounded-full border font-body-md text-xs transition-colors ${
                             drinkingValue === option
-                              ? 'bg-pink-50 border-pink-400 text-pink-700'
-                              : 'bg-white border-zinc-200 text-zinc-600 hover:border-pink-200 hover:text-pink-600'
+                              ? 'bg-primary-50 border-primary-400 text-primary-700'
+                              : 'bg-white border-zinc-200 text-zinc-600 hover:border-primary-200 hover:text-primary-600'
                           }`}
                         >
                           {option}
@@ -506,8 +567,8 @@ export function ProfilePage({
                           onClick={() => setSmokingValue(option)}
                           className={`px-3 py-1.5 rounded-full border font-body-md text-xs transition-colors ${
                             smokingValue === option
-                              ? 'bg-pink-50 border-pink-400 text-pink-700'
-                              : 'bg-white border-zinc-200 text-zinc-600 hover:border-pink-200 hover:text-pink-600'
+                              ? 'bg-primary-50 border-primary-400 text-primary-700'
+                              : 'bg-white border-zinc-200 text-zinc-600 hover:border-primary-200 hover:text-primary-600'
                           }`}
                         >
                           {option}
@@ -530,8 +591,8 @@ export function ProfilePage({
                           onClick={() => setReligionValue(option)}
                           className={`px-3 py-1.5 rounded-full border font-body-md text-xs transition-colors ${
                             religionValue === option
-                              ? 'bg-pink-50 border-pink-400 text-pink-700'
-                              : 'bg-white border-zinc-200 text-zinc-600 hover:border-pink-200 hover:text-pink-600'
+                              ? 'bg-primary-50 border-primary-400 text-primary-700'
+                              : 'bg-white border-zinc-200 text-zinc-600 hover:border-primary-200 hover:text-primary-600'
                           }`}
                         >
                           {option}
@@ -575,7 +636,7 @@ export function ProfilePage({
                   <button
                     type="button"
                     onClick={addPreferredSpot}
-                    className="w-full rounded-lg border border-pink-200 bg-pink-50 px-3 py-2 text-xs font-label-md text-pink-700 hover:bg-pink-100 transition-colors flex items-center justify-center gap-1"
+                    className="w-full rounded-lg border border-primary-200 bg-primary-50 px-3 py-2 text-xs font-label-md text-primary-700 hover:bg-primary-100 transition-colors flex items-center justify-center gap-1"
                   >
                     <span className="material-symbols-outlined text-[16px]">add_location_alt</span>
                     지역 추가
@@ -589,7 +650,7 @@ export function ProfilePage({
                       key={spot}
                       type="button"
                       onClick={() => removePreferredSpot(spot)}
-                      className="bg-pink-50 border border-pink-200 text-pink-700 px-3 py-1.5 rounded-full font-body-md text-xs hover:bg-pink-100 transition-colors flex items-center gap-1"
+                      className="bg-primary-50 border border-primary-200 text-primary-700 px-3 py-1.5 rounded-full font-body-md text-xs hover:bg-primary-100 transition-colors flex items-center gap-1"
                     >
                       {spot}
                       <span className="material-symbols-outlined text-[14px]">close</span>
@@ -629,7 +690,7 @@ export function ProfilePage({
                       <p className="text-white font-body-lg font-medium drop-shadow-md px-2">{photo.title}</p>
                     )}
                     <div className={index === 0 ? "flex gap-2" : "flex flex-col gap-2"}>
-                      <button className={`${index === 0 ? 'flex-1' : 'w-full'} flex items-center justify-center gap-2 bg-pink-600 text-white font-label-md py-2${index === 0 ? '.5' : ''} rounded-lg hover:bg-pink-700 transition-colors text-sm`}>
+                      <button className={`${index === 0 ? 'flex-1' : 'w-full'} flex items-center justify-center gap-2 bg-primary-600 text-white font-label-md py-2${index === 0 ? '.5' : ''} rounded-lg hover:bg-primary-700 transition-colors text-sm`}>
                         <span className="material-symbols-outlined text-sm">account_circle</span> 대표 사진으로 설정
                       </button>
                       <button 
@@ -645,7 +706,7 @@ export function ProfilePage({
             ))}
             
             {/* Empty State/Add Photo Slot */}
-            <label className="border-2 border-dashed border-zinc-200 rounded-xl flex flex-col items-center justify-center gap-2 text-zinc-400 hover:bg-zinc-50 hover:border-pink-600 hover:text-pink-600 transition-all cursor-pointer">
+            <label className="border-2 border-dashed border-zinc-200 rounded-xl flex flex-col items-center justify-center gap-2 text-zinc-400 hover:bg-zinc-50 hover:border-primary-600 hover:text-primary-600 transition-all cursor-pointer">
               <input type="file" accept="image/*" className="hidden" onChange={handleAddPhoto} />
               <span className="material-symbols-outlined text-3xl">add_circle</span>
               <span className="font-label-md text-sm">사진 추가</span>
@@ -653,6 +714,8 @@ export function ProfilePage({
             
           </div>
         </section>
+          </>
+        )}
       </main>
     </div>
   );

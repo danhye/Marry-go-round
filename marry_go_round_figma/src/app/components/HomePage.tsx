@@ -8,7 +8,7 @@ export function HomePage({ onJoin }: HomePageProps) {
       <main className="flex-grow flex flex-col items-center w-full max-w-container-max mx-auto px-6 py-8 md:py-12 gap-12">
         <section className="w-full relative overflow-hidden rounded-3xl bg-surface-container-lowest shadow-sm border border-zinc-100 flex flex-col md:flex-row items-start md:items-center justify-between p-8 md:p-12 gap-8 group">
           <div className="flex flex-col gap-4 max-w-2xl z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-100 text-pink-900 w-max font-label-md text-label-md">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-100 text-primary-900 w-max font-label-md text-label-md">
               <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
               오늘 밤 8시 시작
             </div>
@@ -21,7 +21,7 @@ export function HomePage({ onJoin }: HomePageProps) {
           <div className="flex flex-col items-start md:items-end gap-3 shrink-0 z-10">
             <button
               onClick={onJoin}
-              className="bg-pink-600 text-white px-8 py-4 rounded-xl font-label-md text-label-md shadow-[0_4px_14px_rgba(219,39,119,0.3)] hover:bg-pink-700 transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap"
+              className="bg-primary-600 text-white px-8 py-4 rounded-xl font-label-md text-label-md shadow-[0_4px_14px_rgba(219,39,119,0.3)] hover:bg-primary-700 transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap"
             >
               온라인 소개팅 참여하기
               <span className="material-symbols-outlined">arrow_forward</span>
@@ -48,19 +48,19 @@ export function HomePage({ onJoin }: HomePageProps) {
       </main>
 
       <nav className="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white border-t border-zinc-100 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-2xl z-50">
-        <button className="flex flex-col items-center justify-center text-zinc-400 hover:text-pink-500 transition-colors active:scale-90 duration-150">
+        <button className="flex flex-col items-center justify-center text-zinc-400 hover:text-primary-500 transition-colors active:scale-90 duration-150">
           <span className="material-symbols-outlined mb-1">explore</span>
           <span className="text-[11px] font-medium">둘러보기</span>
         </button>
-        <button className="flex flex-col items-center justify-center text-zinc-400 hover:text-pink-500 transition-colors active:scale-90 duration-150">
+        <button className="flex flex-col items-center justify-center text-zinc-400 hover:text-primary-500 transition-colors active:scale-90 duration-150">
           <span className="material-symbols-outlined mb-1">favorite</span>
           <span className="text-[11px] font-medium">매칭</span>
         </button>
-        <button className="flex flex-col items-center justify-center text-pink-600 bg-pink-50 rounded-xl px-3 py-1">
+        <button className="flex flex-col items-center justify-center text-primary-600 bg-primary-50 rounded-xl px-3 py-1">
           <span className="material-symbols-outlined mb-1">event</span>
           <span className="text-[11px] font-medium">세션</span>
         </button>
-        <button className="flex flex-col items-center justify-center text-zinc-400 hover:text-pink-500 transition-colors active:scale-90 duration-150">
+        <button className="flex flex-col items-center justify-center text-zinc-400 hover:text-primary-500 transition-colors active:scale-90 duration-150">
           <span className="material-symbols-outlined mb-1">person</span>
           <span className="text-[11px] font-medium">프로필</span>
         </button>
@@ -68,12 +68,12 @@ export function HomePage({ onJoin }: HomePageProps) {
 
       <footer className="w-full py-12 mt-auto bg-zinc-50 border-t border-zinc-200 text-sm hidden md:block">
         <div className="max-w-container-max mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-lg font-bold text-pink-600 font-display-lg">Marry Go Round</div>
+          <div className="text-lg font-bold text-primary-600 font-display-lg">Marry Go Round</div>
           <div className="flex gap-6 font-label-md">
-            <a className="text-zinc-500 hover:text-pink-500 hover:underline decoration-pink-300 underline-offset-4 transition-all duration-300" href="#">안전 가이드</a>
-            <a className="text-zinc-500 hover:text-pink-500 hover:underline decoration-pink-300 underline-offset-4 transition-all duration-300" href="#">개인정보처리방침</a>
-            <a className="text-zinc-500 hover:text-pink-500 hover:underline decoration-pink-300 underline-offset-4 transition-all duration-300" href="#">이용약관</a>
-            <a className="text-zinc-500 hover:text-pink-500 hover:underline decoration-pink-300 underline-offset-4 transition-all duration-300" href="#">고객센터</a>
+            <a className="text-zinc-500 hover:text-primary-500 hover:underline decoration-primary-300 underline-offset-4 transition-all duration-300" href="#">안전 가이드</a>
+            <a className="text-zinc-500 hover:text-primary-500 hover:underline decoration-primary-300 underline-offset-4 transition-all duration-300" href="#">개인정보처리방침</a>
+            <a className="text-zinc-500 hover:text-primary-500 hover:underline decoration-primary-300 underline-offset-4 transition-all duration-300" href="#">이용약관</a>
+            <a className="text-zinc-500 hover:text-primary-500 hover:underline decoration-primary-300 underline-offset-4 transition-all duration-300" href="#">고객센터</a>
           </div>
         </div>
       </footer>
