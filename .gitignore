@@ -2,6 +2,9 @@
 **/.gradle/
 **/build/
 
+.idea/
+*.iml
+
 # Python
 __pycache__/
 *.py[cod]
