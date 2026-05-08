@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # dependencies
 node_modules/
 
@@ -31,3 +32,18 @@ package-lock.json
 
 # coverage
 coverage/
+=======
+.env
+**/.gradle/
+**/build/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+>>>>>>> 6da1d076073acedab75d2be1be9abcbf04bb3bc9
