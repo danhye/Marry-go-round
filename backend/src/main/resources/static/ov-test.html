@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>OpenVidu 화상채팅 테스트</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    h2 { color: #333; }
+    .section { background: #f5f5f5; padding: 16px; border-radius: 8px; margin-bottom: 16px; }
+    label { display: block; margin: 8px 0 4px; font-weight: bold; }
+    input { padding: 6px 10px; width: 300px; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 8px 18px; margin: 6px 4px 0 0; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-init { background: #6c757d; color: white; }
+    .btn-join { background: #28a745; color: white; }
+    .btn-leave { background: #dc3545; color: white; }
+    .btn-toggle { background: #0d6efd; color: white; }
+    #lib-status { font-size: 13px; color: #888; margin-bottom: 8px; }
+    #status { margin-top: 10px; font-weight: bold; color: #555; }
+    .help-text { margin-top: 10px; font-size: 13px; color: #666; line-height: 1.5; }
+    .videos { display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+    .video-box { text-align: center; }
+    .video-box p { margin: 6px 0; font-size: 13px; color: #666; }
+    .video-slot {
+      width: 380px;
+      height: 280px;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .video-slot video {
+      width: 100%;
+      height: 100%;
+      background: #000;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      text-align: center;
+      padding: 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      z-index: 2;
+    }
+    .video-placeholder.hidden {
+      display: none;
+    }
+    #remote-video-container {
+      border: 2px solid #28a745;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+
+<h2>OpenVidu 화상채팅 테스트</h2>
+<div id="lib-status">⏳ OpenVidu 라이브러리 로딩 중...</div>
+
+<div class="section">
+  <h3>1. 페어링 초기화 (세션 시작 전 1회)</h3>
+  <label>Session ID</label>
+  <input id="init-sessionId" value="session-001" />
+  <label>남성 유저 ID (쉼표 구분)</label>
+  <input id="init-males" value="male-1,male-2,male-3" />
+  <label>여성 유저 ID (쉼표 구분)</label>
+  <input id="init-females" value="female-1,female-2,female-3" />
+  <label>총 라운드 수</label>
+  <input id="init-rounds" value="3" type="number" />
+  <br>
+  <button class="btn-init" id="btn-init" onclick="initializePairings()">페어링 초기화</button>
+  <div id="init-status"></div>
+</div>
+
+<div class="section">
+  <h3>2. 화상채팅 참여</h3>
+  <p>두 개의 브라우저 탭에서 각각 다른 userId로 입장하세요.</p>
+  <label>Session ID</label>
+  <input id="sessionId" value="session-001" />
+  <label>Round Number</label>
+  <input id="roundNumber" value="1" type="number" />
+  <label>User ID (나의 ID)</label>
+  <input id="userId" value="male-1" />
+  <br>
+  <button class="btn-join" id="btn-join" onclick="joinSession()" disabled>입장 (카메라 연결)</button>
+  <button class="btn-toggle" id="btn-toggle-video" onclick="toggleLocalVideo()" disabled>카메라 켜기</button>
+  <button class="btn-leave" id="btn-leave" onclick="leaveSession()" disabled>퇴장</button>
+  <div id="status">라이브러리 로딩 대기 중...</div>
+  <div class="help-text">
+    브라우저 주소창의 카메라 권한 스위치는 같은 <code>localhost:8080</code> 전체에 적용됩니다.
+    참가자별 카메라 테스트는 이 페이지의 <strong>카메라 켜기/끄기</strong> 버튼을 사용하세요.
+  </div>
+</div>
+
+<div class="videos">
+  <div class="video-box">
+    <p>나 (로컬)</p>
+    <div id="local-video-container" class="video-slot">
+      <div id="local-video-placeholder" class="video-placeholder">카메라 연결 전</div>
+    </div>
+  </div>
+  <div class="video-box">
+    <p>상대방 (원격)</p>
+    <div id="remote-video-container" class="video-slot">
+      <div id="remote-video-placeholder" class="video-placeholder">상대방 입장 대기 중</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const joinButtonLabel = '입장 (카메라 연결)';
+  const localReadyMessage = '카메라 연결 전';
+  const localOffMessage = '내 카메라가 꺼져 있습니다';
+  const localPermissionOffMessage = '브라우저 권한으로 카메라가 종료되었습니다';
+  const remoteWaitingMessage = '상대방 입장 대기 중';
+  const remoteOffMessage = '상대방 카메라가 꺼져 있습니다';
+
+  let session = null;
+  let publisher = null;
+  let subscriber = null;
+  let isJoining = false;
+  let remoteStreamId = null;
+  let currentPartnerId = null;
+  let isLocalVideoEnabled = false;
+  let isRemoteVideoEnabled = false;
+
+  function getJoinButton() {
+    return document.getElementById('btn-join');
+  }
+
+  function getToggleVideoButton() {
+    return document.getElementById('btn-toggle-video');
+  }
+
+  function getLeaveButton() {
+    return document.getElementById('btn-leave');
+  }
+
+  function getStatusElement() {
+    return document.getElementById('status');
+  }
+
+  function getLocalContainer() {
+    return document.getElementById('local-video-container');
+  }
+
+  function getRemoteContainer() {
+    return document.getElementById('remote-video-container');
+  }
+
+  function getLocalPlaceholder() {
+    return document.getElementById('local-video-placeholder');
+  }
+
+  function getRemotePlaceholder() {
+    return document.getElementById('remote-video-placeholder');
+  }
+
+  function setJoinButton(disabled, label = joinButtonLabel) {
+    const button = getJoinButton();
+    button.disabled = disabled;
+    button.textContent = label;
+  }
+
+  function setToggleVideoButton(disabled, enabled = isLocalVideoEnabled) {
+    const button = getToggleVideoButton();
+    button.disabled = disabled;
+    button.textContent = enabled ? '카메라 끄기' : '카메라 켜기';
+  }
+
+  function setLeaveButton(disabled) {
+    getLeaveButton().disabled = disabled;
+  }
+
+  function showPlaceholder(element, message) {
+    element.textContent = message;
+    element.classList.remove('hidden');
+  }
+
+  function hidePlaceholder(element) {
+    element.classList.add('hidden');
+  }
+
+  function removeRenderedVideos(container) {
+    container.querySelectorAll('video').forEach(video => video.remove());
+  }
+
+  function renderLocalVideoState(enabled, hiddenMessage = localOffMessage) {
+    isLocalVideoEnabled = enabled;
+    if (enabled) {
+      hidePlaceholder(getLocalPlaceholder());
+    } else {
+      showPlaceholder(getLocalPlaceholder(), hiddenMessage);
+    }
+  }
+
+  function renderRemoteVideoState(enabled, hiddenMessage = remoteOffMessage) {
+    isRemoteVideoEnabled = enabled;
+    if (enabled) {
+      hidePlaceholder(getRemotePlaceholder());
+    } else {
+      showPlaceholder(getRemotePlaceholder(), hiddenMessage);
+    }
+  }
+
+  function resetVideoUi() {
+    removeRenderedVideos(getLocalContainer());
+    removeRenderedVideos(getRemoteContainer());
+    renderLocalVideoState(false, localReadyMessage);
+    renderRemoteVideoState(false, remoteWaitingMessage);
+    setToggleVideoButton(true, false);
+  }
+
+  function stopPublisherTracks(streamManager = publisher) {
+    const mediaStream = streamManager?.stream?.getMediaStream?.();
+    if (!mediaStream) {
+      return;
+    }
+    mediaStream.getTracks().forEach(track => track.stop());
+  }
+
+  function resetSessionState() {
+    session = null;
+    publisher = null;
+    subscriber = null;
+    remoteStreamId = null;
+    currentPartnerId = null;
+    isLocalVideoEnabled = false;
+    isRemoteVideoEnabled = false;
+  }
+
+  async function cleanupSession() {
+    const sessionToClose = session;
+    const publisherToClose = publisher;
+    const subscriberToClose = subscriber;
+
+    try {
+      if (sessionToClose && subscriberToClose) {
+        await sessionToClose.unsubscribe(subscriberToClose);
+      }
+    } catch (error) {
+      console.warn('Failed to unsubscribe remote stream', error);
+    }
+
+    try {
+      if (sessionToClose) {
+        sessionToClose.disconnect();
+      }
+    } catch (error) {
+      console.warn('Failed to disconnect session', error);
+    }
+
+    stopPublisherTracks(publisherToClose);
+    resetSessionState();
+    resetVideoUi();
+  }
+
+  function updateStatusForConnection() {
+    const statusEl = getStatusElement();
+    if (subscriber && isRemoteVideoEnabled) {
+      statusEl.style.color = 'green';
+      statusEl.textContent = `✅ 상대방(${currentPartnerId}) 연결됨`;
+      return;
+    }
+    if (subscriber && !isRemoteVideoEnabled) {
+      statusEl.style.color = '#555';
+      statusEl.textContent = `상대방(${currentPartnerId}) 카메라가 꺼져 있습니다.`;
+      return;
+    }
+    statusEl.style.color = 'blue';
+    statusEl.textContent = `세션 연결 완료. 상대방(${currentPartnerId}) 입장 대기 중...`;
+  }
+
+  function attachLocalVideoEndedHandler(streamManager) {
+    const videoTrack = streamManager?.stream?.getMediaStream?.()?.getVideoTracks?.()[0];
+    if (!videoTrack) {
+      return;
+    }
+
+    videoTrack.addEventListener('ended', () => {
+      renderLocalVideoState(false, localPermissionOffMessage);
+      setToggleVideoButton(false, false);
+      const statusEl = getStatusElement();
+      statusEl.style.color = '#8a6d3b';
+      statusEl.textContent = '브라우저 주소창에서 카메라 권한이 꺼졌습니다. 참가자별 제어는 페이지의 카메라 버튼을 사용하세요.';
+    });
+  }
+
+  function onLibLoaded() {
+    if (window.OpenVidu) {
+      document.getElementById('lib-status').style.color = 'green';
+      document.getElementById('lib-status').textContent = '✅ OpenVidu 라이브러리 로드 완료';
+      setJoinButton(false);
+      setToggleVideoButton(true, false);
+      setLeaveButton(true);
+      resetVideoUi();
+      getStatusElement().textContent = '대기 중';
+    } else {
+      document.getElementById('lib-status').style.color = 'red';
+      document.getElementById('lib-status').textContent = '❌ OpenVidu 전역 객체 없음 (콘솔 확인)';
+    }
+  }
+
+  function onLibError() {
+    document.getElementById('lib-status').style.color = 'red';
+    document.getElementById('lib-status').textContent = '❌ 라이브러리 파일 로드 실패';
+    setJoinButton(true);
+    setToggleVideoButton(true, false);
+    setLeaveButton(true);
+  }
+</script>
+<script src="/openvidu-browser-global.js" onload="onLibLoaded()" onerror="onLibError()"></script>
+
+<script>
+  async function initializePairings() {
+    const sessionId = document.getElementById('init-sessionId').value;
+    const males = document.getElementById('init-males').value.split(',').map(s => s.trim());
+    const females = document.getElementById('init-females').value.split(',').map(s => s.trim());
+    const totalRounds = parseInt(document.getElementById('init-rounds').value, 10);
+    const statusEl = document.getElementById('init-status');
+
+    statusEl.style.color = '#555';
+    statusEl.textContent = '초기화 중...';
+
+    try {
+      const res = await fetch(`/api/sessions/${sessionId}/rounds/initialize`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ maleUserIds: males, femaleUserIds: females, totalRounds })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        statusEl.style.color = 'green';
+        statusEl.textContent = '✅ 페어링 초기화 완료';
+      } else {
+        statusEl.style.color = 'red';
+        statusEl.textContent = '❌ 실패: ' + JSON.stringify(data);
+      }
+    } catch (e) {
+      statusEl.style.color = 'red';
+      statusEl.textContent = '❌ 오류: ' + e.message;
+    }
+  }
+
+  async function joinSession() {
+    const sessionId = document.getElementById('sessionId').value.trim();
+    const roundNumber = document.getElementById('roundNumber').value;
+    const userId = document.getElementById('userId').value.trim();
+    const statusEl = getStatusElement();
+
+    if (!window.OpenVidu) {
+      statusEl.style.color = 'red';
+      statusEl.textContent = '❌ 라이브러리가 아직 로드되지 않았습니다.';
+      return;
+    }
+
+    if (!sessionId || !userId) {
+      statusEl.style.color = 'red';
+      statusEl.textContent = '❌ sessionId와 userId를 입력하세요.';
+      return;
+    }
+
+    if (session) {
+      statusEl.style.color = '#555';
+      statusEl.textContent = '이미 세션에 참여 중입니다. 다시 연결하려면 먼저 퇴장하세요.';
+      return;
+    }
+
+    if (isJoining) {
+      return;
+    }
+
+    isJoining = true;
+    setJoinButton(true, '입장 중...');
+    setToggleVideoButton(true, false);
+    setLeaveButton(true);
+    await cleanupSession();
+
+    statusEl.style.color = '#555';
+    statusEl.textContent = '토큰 발급 중...';
+
+    try {
+      const res = await fetch(`/api/sessions/${sessionId}/rounds/token?roundNumber=${roundNumber}&userId=${userId}`);
+      const data = await res.json();
+
+      if (!res.ok) {
+        statusEl.style.color = 'red';
+        statusEl.textContent = '❌ 토큰 발급 실패: ' + JSON.stringify(data);
+        setJoinButton(false);
+        return;
+      }
+
+      const token = data.data.openViduToken;
+      currentPartnerId = data.data.partnerId;
+      const openViduSessionId = data.data.openViduSessionId;
+      const OV = new window.OpenVidu();
+      const nextSession = OV.initSession();
+      session = nextSession;
+
+      nextSession.on('streamCreated', async event => {
+        try {
+          if (remoteStreamId === event.stream.streamId) {
+            return;
+          }
+
+          if (subscriber) {
+            await nextSession.unsubscribe(subscriber);
+            subscriber = null;
+          }
+
+          removeRenderedVideos(getRemoteContainer());
+          subscriber = await nextSession.subscribeAsync(event.stream, getRemoteContainer(), {
+            insertMode: 'APPEND',
+            subscribeToAudio: true,
+            subscribeToVideo: true
+          });
+          remoteStreamId = event.stream.streamId;
+          renderRemoteVideoState(event.stream.videoActive !== false, remoteOffMessage);
+          updateStatusForConnection();
+        } catch (error) {
+          console.error(error);
+          statusEl.style.color = 'red';
+          statusEl.textContent = '❌ 원격 스트림 구독 실패: ' + error.message;
+        }
+      });
+
+      nextSession.on('streamDestroyed', event => {
+        if (event.stream.streamId !== remoteStreamId) {
+          return;
+        }
+
+        removeRenderedVideos(getRemoteContainer());
+        subscriber = null;
+        remoteStreamId = null;
+        renderRemoteVideoState(false, remoteWaitingMessage);
+        updateStatusForConnection();
+      });
+
+      nextSession.on('streamPropertyChanged', event => {
+        if (event.property !== 'videoActive') {
+          return;
+        }
+
+        const enabled = !!event.newValue;
+
+        if (publisher && event.stream.streamId === publisher.stream.streamId) {
+          renderLocalVideoState(enabled, localOffMessage);
+          setToggleVideoButton(false, enabled);
+          return;
+        }
+
+        if (event.stream.streamId === remoteStreamId) {
+          renderRemoteVideoState(enabled, remoteOffMessage);
+          updateStatusForConnection();
+        }
+      });
+
+      nextSession.on('sessionDisconnected', () => {
+        resetSessionState();
+        resetVideoUi();
+        setJoinButton(false);
+        setLeaveButton(true);
+      });
+
+      statusEl.textContent = `토큰 발급 완료. 세션(${openViduSessionId}) 연결 중...`;
+
+      await nextSession.connect(token, JSON.stringify({ userId }));
+
+      const nextPublisher = await OV.initPublisherAsync(getLocalContainer(), {
+        audioSource: undefined,
+        videoSource: undefined,
+        publishAudio: true,
+        publishVideo: true,
+        resolution: '640x480',
+        frameRate: 30,
+        insertMode: 'APPEND',
+        mirror: true
+      });
+
+      publisher = nextPublisher;
+      attachLocalVideoEndedHandler(nextPublisher);
+      renderLocalVideoState(true);
+      setToggleVideoButton(false, true);
+
+      await nextSession.publish(nextPublisher);
+
+      setJoinButton(true, '참여 중');
+      setLeaveButton(false);
+      updateStatusForConnection();
+    } catch (e) {
+      await cleanupSession();
+      statusEl.style.color = 'red';
+      statusEl.textContent = '❌ 오류: ' + e.message;
+      console.error(e);
+      setJoinButton(false);
+      setToggleVideoButton(true, false);
+      setLeaveButton(true);
+    } finally {
+      isJoining = false;
+    }
+  }
+
+  async function toggleLocalVideo() {
+    if (!publisher) {
+      return;
+    }
+
+    const nextEnabled = !isLocalVideoEnabled;
+    setToggleVideoButton(true, isLocalVideoEnabled);
+
+    try {
+      await publisher.publishVideo(nextEnabled);
+      renderLocalVideoState(nextEnabled, localOffMessage);
+      setToggleVideoButton(false, nextEnabled);
+
+      const statusEl = getStatusElement();
+      if (nextEnabled) {
+        updateStatusForConnection();
+      } else {
+        statusEl.style.color = '#555';
+        statusEl.textContent = '내 카메라를 껐습니다.';
+      }
+    } catch (e) {
+      const statusEl = getStatusElement();
+      statusEl.style.color = 'red';
+      statusEl.textContent = '❌ 카메라 상태 변경 실패: ' + e.message;
+      setToggleVideoButton(false, isLocalVideoEnabled);
+      console.error(e);
+    }
+  }
+
+  async function leaveSession() {
+    isJoining = false;
+    await cleanupSession();
+    setJoinButton(!window.OpenVidu);
+    setToggleVideoButton(true, false);
+    setLeaveButton(true);
+    getStatusElement().style.color = '#555';
+    getStatusElement().textContent = '퇴장했습니다.';
+  }
+</script>
+
+</body>
+</html>
