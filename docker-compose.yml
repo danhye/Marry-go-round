@@ -35,8 +35,31 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      ai-api:
+        condition: service_healthy
     networks:
       - app-net
+
+  ai-api:
+    build:
+      context: ./ai-server
+      dockerfile: Dockerfile
+    image: ${AI_SERVER_IMAGE:-marry-go-round-ai:local}
+    container_name: marry-go-round-ai
+    restart: unless-stopped
+    networks:
+      - app-net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   postgres:
     image: postgres:16-alpine
