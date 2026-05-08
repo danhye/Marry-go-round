@@ -1,4 +1,4 @@
-package com.marrygoround.backend.domain.round.dto;
+package com.marrygoround.backend.api.round.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

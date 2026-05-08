@@ -1,9 +1,9 @@
-package com.marrygoround.backend.domain.round.service;
+package com.marrygoround.backend.api.round.service;
 
-import com.marrygoround.backend.domain.round.dto.InitializePairingsRequest;
-import com.marrygoround.backend.domain.round.dto.RoundPairingInfo;
-import com.marrygoround.backend.domain.round.dto.RoundTokenResponse;
-import com.marrygoround.backend.domain.round.repository.RoundPairingRedisRepository;
+import com.marrygoround.backend.api.round.dto.InitializePairingsRequest;
+import com.marrygoround.backend.api.round.dto.RoundPairingInfo;
+import com.marrygoround.backend.api.round.dto.RoundTokenResponse;
+import com.marrygoround.backend.api.round.repository.RoundPairingRedisRepository;
 import com.marrygoround.backend.global.exception.GlobalException;
 import com.marrygoround.backend.global.response.ResultCode;
 import io.openvidu.java.client.Connection;
@@ -35,7 +35,7 @@ public class RoundPairingService {
     /**
      * 전체 라운드의 1:1 페어링을 계산한 후 Redis에 저장
      *
-     * 라운드-로빈 알고리즘 사용 : 
+     * 라운드-로빈 알고리즘 사용 :
      *   남성 목록은 고정하고, 여성 목록을 라운드마다 오른쪽으로 1칸씩 로테이션
      *
      *   예시 (남성 3명, 여성 3명, 3라운드):
@@ -43,7 +43,7 @@ public class RoundPairingService {
      *     라운드 2: (M0, W1), (M1, W2), (M2, W0)  ← 여성 1칸 로테이션
      *     라운드 3: (M0, W2), (M1, W0), (M2, W1)  ← 여성 2칸 로테이션
      *
-     * 페어링 정보는 양방향으로 저장 
+     * 페어링 정보는 양방향으로 저장
      *
      * @param sessionId 소개팅 세션 ID
      * @param request   남성/여성 참여자 목록 및 총 라운드 수를 포함한 초기화 요청
@@ -119,7 +119,7 @@ public class RoundPairingService {
 
     /**
      * OpenVidu 서버에서 세션을 가져오거나, 없으면 새로 생성
-     * 
+     *
      * @param openViduSessionId 생성하거나 조회할 OpenVidu 세션 ID
      * @return OpenVidu Session 객체
      * @throws GlobalException 세션 생성 또는 조회 실패 시 (OPENVIDU_SESSION_CREATE_FAILED)
@@ -160,7 +160,7 @@ public class RoundPairingService {
      * OpenVidu 세션에 PUBLISHER 권한으로 연결 토큰 생성
      *
      * @param session 토큰을 생성할 OpenVidu 세션
-     * @return 연결 토큰 문자열 
+     * @return 연결 토큰 문자열
      * @throws GlobalException 토큰 생성 실패 시 (OPENVIDU_TOKEN_CREATE_FAILED)
      */
     private String createConnectionToken(Session session) {

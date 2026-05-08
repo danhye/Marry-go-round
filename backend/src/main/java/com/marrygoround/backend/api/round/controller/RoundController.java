@@ -1,8 +1,8 @@
-package com.marrygoround.backend.domain.round.controller;
+package com.marrygoround.backend.api.round.controller;
 
-import com.marrygoround.backend.domain.round.dto.InitializePairingsRequest;
-import com.marrygoround.backend.domain.round.dto.RoundTokenResponse;
-import com.marrygoround.backend.domain.round.service.RoundPairingService;
+import com.marrygoround.backend.api.round.dto.InitializePairingsRequest;
+import com.marrygoround.backend.api.round.dto.RoundTokenResponse;
+import com.marrygoround.backend.api.round.service.RoundPairingService;
 import com.marrygoround.backend.global.response.CommonResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -27,7 +27,7 @@ public class RoundController {
 
     /**
      * 세션의 전체 라운드 페어링 초기화
-     * 
+     *
      * @param sessionId 소개팅 세션 ID (Path Variable)
      * @param request   남성/여성 참여자 목록 및 총 라운드 수
      * @return 성공 시 200 OK, 데이터 없음
@@ -62,7 +62,7 @@ public class RoundController {
 
     /**
      * 세션 종료 시 삭제
-     * 
+     *
      * @param sessionId   소개팅 세션 ID (Path Variable)
      * @param totalRounds 총 라운드 수 (Query Parameter)
      * @param userIds     세션에 참여한 모든 사용자 ID 목록 (Query Parameter, 다중값)
