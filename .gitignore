@@ -1,3 +1,37 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+build/
+
+# vite cache
+.vite/
+
+# environment variables
+.env
+.env.local
+.env.*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
+
+# package lock
+package-lock.json
+
+# coverage
+coverage/
+=======
 .env
 **/.gradle/
 **/build/
