@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   nginx:
     image: nginx:1.27-alpine
@@ -21,8 +19,6 @@ services:
     image: ${SPRING_IMAGE:-marry-go-round-api:local}
     container_name: marry-go-round-api
     restart: unless-stopped
-    env_file:
-      - .env
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
       SERVER_PORT: ${SERVER_PORT}
@@ -39,15 +35,36 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      ai-api:
+        condition: service_healthy
     networks:
       - app-net
+
+  ai-api:
+    build:
+      context: ./ai-server
+      dockerfile: Dockerfile
+    image: ${AI_SERVER_IMAGE:-marry-go-round-ai:local}
+    container_name: marry-go-round-ai
+    restart: unless-stopped
+    networks:
+      - app-net
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   postgres:
     image: postgres:16-alpine
     container_name: marry-go-round-postgres
     restart: unless-stopped
-    env_file:
-      - .env
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -67,6 +84,8 @@ services:
     image: redis:7.4-alpine
     container_name: marry-go-round-redis
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
     command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}", "--appendonly", "yes"]
     healthcheck:
       test: ["CMD-SHELL", "redis-cli -a ${REDIS_PASSWORD} ping | grep PONG"]
