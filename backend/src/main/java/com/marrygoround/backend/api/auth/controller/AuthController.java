@@ -6,10 +6,13 @@ import com.marrygoround.backend.api.auth.dto.response.SignInResponseDto;
 import com.marrygoround.backend.api.auth.service.AuthService;
 import com.marrygoround.backend.global.response.CommonResponse;
 import com.marrygoround.backend.global.response.ResultCode;
+import com.marrygoround.backend.global.security.CustomUserDetails;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,7 +28,7 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<CommonResponse<Void>> register(@Valid @RequestBody SignupRequestDto request) {
         authService.register(request);
-        return ResponseEntity.ok(new CommonResponse<>(ResultCode.SUCCESS));
+        return ResponseEntity.ok(new CommonResponse<>(ResultCode.SIGN_UP_SUCCESS));
     }
 
     @PostMapping("/login")
@@ -34,5 +37,14 @@ public class AuthController {
             HttpServletResponse response) {
         SignInResponseDto result = authService.signIn(request, response);
         return ResponseEntity.ok(CommonResponse.success(result));
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<CommonResponse<Void>> logout(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            HttpServletRequest request,
+            HttpServletResponse response) {
+        authService.signOut(userDetails.getUserId(), request, response);
+        return ResponseEntity.ok(new CommonResponse<>(ResultCode.SIGN_OUT_SUCCESS));
     }
 }

@@ -52,6 +52,18 @@ public class JwtProvider {
                 .compact();
     }
 
+    // RefreshToken 잔여 만료시간(초) 추출 — 블랙리스트 TTL 설정에 사용
+    public long getRemainingExpiration(String token) {
+        Claims claims = Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+        long expiration = claims.getExpiration().getTime();
+        long remaining = (expiration - System.currentTimeMillis()) / 1000;
+        return Math.max(remaining, 0);
+    }
+
     // 토큰에서 userId 추출 (RefreshToken 갱신 시 AuthService에서 사용)
     public UUID getUserIdFromToken(String token) {
         Claims claims = Jwts.parser()

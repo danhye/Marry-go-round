@@ -3,6 +3,8 @@ package com.marrygoround.backend.api.auth.service;
 import com.marrygoround.backend.api.auth.dto.request.SignInRequestDto;
 import com.marrygoround.backend.api.auth.dto.request.SignupRequestDto;
 import com.marrygoround.backend.api.auth.dto.response.SignInResponseDto;
+import com.marrygoround.backend.api.auth.refresh.BlacklistedToken;
+import com.marrygoround.backend.api.auth.refresh.BlacklistedTokenRepository;
 import com.marrygoround.backend.api.auth.refresh.RefreshToken;
 import com.marrygoround.backend.api.auth.refresh.RefreshTokenRepository;
 import com.marrygoround.backend.api.user.entity.User;
@@ -12,12 +14,16 @@ import com.marrygoround.backend.global.response.ResultCode;
 import com.marrygoround.backend.global.security.JwtProperties;
 import com.marrygoround.backend.global.security.JwtProvider;
 import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Arrays;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +34,7 @@ public class AuthServiceImpl implements AuthService {
     private final JwtProvider jwtProvider;
     private final JwtProperties jwtProperties;
     private final RefreshTokenRepository refreshTokenRepository;
+    private final BlacklistedTokenRepository blacklistedTokenRepository;
 
     @Value("${cookie.secure}")
     private boolean cookieSecure;
@@ -84,5 +91,40 @@ public class AuthServiceImpl implements AuthService {
                 .userId(user.getId())
                 .accessToken(accessToken)
                 .build();
+    }
+
+    @Override
+    public void signOut(UUID userId, HttpServletRequest request, HttpServletResponse response) {
+        String refreshToken = extractRefreshTokenFromCookie(request);
+
+        if (refreshToken == null) {
+            throw new GlobalException(ResultCode.TOKEN_MISSING);
+        }
+
+        refreshTokenRepository.deleteById(userId.toString());
+
+        long remaining = jwtProvider.getRemainingExpiration(refreshToken);
+        if (remaining > 0) {
+            blacklistedTokenRepository.save(BlacklistedToken.builder()
+                    .token(refreshToken)
+                    .ttl(remaining)
+                    .build());
+        }
+
+        Cookie cookie = new Cookie("refreshToken", null);
+        cookie.setHttpOnly(true);
+        cookie.setSecure(cookieSecure);
+        cookie.setPath("/");
+        cookie.setMaxAge(0);
+        response.addCookie(cookie);
+    }
+
+    private String extractRefreshTokenFromCookie(HttpServletRequest request) {
+        if (request.getCookies() == null) return null;
+        return Arrays.stream(request.getCookies())
+                .filter(c -> "refreshToken".equals(c.getName()))
+                .map(Cookie::getValue)
+                .findFirst()
+                .orElse(null);
     }
 }
