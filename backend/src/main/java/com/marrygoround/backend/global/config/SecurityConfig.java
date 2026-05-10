@@ -39,6 +39,7 @@ public class SecurityConfig {
                                 "/api/auth/register",
                                 "/api/auth/login",
                                 "/api/users/check",
+                                "/api/auth/email/**",
                                 "/api/sessions/**",
                                 "/api/ping",
                                 "/actuator/**",
