@@ -9,6 +9,7 @@ import com.marrygoround.backend.global.response.ResultCode;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -16,6 +17,7 @@ import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class EmailServiceImpl implements EmailService {
@@ -30,6 +32,9 @@ public class EmailServiceImpl implements EmailService {
     @Value("${spring.mail.username}")
     private String fromEmail;
 
+    @Value("${email.dev-mode:false}")
+    private boolean devMode;
+
     @Override
     public void sendVerificationCode(String email) {
         String code = generateCode();
@@ -39,6 +44,16 @@ public class EmailServiceImpl implements EmailService {
                 .code(code)
                 .ttl(VERIFICATION_TTL_SECONDS)
                 .build());
+
+        if (devMode) {
+            log.info("========================================");
+            log.info("[DEV MODE] 회원가입 이메일 인증 코드");
+            log.info("수신자: {}", email);
+            log.info("인증 코드: {}", code);
+            log.info("유효 시간: 5분");
+            log.info("========================================");
+            return;
+        }
 
         try {
             MimeMessage message = mailSender.createMimeMessage();

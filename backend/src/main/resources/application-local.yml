@@ -17,3 +17,6 @@ logging:
 
 cookie:
   secure: false
+
+email:
+  dev-mode: true
