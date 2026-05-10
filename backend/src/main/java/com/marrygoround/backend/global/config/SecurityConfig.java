@@ -38,6 +38,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/auth/register",
                                 "/api/auth/login",
+                                "/api/users/check",
                                 "/api/sessions/**",
                                 "/api/ping",
                                 "/actuator/**",
