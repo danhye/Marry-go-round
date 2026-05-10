@@ -24,7 +24,6 @@ public enum ResultCode {
     // 인증/회원 3000번대
     SIGN_UP_SUCCESS(HttpStatus.OK, 0, "회원가입 되었습니다."),
     SIGN_OUT_SUCCESS(HttpStatus.OK, 0, "로그아웃 되었습니다."),
-    EMAIL_VERIFY_SUCCESS(HttpStatus.OK, 0, "이메일 인증이 완료되었습니다."),
     EMAIL_ALREADY_EXISTS(HttpStatus.CONFLICT, 3000, "이미 사용 중인 이메일입니다."),
     NICKNAME_ALREADY_EXISTS(HttpStatus.CONFLICT, 3001, "이미 사용 중인 닉네임입니다."),
     EMAIL_NOT_VERIFIED(HttpStatus.FORBIDDEN, 3002, "이메일 인증이 필요합니다."),

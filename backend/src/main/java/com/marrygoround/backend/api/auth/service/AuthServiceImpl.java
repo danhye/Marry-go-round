@@ -7,8 +7,6 @@ import com.marrygoround.backend.api.auth.refresh.BlacklistedToken;
 import com.marrygoround.backend.api.auth.refresh.BlacklistedTokenRepository;
 import com.marrygoround.backend.api.auth.refresh.RefreshToken;
 import com.marrygoround.backend.api.auth.refresh.RefreshTokenRepository;
-import com.marrygoround.backend.api.email.entity.EmailVerified;
-import com.marrygoround.backend.api.email.repository.EmailVerifiedRepository;
 import com.marrygoround.backend.api.user.entity.User;
 import com.marrygoround.backend.api.user.repository.UserRepository;
 import com.marrygoround.backend.global.exception.GlobalException;
@@ -37,7 +35,6 @@ public class AuthServiceImpl implements AuthService {
     private final JwtProperties jwtProperties;
     private final RefreshTokenRepository refreshTokenRepository;
     private final BlacklistedTokenRepository blacklistedTokenRepository;
-    private final EmailVerifiedRepository emailVerifiedRepository;
 
     @Value("${cookie.secure}")
     private boolean cookieSecure;
@@ -51,9 +48,6 @@ public class AuthServiceImpl implements AuthService {
         if (userRepository.existsByNickname(request.getNickname())) {
             throw new GlobalException(ResultCode.NICKNAME_ALREADY_EXISTS);
         }
-        if (!emailVerifiedRepository.existsById(request.getEmail())) {
-            throw new GlobalException(ResultCode.EMAIL_NOT_VERIFIED);
-        }
 
         User user = User.builder()
                 .email(request.getEmail())
@@ -66,7 +60,6 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
         userRepository.save(user);
-        emailVerifiedRepository.deleteById(request.getEmail());
     }
 
     @Override

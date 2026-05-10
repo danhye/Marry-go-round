@@ -14,6 +14,3 @@ logging:
 
 cookie:
   secure: true
-
-email:
-  dev-mode: false
