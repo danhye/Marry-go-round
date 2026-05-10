@@ -1,8 +1,10 @@
 package com.marrygoround.backend.api.email.controller;
 
 import com.marrygoround.backend.api.email.dto.request.SendVerificationCodeRequestDto;
+import com.marrygoround.backend.api.email.dto.request.VerifyCodeRequestDto;
 import com.marrygoround.backend.api.email.service.EmailService;
 import com.marrygoround.backend.global.response.CommonResponse;
+import com.marrygoround.backend.global.response.ResultCode;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -30,5 +32,13 @@ public class EmailController {
                 "message", "인증 코드를 발송했습니다. 5분 안에 입력해주세요.",
                 "expiresIn", VERIFICATION_TTL_SECONDS
         )));
+    }
+
+    @PostMapping("/verify-code")
+    public ResponseEntity<CommonResponse<Map<String, Object>>> verifyCode(
+            @Valid @RequestBody VerifyCodeRequestDto request) {
+        boolean verified = emailService.verifyCode(request.getEmail(), request.getCode());
+        ResultCode resultCode = verified ? ResultCode.EMAIL_VERIFY_SUCCESS : ResultCode.INVALID_VERIFICATION_CODE;
+        return ResponseEntity.ok(CommonResponse.success(resultCode, Map.of("verified", verified)));
     }
 }
