@@ -42,3 +42,6 @@ ai:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+cookie:
+  secure: ${COOKIE_SECURE:false}
