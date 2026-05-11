@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+  sql:
+    init:
+      mode: never
+
+logging:
+  level:
+    root: info
+
+cookie:
+  secure: true
+
+email:
+  dev-mode: false

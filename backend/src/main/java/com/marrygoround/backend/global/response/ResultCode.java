@@ -1,0 +1,61 @@
+package com.marrygoround.backend.global.response;
+
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+
+@Getter
+@RequiredArgsConstructor
+public enum ResultCode {
+
+    // 글로벌 1000번대
+    SUCCESS(HttpStatus.OK, 0, "정상 처리 되었습니다."),
+    INVALID_INPUT(HttpStatus.BAD_REQUEST, 1000, "잘못된 입력값입니다."),
+
+    // 파일/이미지 2000번대
+    FILE_SAVE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, 2000, "파일 저장에 실패했습니다."),
+    INVALID_FILE_TYPE(HttpStatus.BAD_REQUEST, 2001, "지원하지 않는 파일 형식입니다."),
+    INVALID_FILE_SIZE(HttpStatus.BAD_REQUEST, 2002, "파일 용량이 제한을 초과했습니다."),
+    MALICIOUS_FILE_DETECTED(HttpStatus.BAD_REQUEST, 2003, "파일 처리 중 알 수 없는 오류가 발생했습니다."),
+    TOO_MANY_UPLOAD_REQUESTS(HttpStatus.TOO_MANY_REQUESTS, 2004, "업로드 요청이 너무 많습니다."),
+    IMAGE_COUNT_EXCEEDED(HttpStatus.BAD_REQUEST, 2005, "이미지는 최대 10장까지 업로드 가능합니다."),
+    IMAGE_COUNT_INSUFFICIENT(HttpStatus.BAD_REQUEST, 2006, "이미지는 최소 3장 이상 등록해야 합니다."),
+
+    // 인증/회원 3000번대
+    SIGN_UP_SUCCESS(HttpStatus.OK, 0, "회원가입 되었습니다."),
+    SIGN_OUT_SUCCESS(HttpStatus.OK, 0, "로그아웃 되었습니다."),
+    EMAIL_VERIFY_SUCCESS(HttpStatus.OK, 0, "이메일 인증이 완료되었습니다."),
+    EMAIL_ALREADY_EXISTS(HttpStatus.CONFLICT, 3000, "이미 사용 중인 이메일입니다."),
+    NICKNAME_ALREADY_EXISTS(HttpStatus.CONFLICT, 3001, "이미 사용 중인 닉네임입니다."),
+    EMAIL_NOT_VERIFIED(HttpStatus.FORBIDDEN, 3002, "이메일 인증이 필요합니다."),
+    INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED, 3003, "이메일 또는 비밀번호가 올바르지 않습니다."),
+    INVALID_VERIFICATION_CODE(HttpStatus.BAD_REQUEST, 3004, "유효하지 않은 인증 코드입니다."),
+    VERIFICATION_CODE_EXPIRED(HttpStatus.BAD_REQUEST, 3005, "인증 코드가 만료되었습니다."),
+
+    // 유저 4000번대
+    USER_NOT_FOUND(HttpStatus.NOT_FOUND, 4000, "존재하지 않는 사용자입니다."),
+    USER_ALREADY_DELETED(HttpStatus.GONE, 4001, "이미 탈퇴한 사용자입니다."),
+
+    // 소개팅 세션 6000번대
+    SESSION_NOT_FOUND(HttpStatus.NOT_FOUND, 6000, "존재하지 않는 세션입니다."),
+    SESSION_ALREADY_APPLIED(HttpStatus.CONFLICT, 6001, "이미 신청한 소개팅입니다."),
+    SESSION_APPLY_CLOSED(HttpStatus.BAD_REQUEST, 6002, "신청 마감된 소개팅입니다."),
+    SESSION_ENTRY_NOT_ALLOWED(HttpStatus.FORBIDDEN, 6003, "현재 입장할 수 없는 소개팅입니다."),
+
+    // 토큰 5000번대
+    TOKEN_MISSING(HttpStatus.UNAUTHORIZED, 5000, "접근 토큰이 없습니다."),
+    TOKEN_INVALID(HttpStatus.UNAUTHORIZED, 5001, "유효하지 않은 접근 토큰입니다."),
+    TOKEN_EXPIRED(HttpStatus.UNAUTHORIZED, 5002, "접근 토큰이 만료되었습니다."),
+    UNAUTHORIZED_ACCESS(HttpStatus.UNAUTHORIZED, 5003, "인증되지 않은 접근입니다."),
+
+    // 라운드/OpenVidu 7000번대
+    ROUND_PAIRING_NOT_FOUND(HttpStatus.NOT_FOUND, 7000, "라운드 페어링 정보를 찾을 수 없습니다."),
+    ROUND_PAIRING_SAVE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, 7001, "라운드 페어링 정보 저장에 실패했습니다."),
+    OPENVIDU_SESSION_NOT_FOUND(HttpStatus.NOT_FOUND, 7002, "OpenVidu 세션을 찾을 수 없습니다."),
+    OPENVIDU_SESSION_CREATE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, 7003, "OpenVidu 세션 생성에 실패했습니다."),
+    OPENVIDU_TOKEN_CREATE_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, 7004, "OpenVidu 토큰 발급에 실패했습니다.");
+
+    private final HttpStatus status;
+    private final int code;
+    private final String message;
+}
