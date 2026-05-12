@@ -33,7 +33,7 @@ def root() -> dict[str, str]:
 
 # ----------------OCR API-----------------
 
-@app.get("/ai/ocr")
+@app.get("/api/v1/ocr")
 async def extract_id_info(idCardImage: UploadFile = File(...)):
     try:
         # 1. 업로드된 파일을 읽어서 이미지 변환
