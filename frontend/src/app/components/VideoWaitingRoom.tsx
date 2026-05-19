@@ -190,23 +190,84 @@ export function VideoWaitingRoom({ sessionId: propSessionId, onClose }: VideoWai
 
   if (isTokenLoading) {
     return (
-      <div className="h-[calc(100vh-64px)] w-full flex items-center justify-center font-sans bg-zinc-50">
-        <div className="flex flex-col items-center gap-4 text-zinc-500">
-          <span className="material-symbols-outlined text-[60px] animate-pulse">cloud_sync</span>
-          <p className="text-lg font-medium">화상 서버에 연결 중입니다...</p>
+      <div className="h-screen w-full relative flex items-center justify-center overflow-hidden bg-[#FCFCFC]">
+        <style>{`
+          @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700;900&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+
+          .font-pretendard { font-family: 'Pretendard', sans-serif; }
+          .font-playfair { font-family: 'Playfair Display', serif; }
+          .font-serif-kr { font-family: 'Noto Serif KR', serif; }
+          .font-gowun { font-family: 'Gowun Batang', serif; }
+        `}</style>
+        
+        {/* 블러된 배경 꽃 이미지 */}
+        <div 
+          className="absolute inset-0 z-0 bg-cover scale-105 origin-center filter blur-[6px] opacity-25"
+          style={{ 
+            backgroundImage: "url('/vintage-flowers.jpg')",
+            backgroundPosition: '50% 25%'
+          }}
+        />
+        
+        {/* 가독성을 위한 레이어 */}
+        <div className="absolute inset-0 z-0 bg-[#FCFCFC]/80 pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col items-center gap-6 text-center max-w-md px-6 font-pretendard">
+          <div className="relative flex items-center justify-center">
+            {/* Elegant pulse outer ring */}
+            <div className="absolute w-20 h-20 rounded-full border border-[#8B0000]/30 animate-ping duration-1000" />
+            <div className="w-16 h-16 rounded-full border-4 border-zinc-100 border-t-[#8B0000] animate-spin" />
+            <span className="material-symbols-outlined text-[24px] text-[#8B0000] absolute animate-pulse">
+              favorite
+            </span>
+          </div>
+          
+          <div className="flex flex-col gap-2 font-pretendard">
+            <h2 className="font-playfair font-normal text-3xl md:text-4xl text-[#111111] tracking-tight">Marry-go-round</h2>
+            <div className="w-12 h-[1px] bg-[#8B0000] mx-auto my-1" />
+            <p className="font-gowun text-[#8B0000] text-lg font-bold tracking-tight">
+              화상 서버에 연결 중입니다...
+            </p>
+            <p className="text-zinc-500 text-xs font-light tracking-tight break-keep">
+              소중한 인연을 마주하기 위해 준비하고 있습니다. 잠시만 기다려 주세요.
+            </p>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-[calc(100vh-64px)] w-full flex overflow-hidden font-sans" onClick={onClose ? undefined : undefined}>
+    <div className="h-screen w-full flex overflow-hidden font-pretendard bg-[#FCFCFC] relative" onClick={onClose ? undefined : undefined}>
+      <style>{`
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap');
+
+        .font-pretendard { font-family: 'Pretendard', sans-serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-serif-kr { font-family: 'Noto Serif KR', serif; }
+        .font-gowun { font-family: 'Gowun Batang', serif; }
+      `}</style>
+
+      {/* 은은한 배경 꽃 이미지 */}
+      <div 
+        className="absolute inset-0 z-0 bg-cover scale-105 origin-center filter blur-[8px] opacity-10 pointer-events-none"
+        style={{ 
+          backgroundImage: "url('/vintage-flowers.jpg')",
+          backgroundPosition: '50% 25%'
+        }}
+      />
 
       {/* ─── Camera Preview Area ─── */}
-      <div className="flex-1 flex flex-col px-8 py-6 min-w-0 overflow-hidden">
-        <div className="flex-1 relative overflow-hidden rounded-[20px] bg-zinc-900 flex items-center justify-center min-h-0 border border-white/60 shadow-sm">
+      <div className="flex-1 flex flex-col pl-8 pr-4 pt-8 pb-0 min-w-0 overflow-hidden relative z-10">
+        <div className="flex-1 relative overflow-hidden rounded-t-[24px] rounded-b-none bg-zinc-900 flex items-center justify-center min-h-0 border-t border-x border-zinc-200/50 shadow-[0_-4px_24px_rgba(0,0,0,0.04)]">
           {publisher ? (
-            <video ref={videoRef} autoPlay playsInline className="absolute inset-0 w-full h-full object-cover" />
+            <video ref={videoRef} autoPlay playsInline muted className="absolute inset-0 w-full h-full object-cover" />
           ) : cameraError ? (
             <div className="flex flex-col items-center gap-4 z-10 select-none text-red-400">
               <span className="material-symbols-outlined text-[60px]">videocam_off</span>
@@ -218,28 +279,41 @@ export function VideoWaitingRoom({ sessionId: propSessionId, onClose }: VideoWai
               <span className="text-sm font-medium animate-pulse">카메라 켜는 중...</span>
             </div>
           )}
+
+          {/* 은은한 화면 오버레이 배지들 */}
+          <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-semibold text-white">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+            내 비디오 (대기 중)
+          </div>
+
+          <div className="absolute bottom-4 left-4 z-10 bg-black/60 backdrop-blur-sm text-white/90 text-xs px-3.5 py-2 rounded-xl select-none max-w-xs break-keep">
+            <p className="font-semibold text-white mb-0.5">매칭 대기실 안내</p>
+            <p className="text-[10px] text-white/70 font-light leading-relaxed">
+              카메라와 조명을 조절하여 첫인상을 멋지게 연출해 보세요. 대화에 어울리는 메모를 작성해 두는 것도 좋습니다.
+            </p>
+          </div>
         </div>
       </div>
 
       {/* ─── Right Panel ─── */}
-      <div className="w-[320px] shrink-0 flex flex-col gap-4 py-6 px-5 overflow-hidden bg-white/60 backdrop-blur-2xl border-l border-white/50">
+      <div className="w-[360px] shrink-0 flex flex-col gap-6 pt-8 pb-8 px-6 overflow-hidden bg-white/70 backdrop-blur-2xl border-l border-zinc-200/50 shadow-[-4px_0_24px_rgba(0,0,0,0.02)] relative z-10">
         <div className="shrink-0 flex flex-col items-center gap-3">
           <span className="text-xs font-bold text-zinc-400 tracking-widest uppercase">다음 매칭까지</span>
           <div className="flex items-center gap-3">
 
-            {/* Heart Hourglass SVG */}
+            {/* Heart Hourglass SVG (포인트 컬러 #8B0000 매칭) */}
             <div className="w-10 h-14 shrink-0">
               <svg viewBox="0 0 64 80" className="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="14" y1="6" x2="50" y2="6" stroke="#f472b6" strokeWidth="5" strokeLinecap="round" />
-                <line x1="14" y1="74" x2="50" y2="74" stroke="#f472b6" strokeWidth="5" strokeLinecap="round" />
-                <path d="M18 8 C18 30, 30 38, 32 40 C34 38, 46 30, 46 8" stroke="#fbcfe8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M18 72 C18 50, 30 42, 32 40 C34 42, 46 50, 46 72" stroke="#fbcfe8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="32" cy="45" r="2.5" fill="#f472b6" className="animate-[fall_1.5s_infinite_linear]" />
-                <circle cx="32" cy="35" r="2.5" fill="#f472b6" className="animate-[fall_1.5s_infinite_linear_0.75s]" />
+                <line x1="14" y1="6" x2="50" y2="6" stroke="#8B0000" strokeWidth="5" strokeLinecap="round" />
+                <line x1="14" y1="74" x2="50" y2="74" stroke="#8B0000" strokeWidth="5" strokeLinecap="round" />
+                <path d="M18 8 C18 30, 30 38, 32 40 C34 38, 46 30, 46 8" stroke="#ffcdd2" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M18 72 C18 50, 30 42, 32 40 C34 42, 46 50, 46 72" stroke="#ffcdd2" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="32" cy="45" r="2.5" fill="#8B0000" className="animate-[fall_1.5s_infinite_linear]" />
+                <circle cx="32" cy="35" r="2.5" fill="#8B0000" className="animate-[fall_1.5s_infinite_linear_0.75s]" />
                 <path className="animate-pulse" style={{ transformBox: 'fill-box', transformOrigin: 'center' }} d="M32 68 C32 68, 22 57, 22 51 C22 46, 26 43, 30.5 43 C33 43, 35 44.5, 36 46 C37 44.5, 39 43, 41.5 43 C46 43, 50 46, 50 51 C50 57, 32 68, 32 68 Z" fill="url(#hgWR)" />
                 <defs>
                   <linearGradient id="hgWR" x1="22" y1="43" x2="50" y2="68" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#f472b6" /><stop offset="1" stopColor="#fb7185" />
+                    <stop stopColor="#8B0000" /><stop offset="1" stopColor="#d32f2f" />
                   </linearGradient>
                 </defs>
                 <style>{`@keyframes fall{0%{transform:translateY(-12px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(22px);opacity:0}}`}</style>
@@ -256,15 +330,21 @@ export function VideoWaitingRoom({ sessionId: propSessionId, onClose }: VideoWai
         <hr className="border-zinc-200 shrink-0" />
 
         <div className="flex-1 min-h-0 flex flex-col gap-3">
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="material-symbols-outlined text-primary-400 text-[18px]">edit_note</span>
-            <h3 className="text-sm font-bold text-zinc-700">메모</h3>
+          <div className="flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-[#8B0000] text-[18px]">edit_note</span>
+              <h3 className="text-sm font-bold text-zinc-700">메모</h3>
+            </div>
+            <span className="flex items-center gap-1.5 text-[11px] font-bold text-zinc-400">
+              <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+              자동 저장됨
+            </span>
           </div>
           <textarea
             value={memo}
             onChange={e => setMemo(e.target.value)}
             placeholder="대화 내용이나 기억하고 싶은 점을 적어보세요."
-            className="flex-1 min-h-0 w-full bg-zinc-50 rounded-2xl p-4 text-zinc-700 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary-200 border border-zinc-100 transition-all placeholder:text-zinc-400"
+            className="flex-1 min-h-0 w-full bg-zinc-50/50 rounded-2xl p-4 text-zinc-700 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[#8B0000]/20 border border-zinc-200/60 transition-all placeholder:text-zinc-400"
           />
         </div>
       </div>

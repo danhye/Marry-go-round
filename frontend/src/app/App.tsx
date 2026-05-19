@@ -45,20 +45,24 @@ function AuthLayout({
     navigateFromNotification(navigate, target);
   };
 
+  const isWaitingRoom = location.pathname.startsWith('/waiting-room');
+
   return (
     <div className="bg-[#FCFCFC] text-[#111111] font-pretendard min-h-screen flex flex-col pb-safe relative selection:bg-[#8B0000] selection:text-white">
       <NotificationListeners enabled={isLoggedIn} />
-      <Header
-        isLoggedIn={isLoggedIn}
-        onLoginToggle={handleLoginToggle}
-        onChatClick={() => navigate('/split-chat')}
-        onHomeClick={() => navigate('/lobby')}
-        onProfileClick={() => navigate('/profile')}
-        onSignupClick={() => navigate('/register')}
-        onPasswordResetClick={() => navigate('/password-reset')}
-        activeTab={getActiveTab()}
-        onNotificationNavigate={handleNotificationNavigate}
-      />
+      {!isWaitingRoom && (
+        <Header
+          isLoggedIn={isLoggedIn}
+          onLoginToggle={handleLoginToggle}
+          onChatClick={() => navigate('/split-chat')}
+          onHomeClick={() => navigate('/lobby')}
+          onProfileClick={() => navigate('/profile')}
+          onSignupClick={() => navigate('/register')}
+          onPasswordResetClick={() => navigate('/password-reset')}
+          activeTab={getActiveTab()}
+          onNotificationNavigate={handleNotificationNavigate}
+        />
+      )}
       <Outlet />
     </div>
   );
